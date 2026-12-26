@@ -5,9 +5,6 @@
 INITIAL_ADMIN_EMAIL=admin@smp1dawekudus.sch.id
 INITIAL_ADMIN_PASSWORD=
 
-# Additional HMAC secret for session signing & OAuth state (use 32+ random chars in production)
-SESSION_SECRET=spensada-hub-dev-session-secret-change-in-production-2026
-
 # Google OAuth Sign-In (whitelisted @belajar.id / Gmail accounts)
 # Production callback: https://spensadahub.aroemi.workers.dev/api/auth/google/callback
 GOOGLE_CLIENT_ID=

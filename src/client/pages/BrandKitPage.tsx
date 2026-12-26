@@ -148,42 +148,45 @@ export function BrandKitPage() {
         </div>
       </section>
 
-      {/* Logo & Downloadable Graphic Assets */}
-      <section className="space-y-3">
-        <SectionHeader
-          title="Official Logos & Graphic Elements"
-          description="All assets in this section are automatically sanitized and approved for download."
-        />
-        <div className="grid gap-4 md:grid-cols-3">
-          {assets.map((asset) => (
-            <div key={asset.id} className="ds-panel flex flex-col justify-between p-4">
-              <div>
-                <div className="flex h-36 items-center justify-center border border-[#E0E0E0] bg-[#F4F4F4] p-4">
-                  {asset.previewUrl ? (
-                    <img
-                      src={asset.previewUrl}
-                      alt={asset.title}
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  ) : null}
+      {assets.length > 0 ? (
+        <section className="space-y-3">
+          <SectionHeader
+            title="Official Logos & Graphic Elements"
+            description="All assets in this section are automatically sanitized and approved for download."
+          />
+          <div className="grid gap-4 md:grid-cols-3">
+            {assets.map((asset) => (
+              <div key={asset.id} className="ds-panel flex flex-col justify-between p-4">
+                <div>
+                  <div className="flex h-36 items-center justify-center border border-[#E0E0E0] bg-[#F4F4F4] p-4">
+                    {asset.previewUrl ? (
+                      <img
+                        src={asset.previewUrl}
+                        alt={asset.title}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    ) : null}
+                  </div>
+                  <p className="mt-3 text-[12px] tracking-[0.32px] text-[#525252]">
+                    {asset.category}
+                  </p>
+                  <h3 className="mt-0.5 text-[14.5px] font-semibold text-[#161616]">
+                    {asset.title}
+                  </h3>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#525252]">
+                    {asset.description}
+                  </p>
                 </div>
-                <p className="mt-3 text-[12px] tracking-[0.32px] text-[#525252]">
-                  {asset.category}
-                </p>
-                <h3 className="mt-0.5 text-[14.5px] font-semibold text-[#161616]">{asset.title}</h3>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-[#525252]">
-                  {asset.description}
-                </p>
+                {asset.downloadUrl ? (
+                  <a href={asset.downloadUrl} className="ds-btn-primary mt-4 w-full text-[12.5px]">
+                    <Download className="h-3.5 w-3.5" /> Download Official Asset
+                  </a>
+                ) : null}
               </div>
-              {asset.downloadUrl ? (
-                <a href={asset.downloadUrl} className="ds-btn-primary mt-4 w-full text-[12.5px]">
-                  <Download className="h-3.5 w-3.5" /> Download Official Asset
-                </a>
-              ) : null}
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Monochrome Spec Table for Color Codes (No Colored Swatches) */}
       <section className="space-y-3">
@@ -232,52 +235,54 @@ export function BrandKitPage() {
           ))}
         </div>
 
-        <div className="ds-panel overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-[#E0E0E0] bg-[#F4F4F4] px-4 py-2.5">
-            <Palette className="h-3.5 w-3.5 text-[#161616]" />
-            <span className="text-[12px] text-[#525252]">
-              10 Flexible Canva Content Themes (Click HEX to Copy)
-            </span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="ds-table">
-              <thead>
-                <tr>
-                  <th>Theme Name</th>
-                  <th>Usage</th>
-                  <th>Primary</th>
-                  <th>Secondary</th>
-                  <th>Accent</th>
-                </tr>
-              </thead>
-              <tbody>
-                {themes.map((th) => (
-                  <tr key={th.id}>
-                    <td className="font-semibold text-[#161616]">{th.name}</td>
-                    <td className="text-[12.5px] text-[#525252]">{th.usageHint}</td>
-                    {[th.primaryHex, th.secondaryHex, th.accentHex].map((hex) => (
-                      <td key={`${th.id}-${hex}`}>
-                        <button
-                          type="button"
-                          onClick={() => copyHex(hex)}
-                          className="ds-code inline-flex items-center gap-1.5 transition-colors hover:border-[#161616] hover:bg-white"
-                          title={`Copy ${hex}`}
-                        >
-                          <span>{hex}</span>
-                          {copiedHex === hex ? (
-                            <Check className="h-3 w-3" />
-                          ) : (
-                            <Copy className="h-3 w-3 text-[#525252]" />
-                          )}
-                        </button>
-                      </td>
-                    ))}
+        {themes.length > 0 ? (
+          <div className="ds-panel overflow-hidden">
+            <div className="flex items-center gap-2 border-b border-[#E0E0E0] bg-[#F4F4F4] px-4 py-2.5">
+              <Palette className="h-3.5 w-3.5 text-[#161616]" />
+              <span className="text-[12px] text-[#525252]">
+                Canva content themes (click HEX to copy)
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="ds-table">
+                <thead>
+                  <tr>
+                    <th>Theme Name</th>
+                    <th>Usage</th>
+                    <th>Primary</th>
+                    <th>Secondary</th>
+                    <th>Accent</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {themes.map((th) => (
+                    <tr key={th.id}>
+                      <td className="font-semibold text-[#161616]">{th.name}</td>
+                      <td className="text-[12.5px] text-[#525252]">{th.usageHint}</td>
+                      {[th.primaryHex, th.secondaryHex, th.accentHex].map((hex) => (
+                        <td key={`${th.id}-${hex}`}>
+                          <button
+                            type="button"
+                            onClick={() => copyHex(hex)}
+                            className="ds-code inline-flex items-center gap-1.5 transition-colors hover:border-[#161616] hover:bg-white"
+                            title={`Copy ${hex}`}
+                          >
+                            <span>{hex}</span>
+                            {copiedHex === hex ? (
+                              <Check className="h-3 w-3" />
+                            ) : (
+                              <Copy className="h-3 w-3 text-[#525252]" />
+                            )}
+                          </button>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        ) : null}
       </section>
 
       {/* Typography & Rules */}

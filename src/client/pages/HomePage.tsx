@@ -129,24 +129,26 @@ export function HomePage() {
         ) : null}
       </section>
 
-      <section className="space-y-4">
-        <SectionHeader title="Formats" />
-        <div className="grid grid-cols-2 gap-px bg-[#e0e0e0] sm:grid-cols-5">
-          {(data?.quickFormats ?? []).map((fmt) => (
-            <button
-              key={fmt.id}
-              type="button"
-              onClick={() => navigate(`/templates?format=${encodeURIComponent(fmt.slug)}`)}
-              className="bg-white p-4 text-left hover:bg-[#e8e8e8]"
-            >
-              <p className="text-[14px] text-[#161616]">{fmt.name}</p>
-              <p className="mt-1 text-[12px] text-[#525252]">
-                {fmt.defaultWidth} × {fmt.defaultHeight} {fmt.defaultUnit}
-              </p>
-            </button>
-          ))}
-        </div>
-      </section>
+      {data?.quickFormats.length ? (
+        <section className="space-y-4">
+          <SectionHeader title="Formats" />
+          <div className="grid grid-cols-2 gap-px bg-[#e0e0e0] sm:grid-cols-5">
+            {data.quickFormats.map((fmt) => (
+              <button
+                key={fmt.id}
+                type="button"
+                onClick={() => navigate(`/templates?format=${encodeURIComponent(fmt.slug)}`)}
+                className="bg-white p-4 text-left hover:bg-[#e8e8e8]"
+              >
+                <p className="text-[14px] text-[#161616]">{fmt.name}</p>
+                <p className="mt-1 text-[12px] text-[#525252]">
+                  {fmt.defaultWidth} × {fmt.defaultHeight} {fmt.defaultUnit}
+                </p>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="space-y-4">
         <SectionHeader
@@ -211,29 +213,31 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="space-y-4">
-        <SectionHeader
-          title="Featured templates"
-          action={
-            <button
-              type="button"
-              onClick={() => navigate("/templates?sort=featured")}
-              className="text-[14px] text-[#0f62fe] hover:underline"
-            >
-              View all
-            </button>
-          }
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(data?.featuredTemplates ?? []).map((item) => (
-            <TemplateCard
-              key={item.id}
-              item={item}
-              onToggleFavorite={(id) => favMutation.mutate(id)}
-            />
-          ))}
-        </div>
-      </section>
+      {data?.featuredTemplates.length ? (
+        <section className="space-y-4">
+          <SectionHeader
+            title="Featured templates"
+            action={
+              <button
+                type="button"
+                onClick={() => navigate("/templates?sort=featured")}
+                className="text-[14px] text-[#0f62fe] hover:underline"
+              >
+                View all
+              </button>
+            }
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {data.featuredTemplates.map((item) => (
+              <TemplateCard
+                key={item.id}
+                item={item}
+                onToggleFavorite={(id) => favMutation.mutate(id)}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {data?.popularTemplates.length ? (
         <section className="space-y-4">
@@ -261,22 +265,24 @@ export function HomePage() {
         </section>
       ) : null}
 
-      <section className="space-y-4">
-        <SectionHeader title="Categories" />
-        <div className="grid gap-px bg-[#e0e0e0] sm:grid-cols-2 lg:grid-cols-3">
-          {(data?.categories ?? []).map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => navigate(`/templates?category=${encodeURIComponent(cat.slug)}`)}
-              className="flex items-center justify-between bg-white p-4 text-left hover:bg-[#e8e8e8]"
-            >
-              <span className="text-[14px] text-[#161616]">{cat.name}</span>
-              <span className="text-[12px] text-[#525252]">{cat.templateCount}</span>
-            </button>
-          ))}
-        </div>
-      </section>
+      {data?.categories.length ? (
+        <section className="space-y-4">
+          <SectionHeader title="Categories" />
+          <div className="grid gap-px bg-[#e0e0e0] sm:grid-cols-2 lg:grid-cols-3">
+            {data.categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => navigate(`/templates?category=${encodeURIComponent(cat.slug)}`)}
+                className="flex items-center justify-between bg-white p-4 text-left hover:bg-[#e8e8e8]"
+              >
+                <span className="text-[14px] text-[#161616]">{cat.name}</span>
+                <span className="text-[12px] text-[#525252]">{cat.templateCount}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {data?.recentTemplates.length ? (
         <section className="space-y-4">

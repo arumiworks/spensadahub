@@ -629,9 +629,9 @@ export const DEFAULT_SCHOOL_BRAND = {
   instagramUrl: "https://www.instagram.com/smp1dawe/",
   instagramHandle: "@smp1dawe",
   officialHashtags: "#SpensadaPrima #SMP1DaweKudus #SpensadaHub",
-  headingFont: "Plus Jakarta Sans (Bold / ExtraBold)",
-  bodyFont: "Plus Jakarta Sans / Inter (Regular / Medium)",
-  captionFont: "Plus Jakarta Sans (Medium, Uppercase Tracking)",
+  headingFont: "IBM Plex Sans (SemiBold)",
+  bodyFont: "IBM Plex Sans (Regular / Medium)",
+  captionFont: "IBM Plex Sans (Medium)",
   primaryColorHex: "#3D82AB",
   secondaryColorHex: "#2C6284",
   accentColorHex: "#F68D10",
@@ -645,3 +645,25 @@ export const DEFAULT_SCHOOL_BRAND = {
     "Tag the official Instagram account @smp1dawe and include #SpensadaPrima and #SMP1DaweKudus on social media publications.",
   ],
 };
+
+const LEGACY_BRAND_FONT = /plus jakarta|\binter\b/i;
+
+function resolveBrandFont(value: unknown, fallback: string): string {
+  if (typeof value !== "string" || !value.trim()) return fallback;
+  if (LEGACY_BRAND_FONT.test(value)) return fallback;
+  return value;
+}
+
+export function resolveSchoolBrand(
+  parsed: Partial<typeof DEFAULT_SCHOOL_BRAND> = {},
+): typeof DEFAULT_SCHOOL_BRAND {
+  return {
+    ...DEFAULT_SCHOOL_BRAND,
+    ...parsed,
+    instagramUrl: parsed.instagramUrl ?? DEFAULT_SCHOOL_BRAND.instagramUrl,
+    instagramHandle: parsed.instagramHandle ?? DEFAULT_SCHOOL_BRAND.instagramHandle,
+    headingFont: resolveBrandFont(parsed.headingFont, DEFAULT_SCHOOL_BRAND.headingFont),
+    bodyFont: resolveBrandFont(parsed.bodyFont, DEFAULT_SCHOOL_BRAND.bodyFont),
+    captionFont: resolveBrandFont(parsed.captionFont, DEFAULT_SCHOOL_BRAND.captionFont),
+  };
+}
