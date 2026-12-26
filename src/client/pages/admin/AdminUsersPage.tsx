@@ -161,7 +161,6 @@ export function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="IAM / USERS & WHITELIST"
         title="User & Teacher Whitelist Management"
         description="Only emails registered on this page can sign in (via password or Google OAuth)."
         actions={
@@ -178,7 +177,7 @@ export function AdminUsersPage() {
 
       <div className="ds-panel overflow-hidden">
         {isLoading ? (
-          <div className="p-8 text-center text-[13.5px] text-[#737373]">Loading user list...</div>
+          <div className="p-8 text-center text-[13.5px] text-[#525252]">Loading user list...</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="ds-table">
@@ -196,14 +195,14 @@ export function AdminUsersPage() {
                 {(usersList ?? []).map((u) => (
                   <tr key={u.id}>
                     <td>
-                      <p className="font-semibold text-[#0A0A0A]">{u.name}</p>
-                      <p className="text-[12px] text-[#737373]">
+                      <p className="font-semibold text-[#161616]">{u.name}</p>
+                      <p className="text-[12px] text-[#525252]">
                         {u.nipOrUnit || "Teacher / Staff"}
                       </p>
                     </td>
                     <td className="text-[12px]">
-                      <p className="font-mono font-medium text-[#0A0A0A]">{u.email}</p>
-                      <p className="font-mono text-[#737373]">WA: {u.whatsapp || "-"}</p>
+                      <p className="font-mono font-medium text-[#161616]">{u.email}</p>
+                      <p className="font-mono text-[#525252]">WA: {u.whatsapp || "-"}</p>
                     </td>
                     <td>
                       <div className="flex flex-col items-start gap-1.5">
@@ -226,10 +225,10 @@ export function AdminUsersPage() {
                       </div>
                     </td>
                     <td className="font-mono text-[12px]">
-                      <span className="font-semibold text-[#0A0A0A]">
+                      <span className="font-semibold text-[#161616]">
                         {u.workload.active} active
                       </span>{" "}
-                      <span className="text-[#A3A3A3]">•</span>{" "}
+                      <span className="text-[#8D8D8D]">•</span>{" "}
                       <span className="text-[#525252]">{u.workload.done} done</span>
                     </td>
                     <td>
@@ -241,10 +240,10 @@ export function AdminUsersPage() {
                             patch: { isActive: !u.isActive },
                           })
                         }
-                        className={`rounded border px-2 py-0.5 font-mono text-[11px] font-medium ${
+                        className={`border px-2 py-0.5 font-mono text-[11px] font-medium ${
                           u.isActive
-                            ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
-                            : "border-[#D4D4D4] bg-[#FAFAFA] text-[#737373]"
+                            ? "border-[#161616] bg-[#161616] text-white"
+                            : "border-[#C6C6C6] bg-[#F4F4F4] text-[#525252]"
                         }`}
                       >
                         {u.isActive ? "Active" : "Inactive"}
@@ -373,7 +372,7 @@ export function AdminUsersPage() {
             onClick={() =>
               downloadTextFile("spensada-teacher-import-sample.csv", SAMPLE_TEACHERS_CSV)
             }
-            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0A0A0A] underline"
+            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#161616] underline"
           >
             <Download className="h-3.5 w-3.5" /> Download Sample Teacher CSV Template
           </button>
@@ -409,12 +408,12 @@ export function AdminUsersPage() {
       >
         {resetResult ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-4">
+            <div className="flex items-center justify-between border border-[#E0E0E0] bg-[#F4F4F4] p-4">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-[#737373] uppercase">
+                <p className="font-mono text-[11px] font-semibold text-[#525252]">
                   Temporary Password
                 </p>
-                <p className="mt-0.5 font-mono text-[20px] font-semibold text-[#0A0A0A]">
+                <p className="mt-0.5 font-mono text-[20px] font-semibold text-[#161616]">
                   {resetResult.tempPassword}
                 </p>
               </div>
@@ -442,7 +441,7 @@ export function AdminUsersPage() {
                 <MessageCircle className="h-4 w-4" /> Send Password Directly via WhatsApp
               </a>
             ) : (
-              <p className="text-[12px] text-[#737373]">
+              <p className="text-[12px] text-[#525252]">
                 No WhatsApp number is set for this teacher; copy and send the temporary password
                 above manually.
               </p>

@@ -366,7 +366,6 @@ export function AdminTemplatesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="CATALOG / TEMPLATE MANAGEMENT"
         title="Manage Templates & Packs"
         description="Add Canva links, upload WebP previews to Cloudflare R2, manage annual versions, or bulk import via CSV."
         actions={
@@ -426,7 +425,7 @@ export function AdminTemplatesPage() {
       {tab === "templates" ? (
         <div className="ds-panel overflow-hidden">
           {isLoading ? (
-            <div className="p-8 text-center text-[13.5px] text-[#737373]">Loading templates...</div>
+            <div className="p-8 text-center text-[13.5px] text-[#525252]">Loading templates...</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="ds-table">
@@ -448,15 +447,15 @@ export function AdminTemplatesPage() {
                           <img
                             src={t.thumbUrl}
                             alt={t.title}
-                            className="h-11 w-14 rounded border border-[#E5E5E5] bg-[#F5F5F5] object-contain p-1"
+                            className="h-11 w-14 border border-[#E0E0E0] bg-[#F4F4F4] object-contain p-1"
                           />
                           <span className="ds-code">{t.code}</span>
                         </div>
                       </td>
-                      <td className="font-semibold text-[#0A0A0A]">{t.title}</td>
+                      <td className="font-semibold text-[#161616]">{t.title}</td>
                       <td className="text-[12.5px] text-[#525252]">
-                        {t.categoryName} • {t.formatName}{" "}
-                        <span className="font-mono text-[11px] text-[#737373]">
+                        {t.categoryName}, {t.formatName}{" "}
+                        <span className="font-mono text-[11px] text-[#525252]">
                           ({t.width}×{t.height} {t.unit})
                         </span>
                       </td>
@@ -469,7 +468,7 @@ export function AdminTemplatesPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(t.id)}
-                            className="flex h-8 w-8 items-center justify-center rounded border border-[#D4D4D4] bg-white text-[#404040] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                            className="flex h-8 w-8 items-center justify-center border border-[#C6C6C6] bg-white text-[#525252] transition-colors hover:border-[#161616] hover:text-[#161616]"
                             title="Edit"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -477,7 +476,7 @@ export function AdminTemplatesPage() {
                           <button
                             type="button"
                             onClick={() => duplicateMutation.mutate(t.id)}
-                            className="flex h-8 w-8 items-center justify-center rounded border border-[#D4D4D4] bg-white text-[#404040] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                            className="flex h-8 w-8 items-center justify-center border border-[#C6C6C6] bg-white text-[#525252] transition-colors hover:border-[#161616] hover:text-[#161616]"
                             title="Duplicate"
                           >
                             <CopyPlus className="h-3.5 w-3.5" />
@@ -485,7 +484,7 @@ export function AdminTemplatesPage() {
                           <button
                             type="button"
                             onClick={() => archiveMutation.mutate(t.id)}
-                            className="flex h-8 w-8 items-center justify-center rounded border border-[#D4D4D4] bg-white text-[#404040] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                            className="flex h-8 w-8 items-center justify-center border border-[#C6C6C6] bg-white text-[#525252] transition-colors hover:border-[#161616] hover:text-[#161616]"
                             title="Archive / Unarchive"
                           >
                             <Archive className="h-3.5 w-3.5" />
@@ -501,7 +500,7 @@ export function AdminTemplatesPage() {
                                 deleteMutation.mutate(t.id);
                               }
                             }}
-                            className="flex h-8 w-8 items-center justify-center rounded border border-[#D4D4D4] bg-white text-[#404040] transition-colors hover:border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white"
+                            className="flex h-8 w-8 items-center justify-center border border-[#C6C6C6] bg-white text-[#525252] transition-colors hover:border-[#161616] hover:bg-[#161616] hover:text-white"
                             title="Delete Permanently"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -525,12 +524,12 @@ export function AdminTemplatesPage() {
                   {p.itemCount} {p.itemCount === 1 ? "item" : "items"}
                 </span>
               </div>
-              <h3 className="mt-2 text-[15px] font-semibold text-[#0A0A0A]">{p.title}</h3>
+              <h3 className="mt-2 text-[15px] font-semibold text-[#161616]">{p.title}</h3>
               <p className="mt-1 text-[12.5px] text-[#525252]">{p.description}</p>
-              <ul className="mt-3 space-y-1 border-t border-[#EDEDED] pt-3 text-[12.5px] text-[#404040]">
+              <ul className="mt-3 space-y-1 border-t border-[#E0E0E0] pt-3 text-[12.5px] text-[#525252]">
                 {p.items.map((i) => (
                   <li key={`${i.templateId}-${i.itemLabel}`}>
-                    • <strong className="text-[#0A0A0A]">{i.itemLabel}</strong>{" "}
+                    , <strong className="text-[#161616]">{i.itemLabel}</strong>{" "}
                     <span className="ds-code ml-1">{i.templateCode}</span>
                   </li>
                 ))}
@@ -707,13 +706,13 @@ export function AdminTemplatesPage() {
           </div>
 
           {/* R2 WebP Cover & Multi-Slide Uploader */}
-          <div className="space-y-3 rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-4">
+          <div className="space-y-3 border border-[#E0E0E0] bg-[#F4F4F4] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[12.5px] font-semibold text-[#0A0A0A]">
+                <p className="text-[12.5px] font-semibold text-[#161616]">
                   Design Preview (Auto-Compress WebP to R2, max 15 MB)
                 </p>
-                <p className="text-[11.5px] text-[#737373]">
+                <p className="text-[11.5px] text-[#525252]">
                   If left empty on save, the official school SVG preview is generated automatically.
                 </p>
               </div>
@@ -734,7 +733,7 @@ export function AdminTemplatesPage() {
                 <img
                   src={coverPreviewUrl}
                   alt="Cover preview"
-                  className="h-20 w-28 rounded border border-[#D4D4D4] bg-white object-contain p-1"
+                  className="h-20 w-28 border border-[#C6C6C6] bg-white object-contain p-1"
                 />
                 {coverAssetId ? (
                   <button
@@ -743,7 +742,7 @@ export function AdminTemplatesPage() {
                       setCoverAssetId(null);
                       setCoverPreviewUrl(null);
                     }}
-                    className="text-[12px] font-semibold text-[#0A0A0A] underline"
+                    className="text-[12px] font-semibold text-[#161616] underline"
                   >
                     Remove Custom Image
                   </button>
@@ -751,12 +750,12 @@ export function AdminTemplatesPage() {
               </div>
             ) : null}
 
-            <div className="border-t border-[#E5E5E5] pt-2.5">
+            <div className="border-t border-[#E0E0E0] pt-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[12px] font-semibold text-[#262626]">
+                <span className="text-[12px] font-semibold text-[#161616]">
                   Optional Additional Slides ({slides.length})
                 </span>
-                <label className="cursor-pointer text-[12px] font-semibold text-[#0A0A0A] underline">
+                <label className="cursor-pointer text-[12px] font-semibold text-[#161616] underline">
                   + Add Slide
                   <input
                     type="file"
@@ -769,15 +768,12 @@ export function AdminTemplatesPage() {
               {slides.length > 0 ? (
                 <div className="mt-2 flex flex-wrap gap-2">
                   {slides.map((s, idx) => (
-                    <div
-                      key={s.assetId}
-                      className="relative rounded border border-[#D4D4D4] bg-white p-1"
-                    >
+                    <div key={s.assetId} className="relative border border-[#C6C6C6] bg-white p-1">
                       <img src={s.thumbUrl} alt={s.caption} className="h-14 w-16 object-contain" />
                       <button
                         type="button"
                         onClick={() => setSlides((prev) => prev.filter((_, i) => i !== idx))}
-                        className="mt-1 block w-full text-center text-[10.5px] font-semibold text-[#0A0A0A] underline"
+                        className="mt-1 block w-full text-center text-[10.5px] font-semibold text-[#161616] underline"
                       >
                         Remove
                       </button>
@@ -849,31 +845,31 @@ export function AdminTemplatesPage() {
           </div>
 
           <div className="flex flex-wrap gap-4 text-[13px]">
-            <label className="flex items-center gap-2 font-medium text-[#262626]">
+            <label className="flex items-center gap-2 font-medium text-[#161616]">
               <input
                 type="checkbox"
                 checked={isFeatured}
                 onChange={(e) => setIsFeatured(e.target.checked)}
-                className="h-4 w-4 rounded border-[#BDBDBD] accent-[#0A0A0A]"
+                className="h-4 w-4 border-[#8D8D8D] accent-[#161616]"
               />
               Featured on Overview
             </label>
-            <label className="flex items-center gap-2 font-medium text-[#262626]">
+            <label className="flex items-center gap-2 font-medium text-[#161616]">
               <input
                 type="checkbox"
                 checked={isRecommended}
                 onChange={(e) => setIsRecommended(e.target.checked)}
-                className="h-4 w-4 rounded border-[#BDBDBD] accent-[#0A0A0A]"
+                className="h-4 w-4 border-[#8D8D8D] accent-[#161616]"
               />
               Recommended Badge
             </label>
             {editingId ? (
-              <label className="flex items-center gap-2 font-semibold text-[#0A0A0A]">
+              <label className="flex items-center gap-2 font-semibold text-[#161616]">
                 <input
                   type="checkbox"
                   checked={createNewVersion}
                   onChange={(e) => setCreateNewVersion(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#BDBDBD] accent-[#0A0A0A]"
+                  className="h-4 w-4 border-[#8D8D8D] accent-[#161616]"
                 />
                 Record as New Version (archives previous link)
               </label>
@@ -881,7 +877,7 @@ export function AdminTemplatesPage() {
           </div>
 
           {createNewVersion ? (
-            <div className="grid gap-3 rounded-md border border-[#BDBDBD] bg-[#FAFAFA] p-3 sm:grid-cols-2">
+            <div className="grid gap-3 border border-[#8D8D8D] bg-[#F4F4F4] p-3 sm:grid-cols-2">
               <input
                 type="text"
                 placeholder="Version label (e.g., v2.0 — AY 2027/2028)"
@@ -927,7 +923,7 @@ export function AdminTemplatesPage() {
             onClick={() =>
               downloadTextFile("spensada-template-import-sample.csv", SAMPLE_TEMPLATE_CSV)
             }
-            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0A0A0A] underline"
+            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#161616] underline"
           >
             <Download className="h-3.5 w-3.5" /> Download Sample Template CSV
           </button>
@@ -1023,9 +1019,9 @@ export function AdminTemplatesPage() {
             </div>
           </div>
 
-          <div className="space-y-2 rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-3">
+          <div className="space-y-2 border border-[#E0E0E0] bg-[#F4F4F4] p-3">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold text-[#0A0A0A]">
+              <span className="text-[12px] font-semibold text-[#161616]">
                 Included Templates ({packItems.length})
               </span>
               <button
@@ -1038,7 +1034,7 @@ export function AdminTemplatesPage() {
                     ]);
                   }
                 }}
-                className="text-[12px] font-semibold text-[#0A0A0A] underline"
+                className="text-[12px] font-semibold text-[#161616] underline"
               >
                 + Add Item
               </button>

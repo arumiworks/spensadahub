@@ -60,10 +60,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     label: string;
     icon: typeof LayoutTemplate;
   }> = [
-    { key: "templates", label: "Design Templates", icon: LayoutTemplate },
-    { key: "packs", label: "Template Packs", icon: Layers },
-    { key: "events", label: "School Events", icon: Calendar },
-    { key: "tasks", label: "Design Tasks", icon: CheckSquare },
+    { key: "templates", label: "Templates", icon: LayoutTemplate },
+    { key: "packs", label: "Packs", icon: Layers },
+    { key: "events", label: "Events", icon: Calendar },
+    { key: "tasks", label: "Tasks", icon: CheckSquare },
   ];
 
   const hasAny =
@@ -74,11 +74,11 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       data.tasks.length > 0);
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex items-start justify-center bg-black/45 p-4 pt-16 backdrop-blur-[1px]">
+    <div className="no-print fixed inset-0 z-50 flex items-start justify-center bg-[rgb(22_22_22_/_0.5)] p-4 pt-16">
       <div className="fixed inset-0" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-lg border border-[#BDBDBD] bg-white shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-[#E5E5E5] px-4 py-3">
-          <Search className="h-4 w-4 shrink-0 text-[#737373]" />
+      <div className="relative z-10 w-full max-w-2xl overflow-hidden bg-white">
+        <div className="flex items-center gap-3 px-4 py-3">
+          <Search className="h-4 w-4 shrink-0 text-[#525252]" />
           <input
             ref={inputRef}
             type="text"
@@ -89,26 +89,24 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                 goTo(`/templates?q=${encodeURIComponent(query.trim())}`);
               }
             }}
-            placeholder="Search resources, TPL-DAWE codes, events, or formats..."
-            className="w-full bg-transparent text-[14px] text-[#0A0A0A] placeholder:text-[#8A8A8A] focus:outline-none"
+            placeholder="Search templates, events, and tasks"
+            className="w-full bg-transparent text-[14px] text-[#161616] placeholder:text-[#a8a8a8] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-[#737373] transition-colors hover:bg-[#F2F2F2] hover:text-[#0A0A0A]"
+            className="flex h-8 w-8 items-center justify-center text-[#161616] hover:bg-[#e8e8e8]"
             aria-label="Close search"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-3">
+        <div className="max-h-[60vh] overflow-y-auto">
           {!debounced ? (
-            <div className="space-y-3 p-2.5 text-[13px] text-[#525252]">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.05em] text-[#737373] uppercase">
-                Quick Search Suggestions
-              </p>
-              <div className="flex flex-wrap gap-1.5">
+            <div className="space-y-3 px-4 py-4 text-[14px] text-[#525252]">
+              <p>Try a search</p>
+              <div className="flex flex-wrap gap-2">
                 {[
                   "MPLS",
                   "Teacher's Day",
@@ -122,7 +120,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                     key={kw}
                     type="button"
                     onClick={() => setQuery(kw)}
-                    className="rounded border border-[#E0E0E0] bg-[#FAFAFA] px-2.5 py-1 text-[12px] font-medium text-[#262626] transition-colors hover:border-[#0A0A0A] hover:bg-white"
+                    className="bg-[#e0e0e0] px-3 py-1 text-[12px] text-[#161616] hover:bg-[#c6c6c6]"
                   >
                     {kw}
                   </button>
@@ -130,49 +128,42 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               </div>
             </div>
           ) : isFetching && !data ? (
-            <div className="p-6 text-center text-[13px] text-[#737373]">
-              Searching SPENSADA HUB D1 FTS5 index...
-            </div>
+            <div className="px-4 py-6 text-[14px] text-[#525252]">Searching</div>
           ) : !hasAny ? (
-            <div className="p-6 text-center">
-              <p className="text-[13.5px] font-semibold text-[#0A0A0A]">
-                No results found for "{debounced}".
-              </p>
-              <p className="mt-1 text-[12px] text-[#525252]">
-                Try another keyword or submit a New Template Request to the publication team.
-              </p>
+            <div className="px-4 py-6">
+              <p className="text-[14px] text-[#161616]">No results for "{debounced}".</p>
               <button
                 type="button"
                 onClick={() => goTo(`/guide?requestTitle=${encodeURIComponent(debounced)}#request`)}
-                className="ds-btn-primary mt-3"
+                className="ds-btn-primary mt-4"
               >
-                + Submit Template Request "{debounced}"
+                Request this template
               </button>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-4 py-2">
               {groups.map((grp) => {
                 const list = data?.[grp.key] ?? [];
                 if (list.length === 0) return null;
                 const Icon = grp.icon;
                 return (
                   <div key={grp.key}>
-                    <p className="px-2 pb-1 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[#737373] uppercase">
+                    <p className="px-4 pb-1 text-[12px] tracking-[0.32px] text-[#525252]">
                       {grp.label}
                     </p>
-                    <div className="space-y-0.5">
+                    <div>
                       {list.map((hit) => (
                         <button
                           key={`${hit.entityType}-${hit.entityId}`}
                           type="button"
                           onClick={() => goTo(hit.href)}
-                          className="flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[#F5F5F5]"
+                          className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[#e8e8e8]"
                         >
-                          <Icon className="h-4 w-4 shrink-0 text-[#0A0A0A]" />
+                          <Icon className="h-4 w-4 shrink-0 text-[#161616]" />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
                               <span className="ds-code">{hit.code}</span>
-                              <span className="truncate text-[13px] font-semibold text-[#0A0A0A]">
+                              <span className="truncate text-[14px] text-[#161616]">
                                 {hit.title}
                               </span>
                             </div>
@@ -186,11 +177,6 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               })}
             </div>
           )}
-        </div>
-
-        <div className="flex items-center justify-between border-t border-[#EDEDED] bg-[#FAFAFA] px-4 py-2 text-[11px] text-[#737373]">
-          <span>Press Enter to open full search results in Catalog</span>
-          <span className="font-mono">ESC to close</span>
         </div>
       </div>
     </div>

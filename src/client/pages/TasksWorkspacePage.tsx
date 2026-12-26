@@ -156,16 +156,15 @@ export function TasksWorkspacePage({ mode }: { mode: "mine" | "admin" }) {
     title: string;
     match: (t: TaskListItem) => boolean;
   }> = [
-    { key: "todo", title: "○ Not Started", match: (t) => t.status === "todo" },
-    { key: "in_progress", title: "◐ In Progress", match: (t) => t.status === "in_progress" },
-    { key: "in_review", title: "◈ In Review", match: (t) => t.status === "in_review" },
-    { key: "done", title: "● Done", match: (t) => t.status === "done" },
+    { key: "todo", title: "Not started", match: (t) => t.status === "todo" },
+    { key: "in_progress", title: "In progress", match: (t) => t.status === "in_progress" },
+    { key: "in_review", title: "In review", match: (t) => t.status === "in_review" },
+    { key: "done", title: "Done", match: (t) => t.status === "done" },
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={isAdminMode ? "OPERATIONS / TASK CONTROL" : "WORKSPACE / MY TASKS"}
         title={isAdminMode ? "Manage Events & Publication Tasks" : "My Design Tasks (PIC)"}
         description={
           isAdminMode
@@ -223,20 +222,20 @@ export function TasksWorkspacePage({ mode }: { mode: "mine" | "admin" }) {
       <div className="flex flex-wrap items-center gap-1.5">
         {[
           { value: "", label: "All Statuses" },
-          { value: "todo", label: "○ Not Started" },
-          { value: "in_progress", label: "◐ In Progress" },
-          { value: "in_review", label: "◈ In Review" },
-          { value: "done", label: "● Done" },
-          { value: "overdue", label: "! Overdue" },
+          { value: "todo", label: "Not started" },
+          { value: "in_progress", label: "In progress" },
+          { value: "in_review", label: "In review" },
+          { value: "done", label: "Done" },
+          { value: "overdue", label: "Overdue" },
         ].map((f) => (
           <button
             key={f.value}
             type="button"
             onClick={() => setStatusFilter(f.value)}
-            className={`min-h-[32px] rounded-md border px-3 text-[12px] font-medium transition-colors ${
+            className={`min-h-[32px] border px-3 text-[12px] font-medium transition-colors ${
               statusFilter === f.value
-                ? "border-[#0A0A0A] bg-[#0A0A0A] font-semibold text-white"
-                : "border-[#D4D4D4] bg-white text-[#404040] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                ? "border-[#161616] bg-[#161616] font-semibold text-white"
+                : "border-[#C6C6C6] bg-white text-[#525252] hover:border-[#161616] hover:text-[#161616]"
             }`}
           >
             {f.label}
@@ -245,9 +244,9 @@ export function TasksWorkspacePage({ mode }: { mode: "mine" | "admin" }) {
       </div>
 
       {isLoading ? (
-        <div className="h-64 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]" />
+        <div className="h-64 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />
       ) : !tasks?.length ? (
-        <div className="rounded-lg border border-dashed border-[#BDBDBD] bg-white p-10 text-center text-[13.5px] text-[#525252]">
+        <div className="border border-dashed border-[#8D8D8D] bg-white p-10 text-center text-[13.5px] text-[#525252]">
           {isAdminMode
             ? "No tasks match this filter."
             : "No design tasks are currently assigned to you."}
@@ -257,15 +256,12 @@ export function TasksWorkspacePage({ mode }: { mode: "mine" | "admin" }) {
           {kanbanColumns.map((col) => {
             const colTasks = tasks.filter(col.match);
             return (
-              <div
-                key={col.key}
-                className="flex flex-col rounded-lg border border-[#E0E0E0] bg-[#F5F5F5] p-3"
-              >
+              <div key={col.key} className="flex flex-col border border-[#E0E0E0] bg-[#F4F4F4] p-3">
                 <div className="flex items-center justify-between px-1 pb-2.5">
-                  <h2 className="font-mono text-[11px] font-semibold tracking-wider text-[#262626] uppercase">
+                  <h2 className="font-mono text-[11px] font-semibold tracking-wider text-[#161616]">
                     {col.title}
                   </h2>
-                  <span className="rounded border border-[#D4D4D4] bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0A0A0A]">
+                  <span className="border border-[#C6C6C6] bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-[#161616]">
                     {colTasks.length}
                   </span>
                 </div>
@@ -283,14 +279,14 @@ export function TasksWorkspacePage({ mode }: { mode: "mine" | "admin" }) {
                           <TaskStatusBadge status="overdue" />
                         ) : null}
                       </div>
-                      <p className="mt-1.5 text-[13.5px] font-semibold text-[#0A0A0A]">{t.title}</p>
-                      <p className="mt-0.5 truncate text-[12px] text-[#737373]">{t.eventTitle}</p>
-                      <div className="mt-3 flex items-center justify-between border-t border-[#EDEDED] pt-2 text-[11.5px] text-[#525252]">
+                      <p className="mt-1.5 text-[13.5px] font-semibold text-[#161616]">{t.title}</p>
+                      <p className="mt-0.5 truncate text-[12px] text-[#525252]">{t.eventTitle}</p>
+                      <div className="mt-3 flex items-center justify-between border-t border-[#E0E0E0] pt-2 text-[11.5px] text-[#525252]">
                         <span>{t.picName ?? "No PIC"}</span>
                         <span
                           className={`font-mono ${
                             t.effectiveStatus === "overdue"
-                              ? "font-semibold text-[#0A0A0A] underline"
+                              ? "font-semibold text-[#161616] underline"
                               : ""
                           }`}
                         >
@@ -325,12 +321,12 @@ export function TasksWorkspacePage({ mode }: { mode: "mine" | "admin" }) {
                       <button
                         type="button"
                         onClick={() => setSelectedTaskId(t.id)}
-                        className="text-left font-semibold text-[#0A0A0A] hover:underline"
+                        className="text-left font-semibold text-[#161616] hover:underline"
                       >
                         {t.title}
                       </button>
                       {t.templateTitle ? (
-                        <span className="block text-[12px] text-[#737373]">
+                        <span className="block text-[12px] text-[#525252]">
                           Template: {t.templateTitle}
                         </span>
                       ) : null}
@@ -339,16 +335,16 @@ export function TasksWorkspacePage({ mode }: { mode: "mine" | "admin" }) {
                       <button
                         type="button"
                         onClick={() => navigate(`/events/${t.eventSlug}`)}
-                        className="text-left text-[12.5px] font-medium text-[#0A0A0A] hover:underline"
+                        className="text-left text-[12.5px] font-medium text-[#161616] hover:underline"
                       >
                         <span className="ds-code mr-1">{t.eventCode}</span>
                         {t.eventTitle}
                       </button>
                     </td>
-                    <td className="font-medium text-[#262626]">{t.picName ?? "Unassigned"}</td>
-                    <td className="font-mono text-[12px] text-[#262626]">
+                    <td className="font-medium text-[#161616]">{t.picName ?? "Unassigned"}</td>
+                    <td className="font-mono text-[12px] text-[#161616]">
                       {formatWibDate(t.deadlineDate, "short")}
-                      <span className="block font-sans text-[11px] text-[#737373]">
+                      <span className="block font-sans text-[11px] text-[#525252]">
                         {t.urgencyLabel}
                       </span>
                     </td>

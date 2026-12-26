@@ -1,29 +1,20 @@
 import type { ReactNode } from "react";
 
 export function PageHeader({
-  eyebrow,
   title,
   description,
   actions,
 }: {
-  eyebrow?: string;
   title: string;
   description?: string;
   actions?: ReactNode;
 }) {
   return (
-    <div className="no-print flex flex-col justify-between gap-4 border-b border-[#E5E5E5] pb-4 sm:flex-row sm:items-end">
+    <div className="no-print flex flex-col justify-between gap-4 pb-2 sm:flex-row sm:items-end">
       <div className="min-w-0">
-        {eyebrow ? (
-          <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#737373] uppercase">
-            {eyebrow}
-          </p>
-        ) : null}
-        <h1 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-[#0A0A0A] sm:text-[22px]">
-          {title}
-        </h1>
+        <h1 className="text-[28px] leading-9 font-normal text-[#161616]">{title}</h1>
         {description ? (
-          <p className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-[#525252]">
+          <p className="mt-2 text-[14px] leading-5 tracking-[0.16px] text-[#525252]">
             {description}
           </p>
         ) : null}
@@ -50,28 +41,15 @@ export function MetricStrip({ items, columns = 4 }: { items: MetricItem[]; colum
         : "sm:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <div
-      className={`ds-panel grid divide-y divide-[#E5E5E5] overflow-hidden sm:divide-x sm:divide-y-0 ${colClass}`}
-    >
+    <div className={`grid gap-px bg-[#e0e0e0] ${colClass}`}>
       {items.map((item) => {
         const inner = (
           <>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-medium tracking-[0.05em] text-[#737373] uppercase">
-                {item.label}
-              </span>
-              {item.badge ? (
-                <span className="rounded bg-[#0A0A0A] px-1.5 py-0.5 font-mono text-[10px] font-medium text-white uppercase">
-                  {item.badge}
-                </span>
-              ) : null}
-            </div>
-            <p className="mt-2 font-mono text-[24px] leading-none font-semibold tracking-tight text-[#0A0A0A] tabular-nums sm:text-[26px]">
+            <span className="text-[12px] tracking-[0.32px] text-[#525252]">{item.label}</span>
+            <p className="mt-2 text-[28px] leading-9 font-normal text-[#161616] tabular-nums">
               {item.value}
             </p>
-            {item.sublabel ? (
-              <p className="mt-1.5 truncate text-[12px] text-[#525252]">{item.sublabel}</p>
-            ) : null}
+            {item.badge ? <span className="ds-tag ds-tag-red mt-2">{item.badge}</span> : null}
           </>
         );
 
@@ -81,7 +59,7 @@ export function MetricStrip({ items, columns = 4 }: { items: MetricItem[]; colum
               key={item.label}
               type="button"
               onClick={item.onClick}
-              className="p-4 text-left transition-colors hover:bg-[#FAFAFA]"
+              className="bg-white p-4 text-left transition-colors hover:bg-[#e8e8e8]"
             >
               {inner}
             </button>
@@ -89,7 +67,7 @@ export function MetricStrip({ items, columns = 4 }: { items: MetricItem[]; colum
         }
 
         return (
-          <div key={item.label} className="p-4">
+          <div key={item.label} className="bg-white p-4">
             {inner}
           </div>
         );
@@ -110,8 +88,10 @@ export function SectionHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-2">
       <div>
-        <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">{title}</h2>
-        {description ? <p className="mt-0.5 text-[13px] text-[#525252]">{description}</p> : null}
+        <h2 className="text-[20px] leading-7 font-normal text-[#161616]">{title}</h2>
+        {description ? (
+          <p className="mt-1 text-[14px] leading-5 text-[#525252]">{description}</p>
+        ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -129,17 +109,17 @@ export function Callout({
 }) {
   if (emphasis === "inverted") {
     return (
-      <div className="rounded-md border border-[#0A0A0A] bg-[#0A0A0A] px-3.5 py-2.5 text-[13px] text-white">
+      <div className="bg-[#161616] px-4 py-3 text-[14px] text-white">
         {title ? <p className="font-semibold text-white">{title}</p> : null}
-        <div className={title ? "mt-1 text-[#E5E5E5]" : "text-[#E5E5E5]"}>{children}</div>
+        <div className={title ? "mt-1 text-[#c6c6c6]" : "text-[#c6c6c6]"}>{children}</div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-md border border-[#E0E0E0] border-l-[3px] border-l-[#0A0A0A] bg-[#FAFAFA] px-3.5 py-2.5 text-[13px] text-[#262626]">
-      {title ? <p className="font-semibold text-[#0A0A0A]">{title}</p> : null}
-      <div className={title ? "mt-0.5 text-[#404040]" : "text-[#404040]"}>{children}</div>
+    <div className="ds-inline-info">
+      {title ? <p className="font-semibold text-[#161616]">{title}</p> : null}
+      <div className={title ? "mt-1 text-[#525252]" : "text-[#525252]"}>{children}</div>
     </div>
   );
 }

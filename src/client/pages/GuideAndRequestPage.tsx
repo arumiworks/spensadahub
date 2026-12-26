@@ -30,7 +30,7 @@ const GUIDE_STEPS = [
   "Search for your event or design format from Overview or Template Catalog.",
   "Select the template that best matches your event type and dimension requirements.",
   "Review dimensions, orientation, and print/export guidelines.",
-  "Click the primary EDIT IN CANVA button.",
+  "Click Edit in Canva.",
   "The Canva template page will open automatically in a new browser tab or app.",
   "Make a copy of the template (Use Template / Make a Copy) before editing.",
   "Update event title, date, location, or photos as needed.",
@@ -84,7 +84,6 @@ export function GuideAndRequestPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="DOCUMENTATION / SOP & REQUESTS"
         title="Usage Guide & Template Request"
         description="SPENSADA HUB is our central design management and discovery portal. All graphic editing continues in Canva."
       />
@@ -100,12 +99,12 @@ export function GuideAndRequestPage() {
           {GUIDE_STEPS.map((step, idx) => (
             <div
               key={step}
-              className="flex items-start gap-3 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] p-3.5"
+              className="flex items-start gap-3 border border-[#E0E0E0] bg-[#F4F4F4] p-3.5"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#0A0A0A] font-mono text-[11px] font-semibold text-white">
-                {String(idx + 1).padStart(2, "0")}
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#161616] font-mono text-[11px] font-semibold text-white">
+                {idx + 1}
               </span>
-              <p className="text-[13px] leading-snug font-medium text-[#262626]">{step}</p>
+              <p className="text-[13px] leading-snug font-medium text-[#161616]">{step}</p>
             </div>
           ))}
         </div>
@@ -119,9 +118,9 @@ export function GuideAndRequestPage() {
       {/* Submit New Template Request */}
       <section id="request" className="grid gap-6 lg:grid-cols-12">
         <div className="ds-panel p-5 lg:col-span-6">
-          <div className="flex items-center gap-2 border-b border-[#EDEDED] pb-3">
-            <PlusCircle className="h-4 w-4 text-[#0A0A0A]" />
-            <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+          <div className="flex items-center gap-2 border-b border-[#E0E0E0] pb-3">
+            <PlusCircle className="h-4 w-4 text-[#161616]" />
+            <h2 className="text-[15px] font-semibold text-[#161616]">
               Submit a New Template Request
             </h2>
           </div>
@@ -228,42 +227,42 @@ export function GuideAndRequestPage() {
         </div>
 
         <div className="ds-panel p-5 lg:col-span-6">
-          <div className="border-b border-[#EDEDED] pb-3">
-            <h2 className="text-[15px] font-semibold text-[#0A0A0A]">My Request History</h2>
+          <div className="border-b border-[#E0E0E0] pb-3">
+            <h2 className="text-[15px] font-semibold text-[#161616]">My Request History</h2>
           </div>
           <div className="mt-4 space-y-2.5">
             {!myRequests?.length ? (
-              <p className="rounded border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-6 text-center text-[13px] text-[#737373]">
+              <p className="border border-dashed border-[#C6C6C6] bg-[#F4F4F4] p-6 text-center text-[13px] text-[#525252]">
                 No template requests submitted yet.
               </p>
             ) : (
               myRequests.map((req) => (
                 <div
                   key={req.id}
-                  className="space-y-1.5 rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-3.5"
+                  className="space-y-1.5 border border-[#E0E0E0] bg-[#F4F4F4] p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="ds-code">{req.code}</span>
                     <RequestStatusBadge status={req.status} />
                   </div>
-                  <h3 className="text-[13.5px] font-semibold text-[#0A0A0A]">{req.title}</h3>
+                  <h3 className="text-[13.5px] font-semibold text-[#161616]">{req.title}</h3>
                   <p className="text-[12.5px] text-[#525252]">{req.description}</p>
                   {req.adminNotes ? (
-                    <p className="rounded border border-[#E0E0E0] bg-white px-2.5 py-1.5 text-[12px] text-[#262626]">
-                      <strong className="text-[#0A0A0A]">Admin Notes:</strong> {req.adminNotes}
+                    <p className="border border-[#E0E0E0] bg-white px-2.5 py-1.5 text-[12px] text-[#161616]">
+                      <strong className="text-[#161616]">Admin Notes:</strong> {req.adminNotes}
                     </p>
                   ) : null}
                   {req.fulfilledTemplateSlug ? (
                     <button
                       type="button"
                       onClick={() => navigate(`/templates/${req.fulfilledTemplateSlug}`)}
-                      className="text-[12px] font-semibold text-[#0A0A0A] underline"
+                      className="text-[12px] font-semibold text-[#161616] underline"
                     >
                       Open Fulfilled Template: {req.fulfilledTemplateCode} —{" "}
                       {req.fulfilledTemplateTitle}
                     </button>
                   ) : null}
-                  <p className="font-mono text-[11px] text-[#737373]">
+                  <p className="font-mono text-[11px] text-[#525252]">
                     Submitted {formatWibDate(req.createdAt, "short")}
                   </p>
                 </div>

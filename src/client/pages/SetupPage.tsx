@@ -1,5 +1,4 @@
 import { useMutation } from "@tanstack/react-query";
-import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { apiRequest } from "../lib/api";
 import { useAppSession } from "../lib/auth-context";
@@ -42,35 +41,20 @@ export function SetupPage() {
   const brand = authStatus?.brand;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] p-4">
-      <div className="ds-panel w-full max-w-lg p-6 shadow-sm sm:p-8">
-        <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-4">
-          <img
-            src="/icons/logo-spensada.svg"
-            alt="SPENSADA HUB Logo"
-            className="h-10 w-10 rounded-md border border-[#E0E0E0] object-contain"
-          />
-          <div>
-            <span className="inline-flex items-center gap-1 rounded border border-[#0A0A0A] bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10.5px] font-medium text-white uppercase">
-              <ShieldCheck className="h-3 w-3" /> System Bootstrap / D1 Init
-            </span>
-            <h1 className="mt-1 text-[19px] font-semibold tracking-tight text-[#0A0A0A]">
-              Activate {brand?.appTitle ?? "SPENSADA HUB"}
-            </h1>
-          </div>
+    <div className="flex min-h-screen items-center justify-center bg-[#f4f4f4] p-4">
+      <div className="w-full max-w-lg bg-white p-8">
+        <div className="flex items-center gap-3">
+          <img src="/icons/logo-spensada.svg" alt="" className="h-8 w-8 object-contain" />
+          <h1 className="text-[28px] leading-9 font-normal text-[#161616]">
+            Set up {brand?.appTitle ?? "SPENSADA HUB"}
+          </h1>
         </div>
 
-        <p className="mt-3 text-[13px] leading-relaxed text-[#525252]">
-          The D1 database is still empty. Create the first{" "}
-          <strong className="text-[#0A0A0A]">Super Admin</strong> account for SMP Negeri 1 Dawe
-          Kudus. This setup page will lock automatically once the Super Admin is active.
+        <p className="mt-4 text-[14px] leading-5 text-[#525252]">
+          Create the first Super Admin account. This page locks after setup is complete.
         </p>
 
-        {errorMsg ? (
-          <div className="mt-4 rounded-md border border-[#0A0A0A] border-l-[3px] bg-[#FAFAFA] px-3.5 py-2.5 text-[13px] font-medium text-[#0A0A0A]">
-            {errorMsg}
-          </div>
-        ) : null}
+        {errorMsg ? <div className="ds-inline-error mt-4">{errorMsg}</div> : null}
 
         <form
           onSubmit={(e) => {
@@ -78,11 +62,14 @@ export function SetupPage() {
             setErrorMsg(null);
             setupMutation.mutate();
           }}
-          className="mt-5 space-y-4"
+          className="mt-8 space-y-6"
         >
           <div>
-            <label className="ds-label">Admin Full Name</label>
+            <label className="ds-label" htmlFor="setup-name">
+              Full name
+            </label>
             <input
+              id="setup-name"
               type="text"
               required
               value={name}
@@ -92,8 +79,11 @@ export function SetupPage() {
           </div>
 
           <div>
-            <label className="ds-label">Official Admin Email (Whitelisted)</label>
+            <label className="ds-label" htmlFor="setup-email">
+              Admin email
+            </label>
             <input
+              id="setup-email"
               type="email"
               required
               value={email}
@@ -103,10 +93,12 @@ export function SetupPage() {
           </div>
 
           <div>
-            <label className="ds-label">WhatsApp Number (Optional)</label>
+            <label className="ds-label" htmlFor="setup-whatsapp">
+              WhatsApp number
+            </label>
             <input
+              id="setup-whatsapp"
               type="tel"
-              placeholder="0812xxxxxxxx"
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
               className="ds-input"
@@ -114,43 +106,38 @@ export function SetupPage() {
           </div>
 
           <div>
-            <label className="ds-label">Super Admin Password (min. 8 characters)</label>
+            <label className="ds-label" htmlFor="setup-password">
+              Password
+            </label>
             <input
+              id="setup-password"
               type="password"
               required
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 8 characters"
               className="ds-input"
             />
           </div>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-3.5">
+          <label className="flex cursor-pointer items-start gap-3">
             <input
               type="checkbox"
               checked={seedInitialData}
               onChange={(e) => setSeedInitialData(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[#BDBDBD] accent-[#0A0A0A]"
+              className="mt-1 h-4 w-4 accent-[#0f62fe]"
             />
-            <span className="text-[13px] text-[#404040]">
-              <strong className="block font-semibold text-[#0A0A0A]">
-                Load Initial Seed &amp; SMP 1 Dawe 2026/2027 Calendar Framework
-              </strong>
-              <span className="text-[12px] text-[#737373]">
-                Automatically populates 15 Categories, 10 Color Themes, 14 Format Presets, 16 Sample
-                Templates, 4 Template Packs, and the July–June Academic Event Calendar.
-              </span>
+            <span className="text-[14px] text-[#161616]">
+              Load the 2026/2027 school catalog and calendar
             </span>
           </label>
 
           <button
             type="submit"
             disabled={setupMutation.isPending}
-            className="ds-btn-primary min-h-[40px] w-full"
+            className="ds-btn-primary w-full"
           >
-            <CheckCircle2 className="h-4 w-4" />
-            {setupMutation.isPending ? "Initializing D1 Database..." : "Activate SPENSADA HUB Now"}
+            {setupMutation.isPending ? "Creating account" : "Create Super Admin"}
           </button>
         </form>
       </div>

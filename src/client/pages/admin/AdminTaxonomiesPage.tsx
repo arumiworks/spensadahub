@@ -25,9 +25,9 @@ export function AdminTaxonomiesPage() {
 
   const [newThemeOpen, setNewThemeOpen] = useState(false);
   const [themeName, setThemeName] = useState("");
-  const [primaryHex, setPrimaryHex] = useState("#0A0A0A");
-  const [secondaryHex, setSecondaryHex] = useState("#404040");
-  const [accentHex, setAccentHex] = useState("#737373");
+  const [primaryHex, setPrimaryHex] = useState("#161616");
+  const [secondaryHex, setSecondaryHex] = useState("#525252");
+  const [accentHex, setAccentHex] = useState("#525252");
   const [usageHint, setUsageHint] = useState("");
 
   const [newFormatOpen, setNewFormatOpen] = useState(false);
@@ -108,7 +108,7 @@ export function AdminTaxonomiesPage() {
           primaryHex,
           secondaryHex,
           accentHex,
-          bgSoftHex: "#FAFAFA",
+          bgSoftHex: "#F4F4F4",
           usageHint,
         }),
       }),
@@ -147,7 +147,6 @@ export function AdminTaxonomiesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="SYSTEM / TAXONOMIES & ACADEMIC YEARS"
         title="Taxonomies & Academic Years"
         description="Manage Academic Years (including 1-Click Calendar Duplication), 15 Categories, 10 Color Themes, and 14 Dimension Format Presets."
       />
@@ -176,9 +175,9 @@ export function AdminTaxonomiesPage() {
             <div key={y.id} className="ds-panel flex flex-col justify-between p-5">
               <div>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[18px] font-semibold text-[#0A0A0A]">AY {y.name}</h2>
+                  <h2 className="text-[18px] font-semibold text-[#161616]">AY {y.name}</h2>
                   {y.isActive ? (
-                    <span className="inline-flex items-center gap-1 rounded border border-[#0A0A0A] bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-[11px] font-medium text-white uppercase">
+                    <span className="inline-flex items-center gap-1 border border-[#161616] bg-[#161616] px-2.5 py-0.5 font-mono text-[11px] font-medium text-white">
                       <CheckCircle2 className="h-3 w-3" /> Active
                     </span>
                   ) : null}
@@ -187,7 +186,7 @@ export function AdminTaxonomiesPage() {
                   Period: {y.startDate} to {y.endDate}
                 </p>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2 border-t border-[#EDEDED] pt-4">
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E0E0E0] pt-4">
                 {!y.isActive ? (
                   <button
                     type="button"
@@ -221,15 +220,15 @@ export function AdminTaxonomiesPage() {
               return (
                 <div key={cat.id} className="ds-panel p-4">
                   <div className="flex items-center gap-2">
-                    <FolderTree className="h-4 w-4 text-[#0A0A0A]" />
+                    <FolderTree className="h-4 w-4 text-[#161616]" />
                     <span className="ds-code">{cat.codeNum}</span>
-                    <h3 className="text-[14px] font-semibold text-[#0A0A0A]">{cat.name}</h3>
+                    <h3 className="text-[14px] font-semibold text-[#161616]">{cat.name}</h3>
                   </div>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {children.map((sc) => (
                       <span
                         key={sc.id}
-                        className="rounded border border-[#E5E5E5] bg-[#FAFAFA] px-2 py-0.5 text-[11.5px] text-[#404040]"
+                        className="border border-[#E0E0E0] bg-[#F4F4F4] px-2 py-0.5 text-[11.5px] text-[#525252]"
                       >
                         {sc.name}
                       </span>
@@ -262,7 +261,7 @@ export function AdminTaxonomiesPage() {
                 <tbody>
                   {(taxonomies?.themes ?? []).map((th) => (
                     <tr key={th.id}>
-                      <td className="font-semibold text-[#0A0A0A]">{th.name}</td>
+                      <td className="font-semibold text-[#161616]">{th.name}</td>
                       <td className="text-[12.5px] text-[#525252]">{th.usageHint}</td>
                       <td>
                         <span className="ds-code">{th.primaryHex}</span>
@@ -301,7 +300,7 @@ export function AdminTaxonomiesPage() {
                 <tbody>
                   {(taxonomies?.formats ?? []).map((f) => (
                     <tr key={f.id}>
-                      <td className="font-semibold text-[#0A0A0A]">{f.name}</td>
+                      <td className="font-semibold text-[#161616]">{f.name}</td>
                       <td className="font-mono text-[12px]">
                         {f.defaultWidth} × {f.defaultHeight} {f.defaultUnit}
                       </td>
@@ -364,12 +363,12 @@ export function AdminTaxonomiesPage() {
               />
             </div>
           </div>
-          <label className="flex items-center gap-2 text-[13px] font-medium text-[#262626]">
+          <label className="flex items-center gap-2 text-[13px] font-medium text-[#161616]">
             <input
               type="checkbox"
               checked={activateTarget}
               onChange={(e) => setActivateTarget(e.target.checked)}
-              className="h-4 w-4 rounded border-[#BDBDBD] accent-[#0A0A0A]"
+              className="h-4 w-4 border-[#8D8D8D] accent-[#161616]"
             />
             Activate immediately as the current Academic Year
           </label>
@@ -472,7 +471,7 @@ export function AdminTaxonomiesPage() {
                 type="text"
                 value={primaryHex}
                 onChange={(e) => setPrimaryHex(e.target.value)}
-                placeholder="#0A0A0A"
+                placeholder="#161616"
                 className="ds-input font-mono text-[12px]"
               />
             </div>
@@ -482,7 +481,7 @@ export function AdminTaxonomiesPage() {
                 type="text"
                 value={secondaryHex}
                 onChange={(e) => setSecondaryHex(e.target.value)}
-                placeholder="#404040"
+                placeholder="#525252"
                 className="ds-input font-mono text-[12px]"
               />
             </div>
@@ -492,7 +491,7 @@ export function AdminTaxonomiesPage() {
                 type="text"
                 value={accentHex}
                 onChange={(e) => setAccentHex(e.target.value)}
-                placeholder="#737373"
+                placeholder="#525252"
                 className="ds-input font-mono text-[12px]"
               />
             </div>

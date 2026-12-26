@@ -12,68 +12,68 @@ export const ROLE_LABELS: Record<UserRole, string> = {
 
 export const TASK_STATUS_META = {
   todo: {
-    label: "To Do",
-    dot: "○",
-    bgClass: "bg-[#FAFAFA] text-[#525252] border-[#D4D4D4]",
+    label: "To do",
+    dot: "",
+    bgClass: "ds-tag-gray",
   },
   in_progress: {
-    label: "In Progress",
-    dot: "◐",
-    bgClass: "bg-[#F5F5F5] text-[#0A0A0A] border-[#A3A3A3]",
+    label: "In progress",
+    dot: "",
+    bgClass: "ds-tag-blue",
   },
   in_review: {
-    label: "In Review",
-    dot: "◈",
-    bgClass: "bg-white text-[#0A0A0A] border-[#0A0A0A] border-dashed",
+    label: "In review",
+    dot: "",
+    bgClass: "ds-tag-purple",
   },
   done: {
     label: "Completed",
-    dot: "●",
-    bgClass: "bg-[#EFEFEF] text-[#0A0A0A] border-[#BDBDBD]",
+    dot: "",
+    bgClass: "ds-tag-green",
   },
   overdue: {
     label: "Overdue",
-    dot: "!",
-    bgClass: "bg-[#0A0A0A] text-white border-[#0A0A0A]",
+    dot: "",
+    bgClass: "ds-tag-red",
   },
   cancelled: {
     label: "Cancelled",
-    dot: "×",
-    bgClass: "bg-[#FAFAFA] text-[#8A8A8A] border-[#E5E5E5]",
+    dot: "",
+    bgClass: "ds-tag-gray",
   },
 } as const;
 
 export const TEMPLATE_STATUS_META: Record<TemplateStatus, { label: string; bgClass: string }> = {
   official: {
     label: "Official",
-    bgClass: "bg-[#0A0A0A] text-white border-[#0A0A0A]",
+    bgClass: "ds-tag-blue",
   },
   recommended: {
     label: "Recommended",
-    bgClass: "bg-white text-[#0A0A0A] border-[#0A0A0A]",
+    bgClass: "ds-tag-cyan",
   },
   seasonal: {
     label: "Seasonal",
-    bgClass: "bg-[#F5F5F5] text-[#404040] border-[#D4D4D4]",
+    bgClass: "ds-tag-teal",
   },
   archived: {
     label: "Archived",
-    bgClass: "bg-[#FAFAFA] text-[#737373] border-[#E5E5E5]",
+    bgClass: "ds-tag-gray",
   },
 };
 
 export const PRIORITY_META: Record<EventPriority, { label: string; bgClass: string }> = {
   normal: {
     label: "Normal",
-    bgClass: "bg-[#FAFAFA] text-[#525252] border-[#D4D4D4]",
+    bgClass: "ds-tag-gray",
   },
   important: {
     label: "Important",
-    bgClass: "bg-white text-[#0A0A0A] border-[#0A0A0A]",
+    bgClass: "ds-tag-blue",
   },
   urgent: {
     label: "Urgent",
-    bgClass: "bg-[#0A0A0A] text-white border-[#0A0A0A]",
+    bgClass: "ds-tag-red",
   },
 };
 

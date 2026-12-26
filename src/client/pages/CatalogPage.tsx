@@ -94,7 +94,6 @@ export function CatalogPage({ favoritesOnly = false }: { favoritesOnly?: boolean
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={favoritesOnly ? "COLLECTION / FAVORITES" : "LIBRARY / TEMPLATES"}
         title={favoritesOnly ? "My Favorite Templates" : "All Templates Catalog"}
         description={
           favoritesOnly
@@ -147,13 +146,13 @@ export function CatalogPage({ favoritesOnly = false }: { favoritesOnly?: boolean
           className="flex flex-col gap-2 sm:flex-row"
         >
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#737373]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#525252]" />
             <input
               type="text"
               value={draftQ}
               onChange={(e) => setDraftQ(e.target.value)}
               placeholder="Search title, keywords (e.g., MPLS, teacher, banner), or TPL-DAWE code..."
-              className="ds-input bg-[#FAFAFA] pl-9 focus:bg-white"
+              className="ds-input bg-[#F4F4F4] pl-9 focus:bg-white"
             />
           </div>
           <button type="submit" className="ds-btn-primary shrink-0 px-5">
@@ -161,7 +160,7 @@ export function CatalogPage({ favoritesOnly = false }: { favoritesOnly?: boolean
           </button>
         </form>
 
-        <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           <select
             aria-label="Filter Category"
             value={category}
@@ -177,7 +176,7 @@ export function CatalogPage({ favoritesOnly = false }: { favoritesOnly?: boolean
             <option value="">All Categories</option>
             {parentCategories.map((c) => (
               <option key={c.id} value={c.slug}>
-                {c.codeNum}. {c.name}
+                {c.name}
               </option>
             ))}
           </select>
@@ -250,11 +249,11 @@ export function CatalogPage({ favoritesOnly = false }: { favoritesOnly?: boolean
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EDEDED] pt-2.5 text-[12px] text-[#737373]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E0E0E0] pt-2.5 text-[12px] text-[#525252]">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <Filter className="h-3.5 w-3.5" />
             Showing{" "}
-            <strong className="font-mono text-[#0A0A0A]">{meta?.total ?? items.length}</strong>{" "}
+            <strong className="font-mono text-[#161616]">{meta?.total ?? items.length}</strong>{" "}
             templates
           </span>
           {hasFilters ? (
@@ -273,15 +272,12 @@ export function CatalogPage({ favoritesOnly = false }: { favoritesOnly?: boolean
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-            <div
-              key={n}
-              className="h-72 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]"
-            />
+            <div key={n} className="h-72 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#BDBDBD] bg-white p-10 text-center">
-          <h3 className="text-[16px] font-semibold text-[#0A0A0A]">
+        <div className="border border-dashed border-[#8D8D8D] bg-white p-10 text-center">
+          <h3 className="text-[16px] font-semibold text-[#161616]">
             {q ? "No matching templates found." : "No templates available in this category yet."}
           </h3>
           <p className="mx-auto mt-1.5 max-w-md text-[13px] text-[#525252]">

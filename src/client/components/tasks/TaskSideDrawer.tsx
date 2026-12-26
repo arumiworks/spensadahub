@@ -174,13 +174,13 @@ export function TaskSideDrawer({
     >
       {isLoading || !task ? (
         <div className="space-y-3">
-          <div className="h-24 animate-pulse rounded-md border border-[#E0E0E0] bg-[#F2F2F2]" />
-          <div className="h-44 animate-pulse rounded-md border border-[#E0E0E0] bg-[#F2F2F2]" />
+          <div className="h-24 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />
+          <div className="h-44 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />
         </div>
       ) : (
         <div className="space-y-5">
           {/* Header summary */}
-          <div className="ds-panel flex flex-wrap items-center justify-between gap-3 bg-[#FAFAFA] p-4">
+          <div className="ds-panel flex flex-wrap items-center justify-between gap-3 bg-[#F4F4F4] p-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <TaskStatusBadge status={task.effectiveStatus} />
@@ -188,9 +188,9 @@ export function TaskSideDrawer({
                   Deadline: {formatWibDate(task.deadlineDate, "long")} ({task.urgencyLabel})
                 </span>
               </div>
-              <p className="text-[13px] text-[#404040]">
-                PIC: <strong className="text-[#0A0A0A]">{task.picName ?? "Unassigned"}</strong>
-                {task.formatName ? ` • Format: ${task.formatName}` : ""}
+              <p className="text-[13px] text-[#525252]">
+                PIC: <strong className="text-[#161616]">{task.picName ?? "Unassigned"}</strong>
+                {task.formatName ? `, Format: ${task.formatName}` : ""}
               </p>
             </div>
 
@@ -214,11 +214,11 @@ export function TaskSideDrawer({
                   <img
                     src={task.templateThumbUrl}
                     alt={task.templateTitle}
-                    className="h-14 w-16 shrink-0 rounded border border-[#E5E5E5] bg-[#F5F5F5] object-contain p-1"
+                    className="h-14 w-16 shrink-0 border border-[#E0E0E0] bg-[#F4F4F4] object-contain p-1"
                   />
                 ) : null}
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] font-medium text-[#737373]">
+                  <p className="font-mono text-[11px] font-medium text-[#525252]">
                     Reference Template ({task.templateCode})
                   </p>
                   <button
@@ -227,7 +227,7 @@ export function TaskSideDrawer({
                       onClose();
                       if (task.templateSlug) navigate(`/templates/${task.templateSlug}`);
                     }}
-                    className="truncate text-[13.5px] font-semibold text-[#0A0A0A] hover:underline"
+                    className="truncate text-[13.5px] font-semibold text-[#161616] hover:underline"
                   >
                     {task.templateTitle}
                   </button>
@@ -255,7 +255,7 @@ export function TaskSideDrawer({
           {/* PIC Submission & Progress Form */}
           {canEditProgress && task.status !== "done" && task.status !== "cancelled" ? (
             <div className="ds-panel space-y-3 p-4">
-              <h3 className="text-[14px] font-semibold text-[#0A0A0A]">
+              <h3 className="text-[14px] font-semibold text-[#161616]">
                 Progress &amp; PIC Canva Design Submission
               </h3>
 
@@ -288,9 +288,9 @@ export function TaskSideDrawer({
                   }
                   className="ds-select w-auto font-medium"
                 >
-                  <option value="todo">○ Not Started</option>
-                  <option value="in_progress">◐ In Progress</option>
-                  <option value="in_review">◈ Request Review</option>
+                  <option value="todo">Not started</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="in_review">Request review</option>
                 </select>
 
                 <div className="flex gap-2">
@@ -317,9 +317,9 @@ export function TaskSideDrawer({
 
           {/* Coordinator / Admin Review Controls */}
           {isManager && task.status !== "cancelled" ? (
-            <div className="ds-panel space-y-3 bg-[#FAFAFA] p-4">
+            <div className="ds-panel space-y-3 bg-[#F4F4F4] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-[14px] font-semibold text-[#0A0A0A]">
+                <h3 className="text-[14px] font-semibold text-[#161616]">
                   Coordinator / Admin Review Panel
                 </h3>
                 {task.submissionCanvaUrl ? (
@@ -366,9 +366,9 @@ export function TaskSideDrawer({
           {/* Publication Portfolio Record */}
           {(task.status === "done" || task.publishedUrl || task.printStatusNotes) &&
           canEditProgress ? (
-            <div className="ds-panel space-y-3 bg-[#FAFAFA] p-4">
+            <div className="ds-panel space-y-3 bg-[#F4F4F4] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[#0A0A0A]">
+                <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[#161616]">
                   <Globe className="h-4 w-4" /> Published Post / Print Status Portfolio
                 </h3>
                 <a
@@ -410,20 +410,20 @@ export function TaskSideDrawer({
           ) : null}
 
           {/* Two-way Discussion & Activity History */}
-          <div className="space-y-3 border-t border-[#E5E5E5] pt-4">
-            <h3 className="text-[14px] font-semibold text-[#0A0A0A]">
+          <div className="space-y-3 border-t border-[#E0E0E0] pt-4">
+            <h3 className="text-[14px] font-semibold text-[#161616]">
               Activity &amp; Discussion History ({data.comments.length})
             </h3>
             <div className="space-y-2">
               {data.comments.map((cm) => (
-                <div key={cm.id} className="rounded-md border border-[#E5E5E5] bg-[#FAFAFA] p-3">
+                <div key={cm.id} className="border border-[#E0E0E0] bg-[#F4F4F4] p-3">
                   <div className="flex items-center justify-between gap-2 text-[12px]">
-                    <strong className="font-semibold text-[#0A0A0A]">{cm.authorName}</strong>
-                    <span className="font-mono text-[11px] text-[#737373]">
+                    <strong className="font-semibold text-[#161616]">{cm.authorName}</strong>
+                    <span className="font-mono text-[11px] text-[#525252]">
                       {formatWibDate(cm.createdAt, "datetime")}
                     </span>
                   </div>
-                  <p className="mt-1 text-[13px] text-[#404040]">{cm.message}</p>
+                  <p className="mt-1 text-[13px] text-[#525252]">{cm.message}</p>
                 </div>
               ))}
             </div>

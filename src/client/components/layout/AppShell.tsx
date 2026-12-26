@@ -89,6 +89,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         e.preventDefault();
         setSearchOpen(true);
       }
+      if (e.key === "Escape") {
+        setNotifOpen(false);
+        setMobileDrawerOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -130,13 +134,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         }),
       }),
     onSuccess: () => {
-      toast("success", "Password updated successfully.");
+      toast("success", "Password updated");
       setPasswordModalOpen(false);
       setCurrentPassword("");
       setNewPassword("");
     },
     onError: (err: Error) => {
-      toast("error", "Failed to update password", err.message);
+      toast("error", "Could not update password", err.message);
     },
   });
 
@@ -148,36 +152,36 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const portalNav: NavItem[] = [
     { label: "Overview", href: "/", icon: Home },
-    { label: "Template Catalog", href: "/templates", icon: LayoutGrid, matchPrefix: true },
-    { label: "Template Packs", href: "/packs", icon: Layers, matchPrefix: true },
-    { label: "School Events", href: "/events", icon: CalendarDays, matchPrefix: true },
-    { label: "Academic Calendar", href: "/calendar", icon: Calendar },
+    { label: "Templates", href: "/templates", icon: LayoutGrid, matchPrefix: true },
+    { label: "Packs", href: "/packs", icon: Layers, matchPrefix: true },
+    { label: "Events", href: "/events", icon: CalendarDays, matchPrefix: true },
+    { label: "Calendar", href: "/calendar", icon: Calendar },
     {
-      label: "My Design Tasks",
+      label: "My tasks",
       href: "/my-tasks",
       icon: CheckSquare,
       badge: activeMyTaskCount > 0 ? activeMyTaskCount : undefined,
     },
-    { label: "My Favorites", href: "/favorites", icon: Heart },
-    { label: "Brand Kit", href: "/brand-kit", icon: Palette },
-    { label: "Guide & Requests", href: "/guide", icon: BookOpen },
+    { label: "Favorites", href: "/favorites", icon: Heart },
+    { label: "Brand kit", href: "/brand-kit", icon: Palette },
+    { label: "Guide", href: "/guide", icon: BookOpen },
   ];
 
   const managementNav: NavItem[] = isManager
     ? [
-        { label: "Publication Dashboard", href: "/admin", icon: BarChart3 },
-        { label: "Manage Templates & Packs", href: "/admin/templates", icon: FolderKanban },
-        { label: "Manage Events & Tasks", href: "/admin/tasks", icon: CheckSquare },
-        { label: "Teacher Requests", href: "/admin/requests", icon: Inbox },
-        { label: "Taxonomies & Academic Years", href: "/admin/taxonomies", icon: Layers },
-        { label: "Reports & Portfolio", href: "/admin/reports", icon: FileBarChart2 },
+        { label: "Dashboard", href: "/admin", icon: BarChart3 },
+        { label: "Manage templates", href: "/admin/templates", icon: FolderKanban },
+        { label: "Manage tasks", href: "/admin/tasks", icon: CheckSquare },
+        { label: "Requests", href: "/admin/requests", icon: Inbox },
+        { label: "Taxonomies", href: "/admin/taxonomies", icon: Layers },
+        { label: "Reports", href: "/admin/reports", icon: FileBarChart2 },
       ]
     : [];
 
   const adminNav: NavItem[] = isSuperAdmin
     ? [
-        { label: "Users & CSV Import", href: "/admin/users", icon: Users },
-        { label: "Settings & Backup", href: "/admin/settings", icon: Settings },
+        { label: "Users", href: "/admin/users", icon: Users },
+        { label: "Settings", href: "/admin/settings", icon: Settings },
       ]
     : [];
 
@@ -187,9 +191,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (item.matchPrefix) return pathname === item.href || pathname.startsWith(`${item.href}/`);
     return pathname === item.href;
   };
-
-  const allNavItems = [...portalNav, ...managementNav, ...adminNav];
-  const activeSectionLabel = allNavItems.find((item) => isActive(item))?.label ?? "Console";
 
   const handleNavClick = (href: string) => {
     setMobileDrawerOpen(false);
@@ -210,11 +211,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (items.length === 0) return null;
     const isMini = collapsed && !forceExpanded;
     return (
-      <div className="space-y-0.5">
+      <div>
         {!isMini ? (
-          <p className="px-2.5 pb-1 font-mono text-[10.5px] font-semibold tracking-[0.07em] text-[#737373] uppercase">
-            {title}
-          </p>
+          <p className="px-4 pb-2 text-[12px] tracking-[0.32px] text-[#c6c6c6]">{title}</p>
         ) : null}
         {items.map((item) => {
           const Icon = item.icon;
@@ -225,18 +224,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => handleNavClick(item.href)}
               title={isMini ? item.label : undefined}
-              className={`flex min-h-[34px] w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors ${
+              className={`flex min-h-10 w-full items-center gap-3 px-4 text-left text-[14px] transition-colors ${
                 active
-                  ? "bg-[#F2F2F2] font-semibold text-[#0A0A0A] shadow-[inset_2px_0_0_#0A0A0A]"
-                  : "font-medium text-[#404040] hover:bg-[#F7F7F7] hover:text-[#0A0A0A]"
-              } ${isMini ? "justify-center px-1.5" : ""}`}
+                  ? "bg-[#393939] font-semibold text-white"
+                  : "font-normal text-[#c6c6c6] hover:bg-[#353535] hover:text-white"
+              } ${isMini ? "justify-center px-0" : ""}`}
             >
-              <Icon
-                className={`h-4 w-4 shrink-0 ${active ? "text-[#0A0A0A]" : "text-[#737373]"}`}
-              />
+              <Icon className="h-4 w-4 shrink-0" />
               {!isMini ? <span className="min-w-0 flex-1 truncate">{item.label}</span> : null}
               {!isMini && item.badge !== undefined ? (
-                <span className="rounded bg-[#0A0A0A] px-1.5 py-0.5 font-mono text-[10.5px] leading-none font-medium text-white">
+                <span className="bg-[#0f62fe] px-1.5 py-0.5 text-[12px] leading-none text-white">
                   {item.badge}
                 </span>
               ) : null}
@@ -248,83 +245,95 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#FAFAFA] text-[#0A0A0A]">
-      {/* Desktop Unified Collapsible Console Sidebar */}
+    <div className="flex min-h-screen bg-[#f4f4f4] text-[#161616]">
       <aside
-        className={`no-print sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#E0E0E0] bg-white transition-all duration-150 lg:flex ${
-          collapsed ? "w-[60px]" : "w-[248px]"
+        className={`no-print sticky top-0 hidden h-screen shrink-0 flex-col bg-[#161616] text-white transition-all duration-150 lg:flex ${
+          collapsed ? "w-12" : "w-64"
         }`}
       >
-        <div className="flex h-14 items-center justify-between gap-2 border-b border-[#E0E0E0] px-3">
+        <div className="flex h-12 items-center justify-between gap-2 px-3">
           <button
             type="button"
             onClick={() => handleNavClick("/")}
-            className="flex min-w-0 items-center gap-2.5 text-left"
+            className="flex min-w-0 items-center gap-3 text-left"
           >
             <img
               src={logoSrc}
-              alt="SMP Negeri 1 Dawe Logo"
-              className="h-7 w-7 shrink-0 rounded-md border border-[#E0E0E0] object-contain"
+              alt="SMP Negeri 1 Dawe"
+              className="h-6 w-6 shrink-0 object-contain"
             />
             {!collapsed ? (
-              <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-bold tracking-tight text-[#0A0A0A]">
-                  {brand?.appTitle ?? "SPENSADA HUB"}
-                </p>
-                <p className="truncate text-[11px] font-medium text-[#737373]">SMPN 1 Dawe Kudus</p>
-              </div>
+              <p className="truncate text-[14px] font-semibold text-white">
+                {brand?.appTitle ?? "SPENSADA HUB"}
+              </p>
             ) : null}
           </button>
-          <button
-            type="button"
-            onClick={() => setCollapsed((v) => !v)}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#737373] transition-colors hover:bg-[#F2F2F2] hover:text-[#0A0A0A]"
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-label="Toggle sidebar"
-          >
-            {collapsed ? (
-              <PanelLeftOpen className="h-4 w-4" />
-            ) : (
+          {!collapsed ? (
+            <button
+              type="button"
+              onClick={() => setCollapsed((v) => !v)}
+              className="flex h-8 w-8 shrink-0 items-center justify-center text-[#c6c6c6] transition-colors hover:bg-[#353535] hover:text-white"
+              title="Collapse sidebar"
+              aria-label="Collapse sidebar"
+            >
               <PanelLeftClose className="h-4 w-4" />
-            )}
-          </button>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setCollapsed(false)}
+              className="sr-only"
+              aria-label="Expand sidebar"
+            >
+              Expand
+            </button>
+          )}
         </div>
 
-        <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 py-3.5">
-          {renderNavGroup("Portal & Catalog", portalNav)}
-          {renderNavGroup("Publication Operations", managementNav)}
-          {renderNavGroup("Administration", adminNav)}
+        {collapsed ? (
+          <button
+            type="button"
+            onClick={() => setCollapsed(false)}
+            className="mx-auto mt-1 flex h-10 w-10 items-center justify-center text-[#c6c6c6] hover:bg-[#353535] hover:text-white"
+            title="Expand sidebar"
+            aria-label="Expand sidebar"
+          >
+            <PanelLeftOpen className="h-4 w-4" />
+          </button>
+        ) : null}
+
+        <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto py-4">
+          {renderNavGroup("Portal", portalNav)}
+          {renderNavGroup("Publication", managementNav)}
+          {renderNavGroup("Admin", adminNav)}
         </nav>
 
-        <div className="border-t border-[#E0E0E0] p-2.5">
+        <div className="shrink-0 p-3">
           {!collapsed && user ? (
-            <div className="rounded-md border border-[#E5E5E5] bg-[#FAFAFA] p-2.5">
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-[#0A0A0A] font-mono text-[11px] font-semibold text-white">
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#393939] text-[12px] text-white">
                   {userInitials}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12.5px] font-semibold text-[#0A0A0A]">{user.name}</p>
-                  <p className="truncate font-mono text-[10.5px] text-[#737373]">{user.email}</p>
+                  <p className="truncate text-[14px] text-white">{user.name}</p>
+                  <RoleBadge role={user.role} />
                 </div>
               </div>
-              <div className="mt-2">
-                <RoleBadge role={user.role} />
-              </div>
-              <div className="mt-2.5 flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setPasswordModalOpen(true)}
-                  className="ds-btn-secondary min-h-[30px] flex-1 px-2 text-[12px]"
+                  className="flex h-10 flex-1 items-center justify-center gap-2 text-[14px] text-[#c6c6c6] hover:bg-[#353535] hover:text-white"
                 >
-                  <KeyRound className="h-3 w-3" /> Password
+                  <KeyRound className="h-4 w-4" /> Password
                 </button>
                 <button
                   type="button"
                   onClick={() => logout()}
-                  className="ds-btn-secondary min-h-[30px] flex-1 px-2 text-[12px]"
+                  className="flex h-10 flex-1 items-center justify-center gap-2 text-[14px] text-[#c6c6c6] hover:bg-[#353535] hover:text-white"
                 >
-                  <LogOut className="h-3 w-3" /> Sign Out
+                  <LogOut className="h-4 w-4" /> Sign out
                 </button>
               </div>
             </div>
@@ -332,8 +341,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => logout()}
-              title="Sign Out"
-              className="flex h-9 w-full items-center justify-center rounded-md text-[#525252] transition-colors hover:bg-[#F2F2F2] hover:text-[#0A0A0A]"
+              title="Sign out"
+              className="flex h-10 w-full items-center justify-center text-[#c6c6c6] hover:bg-[#353535] hover:text-white"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -341,45 +350,37 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      {/* Mobile Slide-Over Drawer */}
       {mobileDrawerOpen ? (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/45" onClick={() => setMobileDrawerOpen(false)} />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-[#D4D4D4] bg-white shadow-2xl">
-            <div className="flex h-14 items-center justify-between border-b border-[#E0E0E0] px-4">
-              <div className="flex items-center gap-2.5">
-                <img
-                  src={logoSrc}
-                  alt="Logo"
-                  className="h-7 w-7 rounded-md border border-[#E0E0E0] object-contain"
-                />
-                <div>
-                  <p className="text-[13.5px] font-bold text-[#0A0A0A]">
-                    {brand?.appTitle ?? "SPENSADA HUB"}
-                  </p>
-                  <p className="text-[11px] text-[#737373]">SMP Negeri 1 Dawe</p>
-                </div>
+          <div
+            className="fixed inset-0 bg-[rgb(22_22_22_/_0.5)]"
+            onClick={() => setMobileDrawerOpen(false)}
+          />
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-[#161616] text-white">
+            <div className="flex h-12 items-center justify-between px-4">
+              <div className="flex items-center gap-3">
+                <img src={logoSrc} alt="" className="h-6 w-6 object-contain" />
+                <p className="text-[14px] font-semibold">{brand?.appTitle ?? "SPENSADA HUB"}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-md text-[#525252] hover:bg-[#F2F2F2]"
+                className="flex h-10 w-10 items-center justify-center text-white hover:bg-[#353535]"
                 aria-label="Close menu"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="flex-1 space-y-5 overflow-y-auto p-3">
-              {renderNavGroup("Portal & Catalog", portalNav, true)}
-              {renderNavGroup("Publication Operations", managementNav, true)}
-              {renderNavGroup("Administration", adminNav, true)}
+            <nav className="flex-1 space-y-6 overflow-y-auto py-4">
+              {renderNavGroup("Portal", portalNav, true)}
+              {renderNavGroup("Publication", managementNav, true)}
+              {renderNavGroup("Admin", adminNav, true)}
             </nav>
             {user ? (
-              <div className="space-y-2 border-t border-[#E0E0E0] bg-[#FAFAFA] p-3">
-                <div className="text-[12px] text-[#525252]">
-                  Signed in as <strong className="text-[#0A0A0A]">{user.name}</strong> (
-                  {ROLE_LABELS[user.role]})
-                </div>
+              <div className="space-y-3 p-4">
+                <p className="text-[14px] text-[#c6c6c6]">
+                  {user.name}, {ROLE_LABELS[user.role]}
+                </p>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -387,16 +388,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                       setMobileDrawerOpen(false);
                       setPasswordModalOpen(true);
                     }}
-                    className="ds-btn-secondary flex-1 text-[12px]"
+                    className="ds-btn-secondary flex-1"
                   >
-                    Change Password
+                    Change password
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => logout()}
-                    className="ds-btn-primary flex-1 text-[12px]"
-                  >
-                    Sign Out
+                  <button type="button" onClick={() => logout()} className="ds-btn-primary flex-1">
+                    Sign out
                   </button>
                 </div>
               </div>
@@ -405,81 +402,56 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       ) : null}
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Enterprise Console Topbar */}
-        <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-[#E0E0E0] bg-white px-4 lg:px-6">
+        <header className="no-print sticky top-0 z-30 flex h-12 items-center justify-between gap-3 bg-[#161616] px-4 text-white">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#D4D4D4] text-[#0A0A0A] hover:bg-[#F5F5F5] lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center text-white hover:bg-[#353535] lg:hidden"
               aria-label="Open navigation menu"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-5 w-5" />
             </button>
-
-            <div className="hidden items-center gap-1.5 text-[12.5px] whitespace-nowrap md:flex">
-              <span className="font-mono text-[11.5px] font-medium text-[#737373]">SMPN1DAWE</span>
-              <span className="text-[#BDBDBD]">/</span>
-              <span className="font-semibold text-[#0A0A0A]">{activeSectionLabel}</span>
-            </div>
 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-full max-w-md items-center justify-between gap-2 rounded-md border border-[#D4D4D4] bg-[#FAFAFA] px-3 text-[13px] text-[#737373] transition-colors hover:border-[#0A0A0A] hover:bg-white"
+              className="flex h-8 w-full max-w-md items-center gap-2 bg-[#262626] px-3 text-[14px] text-[#c6c6c6] hover:bg-[#353535]"
             >
-              <span className="flex min-w-0 items-center gap-2 truncate">
-                <Search className="h-3.5 w-3.5 shrink-0 text-[#737373]" />
-                <span className="truncate">Search resources, TPL-DAWE codes, events...</span>
-              </span>
-              <kbd className="ds-kbd hidden shrink-0 sm:inline">Ctrl K</kbd>
+              <Search className="h-4 w-4 shrink-0" />
+              <span className="truncate">Search templates, events, and tasks</span>
+              <kbd className="ml-auto hidden text-[12px] text-[#8d8d8d] sm:inline">Ctrl K</kbd>
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
-            <a
-              href={brand?.instagramUrl || "https://www.instagram.com/smp1dawe/"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ds-btn-secondary hidden min-h-[36px] px-2.5 font-mono text-[11.5px] lg:inline-flex"
-              title="Official Instagram of SMP Negeri 1 Dawe Kudus"
-            >
-              {brand?.instagramHandle || "@smp1dawe"} ↗
-            </a>
-
-            <span className="hidden h-9 items-center gap-1.5 rounded-md border border-[#E0E0E0] bg-[#FAFAFA] px-2.5 font-mono text-[11px] font-medium text-[#404040] xl:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]" />
-              WIB · WORKERD
-            </span>
-
+          <div className="flex items-center gap-1">
             {taxonomies?.academicYears.length ? (
               <select
-                aria-label="Select Academic Year"
+                aria-label="Academic year"
                 value={selectedYearId}
                 onChange={(e) => setSelectedYearId(e.target.value)}
-                className="ds-select hidden min-h-[36px] w-auto px-2.5 text-[12.5px] font-medium sm:block"
+                className="hidden h-8 max-w-[160px] bg-[#262626] px-2 text-[14px] text-white sm:block"
               >
                 {taxonomies.academicYears.map((y) => (
                   <option key={y.id} value={y.id}>
-                    AY {y.name} {y.isActive ? "(Active)" : ""}
+                    {y.name}
+                    {y.isActive ? " (active)" : ""}
                   </option>
                 ))}
               </select>
             ) : null}
 
-            {/* Notification Bell */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setNotifOpen((v) => !v)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-md border border-[#D4D4D4] bg-white text-[#0A0A0A] transition-colors hover:bg-[#F5F5F5]"
+                className="relative flex h-10 w-10 items-center justify-center text-white hover:bg-[#353535]"
                 aria-label="Notifications"
               >
                 <Bell className="h-4 w-4" />
                 {(notifData?.unreadCount ?? 0) > 0 ? (
-                  <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded bg-[#0A0A0A] px-1 font-mono text-[10px] font-semibold text-white">
+                  <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center bg-[#0f62fe] px-1 text-[10px] text-white">
                     {notifData?.unreadCount}
                   </span>
                 ) : null}
@@ -488,26 +460,22 @@ export function AppShell({ children }: { children: ReactNode }) {
               {notifOpen ? (
                 <>
                   <div className="fixed inset-0 z-30" onClick={() => setNotifOpen(false)} />
-                  <div className="absolute right-0 z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-[#D4D4D4] bg-white shadow-xl sm:w-96">
-                    <div className="flex items-center justify-between border-b border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2.5">
-                      <p className="text-[13px] font-semibold text-[#0A0A0A]">
-                        Notifications &amp; Reminders
-                      </p>
+                  <div className="absolute right-0 z-40 mt-1 w-80 max-w-[calc(100vw-2rem)] overflow-hidden bg-white text-[#161616] shadow-lg sm:w-96">
+                    <div className="flex items-center justify-between px-4 py-3">
+                      <p className="text-[14px] font-semibold">Notifications</p>
                       {(notifData?.unreadCount ?? 0) > 0 ? (
                         <button
                           type="button"
                           onClick={() => markAllReadMutation.mutate()}
-                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#0A0A0A] underline-offset-2 hover:underline"
+                          className="inline-flex items-center gap-1 text-[14px] text-[#0f62fe] hover:underline"
                         >
-                          <CheckCheck className="h-3.5 w-3.5" /> Mark all read
+                          <CheckCheck className="h-4 w-4" /> Mark all read
                         </button>
                       ) : null}
                     </div>
-                    <div className="max-h-80 divide-y divide-[#EDEDED] overflow-y-auto">
+                    <div className="max-h-80 overflow-y-auto">
                       {!notifData?.items.length ? (
-                        <p className="p-6 text-center text-[13px] text-[#737373]">
-                          No new notifications yet.
-                        </p>
+                        <p className="px-4 py-6 text-[14px] text-[#525252]">No notifications.</p>
                       ) : (
                         notifData.items.map((n) => (
                           <button
@@ -518,18 +486,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                               setNotifOpen(false);
                               navigate(n.linkPath || "/");
                             }}
-                            className={`block w-full px-4 py-3 text-left transition-colors hover:bg-[#F5F5F5] ${
-                              n.isRead ? "bg-white" : "border-l-2 border-l-[#0A0A0A] bg-[#FAFAFA]"
+                            className={`block w-full px-4 py-3 text-left hover:bg-[#e8e8e8] ${
+                              n.isRead ? "bg-white" : "bg-[#edf5ff]"
                             }`}
                           >
-                            <div className="flex items-start justify-between gap-2">
-                              <p className="text-[13px] font-semibold text-[#0A0A0A]">{n.title}</p>
-                              {!n.isRead ? (
-                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A0A0A]" />
-                              ) : null}
-                            </div>
-                            <p className="mt-0.5 text-[12px] text-[#525252]">{n.body}</p>
-                            <p className="mt-1 font-mono text-[11px] text-[#737373]">
+                            <p className="text-[14px] font-semibold text-[#161616]">{n.title}</p>
+                            <p className="mt-1 text-[14px] text-[#525252]">{n.body}</p>
+                            <p className="mt-1 text-[12px] text-[#6f6f6f]">
                               {formatWibDate(n.createdAt, "datetime")}
                             </p>
                           </button>
@@ -543,21 +506,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        {/* Offline Connection Banner */}
         {!isOnline ? (
-          <div className="no-print flex items-center justify-center gap-2 border-b border-[#262626] bg-[#0A0A0A] px-4 py-2 text-[12px] font-medium text-white">
-            <WifiOff className="h-3.5 w-3.5" />
-            Internet connection lost. Showing last cached data.
+          <div className="no-print flex items-center justify-center gap-2 bg-[#fff1f1] px-4 py-2 text-[14px] text-[#161616]">
+            <WifiOff className="h-4 w-4" />
+            You are offline. Showing the last loaded data.
           </div>
         ) : null}
 
-        {/* Page Body */}
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 pb-24 lg:px-8 lg:pb-10">
+        <main className="mx-auto w-full min-w-0 max-w-[1584px] flex-1 overflow-x-hidden px-4 py-6 pb-24 lg:px-8 lg:pb-10">
           {children}
         </main>
 
-        {/* Mobile Bottom Navigation Bar (PWA friendly) */}
-        <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#E0E0E0] bg-white px-2 py-1 lg:hidden">
+        <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center justify-around bg-[#161616] px-2 py-1 lg:hidden">
           {[
             { label: "Overview", href: "/", icon: Home },
             { label: "Templates", href: "/templates", icon: LayoutGrid },
@@ -571,14 +531,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={tab.href}
                 type="button"
                 onClick={() => navigate(tab.href)}
-                className={`relative flex min-h-[42px] flex-1 flex-col items-center justify-center gap-0.5 rounded-md text-[11px] ${
-                  active ? "font-semibold text-[#0A0A0A]" : "font-medium text-[#737373]"
+                className={`relative flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 text-[12px] ${
+                  active ? "font-semibold text-white" : "font-normal text-[#c6c6c6]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
                 <span>{tab.label}</span>
                 {tab.badge && tab.badge > 0 ? (
-                  <span className="absolute top-1 right-4 flex h-4 min-w-[16px] items-center justify-center rounded bg-[#0A0A0A] px-1 font-mono text-[10px] text-white">
+                  <span className="absolute top-1 right-4 flex h-4 min-w-4 items-center justify-center bg-[#0f62fe] px-1 text-[10px] text-white">
                     {tab.badge}
                   </span>
                 ) : null}
@@ -590,11 +550,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
 
-      {/* Change Password Modal */}
       <Modal
         open={passwordModalOpen}
         onClose={() => setPasswordModalOpen(false)}
-        title="Change Account Password"
+        title="Change password"
         subtitle={user?.email}
       >
         <form
@@ -606,8 +565,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           {user?.hasPassword ? (
             <div>
-              <label className="ds-label">Current Password</label>
+              <label className="ds-label" htmlFor="current-password">
+                Current password
+              </label>
               <input
+                id="current-password"
                 type="password"
                 required
                 value={currentPassword}
@@ -617,8 +579,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ) : null}
           <div>
-            <label className="ds-label">New Password (min. 8 characters)</label>
+            <label className="ds-label" htmlFor="new-password">
+              New password
+            </label>
             <input
+              id="new-password"
               type="password"
               required
               minLength={8}
@@ -636,7 +601,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               Cancel
             </button>
             <button type="submit" disabled={changePwMutation.isPending} className="ds-btn-primary">
-              {changePwMutation.isPending ? "Saving..." : "Save Password"}
+              {changePwMutation.isPending ? "Saving" : "Save password"}
             </button>
           </div>
         </form>
@@ -651,9 +616,9 @@ export function BackButton({ to, label = "Back" }: { to: string; label?: string 
     <button
       type="button"
       onClick={() => navigate(to)}
-      className="no-print ds-btn-secondary min-h-[34px] px-3 text-[12.5px]"
+      className="no-print ds-btn-ghost min-h-10 px-0 text-[14px]"
     >
-      <ChevronLeft className="h-3.5 w-3.5" />
+      <ChevronLeft className="h-4 w-4" />
       {label}
     </button>
   );
@@ -662,20 +627,20 @@ export function BackButton({ to, label = "Back" }: { to: string; label?: string 
 export function Breadcrumb({ items }: { items: Array<{ label: string; to?: string }> }) {
   const { navigate } = useRouter();
   return (
-    <nav className="no-print flex flex-wrap items-center gap-1.5 text-[13px] text-[#737373]">
+    <nav className="no-print flex flex-wrap items-center gap-2 text-[14px] text-[#525252]">
       {items.map((item, idx) => (
-        <span key={item.label} className="inline-flex items-center gap-1.5">
-          {idx > 0 ? <ChevronRight className="h-3.5 w-3.5 text-[#A3A3A3]" /> : null}
+        <span key={item.label} className="inline-flex items-center gap-2">
+          {idx > 0 ? <ChevronRight className="h-4 w-4 text-[#8d8d8d]" /> : null}
           {item.to ? (
             <button
               type="button"
               onClick={() => navigate(item.to!)}
-              className="font-medium text-[#737373] transition-colors hover:text-[#0A0A0A] hover:underline"
+              className="text-[#0f62fe] hover:underline"
             >
               {item.label}
             </button>
           ) : (
-            <span className="font-semibold text-[#0A0A0A]">{item.label}</span>
+            <span className="text-[#161616]">{item.label}</span>
           )}
         </span>
       ))}

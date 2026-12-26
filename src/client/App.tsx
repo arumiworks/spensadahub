@@ -26,17 +26,13 @@ import { TemplateDetailPage } from "./pages/TemplateDetailPage";
 function ForbiddenPanel() {
   const { navigate } = useRouter();
   return (
-    <div className="ds-panel mx-auto max-w-lg p-8 text-center">
-      <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#737373] uppercase">
-        HTTP 403 · RESTRICTED ACCESS
+    <div className="mx-auto max-w-lg bg-white p-8">
+      <h2 className="text-[28px] leading-9 font-normal text-[#161616]">Access denied</h2>
+      <p className="mt-2 text-[14px] text-[#525252]">
+        This page is only available to publication coordinators and super admins.
       </p>
-      <h2 className="mt-2 text-[18px] font-semibold text-[#0A0A0A]">Insufficient Permissions</h2>
-      <p className="mt-1.5 text-[13.5px] text-[#525252]">
-        This page is only available for Publication Coordinators or Super Admins of SMP Negeri 1
-        Dawe.
-      </p>
-      <button type="button" onClick={() => navigate("/")} className="ds-btn-primary mt-5">
-        Back to Overview
+      <button type="button" onClick={() => navigate("/")} className="ds-btn-primary mt-6">
+        Back to overview
       </button>
     </div>
   );
@@ -117,16 +113,11 @@ function AuthenticatedRoutes() {
     }
 
     return (
-      <div className="ds-panel mx-auto max-w-lg p-8 text-center">
-        <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#737373] uppercase">
-          HTTP 404 · NOT FOUND
-        </p>
-        <h2 className="mt-2 text-[18px] font-semibold text-[#0A0A0A]">Page Not Found</h2>
-        <p className="mt-1.5 text-[13.5px] text-[#525252]">
-          The link you requested is not available.
-        </p>
-        <button type="button" onClick={() => navigate("/")} className="ds-btn-primary mt-5">
-          Go to Overview
+      <div className="mx-auto max-w-lg bg-white p-8">
+        <h2 className="text-[28px] leading-9 font-normal text-[#161616]">Page not found</h2>
+        <p className="mt-2 text-[14px] text-[#525252]">The link you requested is not available.</p>
+        <button type="button" onClick={() => navigate("/")} className="ds-btn-primary mt-6">
+          Go to overview
         </button>
       </div>
     );
@@ -140,15 +131,9 @@ function AppGate() {
 
   if (isLoadingAuth || !authStatus) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAFAFA] p-6">
-        <img
-          src="/icons/logo-spensada.svg"
-          alt="SPENSADA HUB"
-          className="h-12 w-12 animate-pulse rounded-lg border border-[#E0E0E0]"
-        />
-        <p className="mt-4 font-mono text-[12px] font-semibold tracking-[0.04em] text-[#0A0A0A] uppercase">
-          Loading SPENSADA HUB...
-        </p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f4f4f4] p-6">
+        <img src="/icons/logo-spensada.svg" alt="" className="h-10 w-10 object-contain" />
+        <p className="mt-4 text-[14px] text-[#525252]">Loading</p>
       </div>
     );
   }

@@ -90,13 +90,13 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
   });
 
   if (isLoading) {
-    return <div className="h-96 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]" />;
+    return <div className="h-96 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />;
   }
 
   if (error || !data) {
     return (
       <div className="ds-panel p-8 text-center">
-        <p className="font-semibold text-[#0A0A0A]">Template not found.</p>
+        <p className="font-semibold text-[#161616]">Template not found.</p>
         <div className="mt-4">
           <BackButton to="/templates" label="Back to Catalog" />
         </div>
@@ -117,7 +117,7 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0E0E0] pb-3.5">
         <Breadcrumb
           items={[
             { label: "Overview", to: "/" },
@@ -131,12 +131,12 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Large Uncropped Multi-Slide Preview */}
         <div className="space-y-3 lg:col-span-7">
-          <div className="ds-panel relative flex min-h-[320px] items-center justify-center overflow-hidden bg-[#F5F5F5] p-4 sm:min-h-[440px] sm:p-6">
+          <div className="ds-panel relative flex min-h-[320px] items-center justify-center overflow-hidden bg-[#F4F4F4] p-4 sm:min-h-[440px] sm:p-6">
             {activeSlide ? (
               <img
                 src={activeSlide.url}
                 alt={activeSlide.caption}
-                className="max-h-[540px] w-auto max-w-full rounded border border-[#D4D4D4] object-contain shadow-sm"
+                className="max-h-[540px] w-auto max-w-full border border-[#C6C6C6] object-contain shadow-sm"
               />
             ) : null}
 
@@ -157,10 +157,10 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
                   key={slide.id}
                   type="button"
                   onClick={() => setActiveSlideIdx(idx)}
-                  className={`flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-[#F5F5F5] p-1 transition ${
+                  className={`flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden border bg-[#F4F4F4] p-1 transition ${
                     idx === activeSlideIdx
-                      ? "border-[#0A0A0A] ring-1 ring-[#0A0A0A]"
-                      : "border-[#D4D4D4] opacity-75 hover:opacity-100"
+                      ? "border-[#161616] ring-1 ring-[#161616]"
+                      : "border-[#C6C6C6] opacity-75 hover:opacity-100"
                   }`}
                 >
                   <img
@@ -187,10 +187,10 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
               <button
                 type="button"
                 onClick={() => favMutation.mutate(template.id)}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-[12px] font-semibold transition-colors ${
+                className={`inline-flex h-9 items-center gap-1.5 border px-3 text-[12px] font-semibold transition-colors ${
                   template.isFavorited
-                    ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
-                    : "border-[#D4D4D4] bg-white text-[#262626] hover:border-[#0A0A0A]"
+                    ? "border-[#161616] bg-[#161616] text-white"
+                    : "border-[#C6C6C6] bg-white text-[#161616] hover:border-[#161616]"
                 }`}
               >
                 <Heart className={`h-3.5 w-3.5 ${template.isFavorited ? "fill-current" : ""}`} />
@@ -198,7 +198,7 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
               </button>
             </div>
 
-            <h1 className="mt-3 text-[20px] leading-snug font-semibold tracking-tight text-[#0A0A0A]">
+            <h1 className="mt-3 text-[20px] leading-snug font-semibold tracking-tight text-[#161616]">
               {template.title}
             </h1>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#525252]">
@@ -213,11 +213,11 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
                 className="ds-btn-primary min-h-[42px] w-full text-[13.5px]"
               >
                 <ExternalLink className="h-4 w-4" />
-                EDIT IN CANVA
+                Edit in Canva
               </button>
 
               <Callout>
-                <strong className="text-[#0A0A0A]">The template will open in Canva.</strong> Make a
+                <strong className="text-[#161616]">The template will open in Canva.</strong> Make a
                 copy first so the official school master design is never overwritten.
               </Callout>
             </div>
@@ -245,55 +245,53 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
             {activeTab === "specs" ? (
               <div className="mt-4 space-y-4">
                 <dl className="grid grid-cols-2 gap-2.5 text-[13px]">
-                  <div className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3">
-                    <dt className="font-mono text-[10.5px] font-medium text-[#737373] uppercase">
-                      Category
-                    </dt>
-                    <dd className="mt-1 font-semibold text-[#0A0A0A]">
+                  <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3">
+                    <dt className="font-mono text-[10.5px] font-medium text-[#525252]">Category</dt>
+                    <dd className="mt-1 font-semibold text-[#161616]">
                       {template.categoryName}
                       {template.subcategoryName ? ` / ${template.subcategoryName}` : ""}
                     </dd>
                   </div>
-                  <div className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3">
-                    <dt className="font-mono text-[10.5px] font-medium text-[#737373] uppercase">
+                  <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3">
+                    <dt className="font-mono text-[10.5px] font-medium text-[#525252]">
                       Format &amp; Media
                     </dt>
-                    <dd className="mt-1 font-semibold text-[#0A0A0A]">
+                    <dd className="mt-1 font-semibold text-[#161616]">
                       {template.formatName} ({template.mediaLabel})
                     </dd>
                   </div>
-                  <div className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3">
-                    <dt className="font-mono text-[10.5px] font-medium text-[#737373] uppercase">
+                  <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3">
+                    <dt className="font-mono text-[10.5px] font-medium text-[#525252]">
                       Dimensions &amp; Ratio
                     </dt>
-                    <dd className="mt-1 inline-flex items-center gap-1 font-mono text-[12.5px] font-semibold text-[#0A0A0A]">
-                      <Ruler className="h-3.5 w-3.5 text-[#737373]" />
+                    <dd className="mt-1 inline-flex items-center gap-1 font-mono text-[12.5px] font-semibold text-[#161616]">
+                      <Ruler className="h-3.5 w-3.5 text-[#525252]" />
                       {template.width}×{template.height} {template.unit} ({template.ratio})
                     </dd>
                   </div>
-                  <div className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3">
-                    <dt className="font-mono text-[10.5px] font-medium text-[#737373] uppercase">
+                  <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3">
+                    <dt className="font-mono text-[10.5px] font-medium text-[#525252]">
                       Orientation &amp; Theme
                     </dt>
-                    <dd className="mt-1 font-semibold text-[#0A0A0A] capitalize">
-                      {template.orientation} • {template.themeName}
+                    <dd className="mt-1 font-semibold text-[#161616] capitalize">
+                      {template.orientation}, {template.themeName}
                     </dd>
                   </div>
                 </dl>
 
                 {template.printSpecs ? (
-                  <div className="rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-3.5">
-                    <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0A0A0A] uppercase">
+                  <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3.5">
+                    <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#161616]">
                       <Printer className="h-3.5 w-3.5" /> Print / Export Specifications
                     </p>
-                    <p className="mt-1 text-[13px] text-[#404040]">{template.printSpecs}</p>
+                    <p className="mt-1 text-[13px] text-[#525252]">{template.printSpecs}</p>
                   </div>
                 ) : null}
 
                 {template.captionTemplate ? (
-                  <div className="rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-3.5">
+                  <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-mono text-[11px] font-semibold text-[#0A0A0A] uppercase">
+                      <p className="font-mono text-[11px] font-semibold text-[#161616]">
                         Official Caption &amp; Hashtag Template
                       </p>
                       <div className="flex items-center gap-1.5">
@@ -322,7 +320,7 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
                         </button>
                       </div>
                     </div>
-                    <p className="mt-2 text-[13px] whitespace-pre-wrap text-[#404040]">
+                    <p className="mt-2 text-[13px] whitespace-pre-wrap text-[#525252]">
                       {template.captionTemplate}
                     </p>
                   </div>
@@ -330,13 +328,13 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
 
                 {template.tags.length > 0 ? (
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Tag className="h-3.5 w-3.5 text-[#737373]" />
+                    <Tag className="h-3.5 w-3.5 text-[#525252]" />
                     {template.tags.map((tag) => (
                       <button
                         key={tag}
                         type="button"
                         onClick={() => navigate(`/templates?tag=${encodeURIComponent(tag)}`)}
-                        className="rounded border border-[#E0E0E0] bg-[#FAFAFA] px-2 py-0.5 font-mono text-[11.5px] font-medium text-[#404040] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                        className="border border-[#E0E0E0] bg-[#F4F4F4] px-2 py-0.5 font-mono text-[11.5px] font-medium text-[#525252] hover:border-[#161616] hover:text-[#161616]"
                       >
                         #{tag}
                       </button>
@@ -345,8 +343,8 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
                 ) : null}
 
                 {packs.length > 0 ? (
-                  <div className="rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-3.5">
-                    <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0A0A0A] uppercase">
+                  <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3.5">
+                    <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#161616]">
                       <Layers className="h-3.5 w-3.5" /> Included in Template Packs:
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -369,14 +367,14 @@ export function TemplateDetailPage({ idOrSlug }: { idOrSlug: string }) {
                 {versions.map((v) => (
                   <div
                     key={v.id}
-                    className="flex items-start justify-between gap-3 rounded-md border border-[#E0E0E0] bg-[#FAFAFA] p-3"
+                    className="flex items-start justify-between gap-3 border border-[#E0E0E0] bg-[#F4F4F4] p-3"
                   >
                     <div>
-                      <p className="text-[13.5px] font-semibold text-[#0A0A0A]">
+                      <p className="text-[13.5px] font-semibold text-[#161616]">
                         {v.versionLabel} <span className="ds-code ml-1">v{v.versionNumber}</span>
                       </p>
                       <p className="mt-0.5 text-[12.5px] text-[#525252]">{v.changelog}</p>
-                      <p className="mt-1 font-mono text-[11px] text-[#737373]">
+                      <p className="mt-1 font-mono text-[11px] text-[#525252]">
                         {formatWibDate(v.createdAt, "datetime")}
                       </p>
                     </div>
