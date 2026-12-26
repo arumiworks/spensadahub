@@ -84,7 +84,14 @@ describe("SPENSADA HUB Full-Stack Workers Integration Suite", () => {
 
     const statusAfterSetup = await apiJson<{
       initialized: boolean;
-      brand: { motto: string; address: string; brandRules: string[] };
+      brand: {
+        motto: string;
+        address: string;
+        brandRules: string[];
+        headingFont: string;
+        bodyFont: string;
+        captionFont: string;
+      };
     }>("/api/auth/status");
     expect(statusAfterSetup.status).toBe(200);
     expect(statusAfterSetup.body.data?.initialized).toBe(true);
@@ -94,6 +101,11 @@ describe("SPENSADA HUB Full-Stack Workers Integration Suite", () => {
       "official SMP Negeri 1 Dawe Kudus emblem",
     );
     expect(statusAfterSetup.body.data?.brand.brandRules.join(" ")).toContain("Make a copy");
+    expect(statusAfterSetup.body.data?.brand.headingFont).toContain("IBM Plex Sans");
+    expect(statusAfterSetup.body.data?.brand.bodyFont).toContain("IBM Plex Sans");
+    expect(statusAfterSetup.body.data?.brand.captionFont).toContain("IBM Plex Sans");
+    expect(statusAfterSetup.body.data?.brand.headingFont).not.toContain("Plus Jakarta");
+    expect(statusAfterSetup.body.data?.brand.bodyFont).not.toContain("Inter");
 
     const secondSetup = await apiJson("/api/setup", {
       method: "POST",

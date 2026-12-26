@@ -1,6 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import { Hono } from "hono";
-import { DEFAULT_SCHOOL_BRAND } from "../../shared/constants/school";
+import { resolveSchoolBrand } from "../../shared/constants/school";
 import { generateId } from "../../shared/lib/ulid";
 import { nowIsoUtc } from "../../shared/lib/wib";
 import { brandAssetInputSchema, schoolSettingsSchema } from "../../shared/schemas";
@@ -23,12 +23,7 @@ export const brandRoutes = new Hono<AppEnv>()
     const parsedBrand = settingRow[0]
       ? (JSON.parse(settingRow[0].valueJson) as Partial<SchoolPublicBrand>)
       : {};
-    const brand: SchoolPublicBrand = {
-      ...DEFAULT_SCHOOL_BRAND,
-      ...parsedBrand,
-      instagramUrl: parsedBrand.instagramUrl ?? DEFAULT_SCHOOL_BRAND.instagramUrl,
-      instagramHandle: parsedBrand.instagramHandle ?? DEFAULT_SCHOOL_BRAND.instagramHandle,
-    };
+    const brand: SchoolPublicBrand = resolveSchoolBrand(parsedBrand);
 
     const assets = assetsRows.map((a) => ({
       ...a,

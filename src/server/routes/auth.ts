@@ -1,7 +1,7 @@
 import { count, eq, or } from "drizzle-orm";
 import { Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
-import { DEFAULT_SCHOOL_BRAND, OFFICIAL_CATEGORIES } from "../../shared/constants/school";
+import { OFFICIAL_CATEGORIES, resolveSchoolBrand } from "../../shared/constants/school";
 import { generateId } from "../../shared/lib/ulid";
 import { nowIsoUtc } from "../../shared/lib/wib";
 import { changePasswordSchema, loginSchema, setupBootstrapSchema } from "../../shared/schemas";
@@ -27,17 +27,12 @@ async function loadPublicBrand(c: {
     const row = await db.select().from(settings).where(eq(settings.key, "school_brand")).limit(1);
     if (row[0]) {
       const parsed = JSON.parse(row[0].valueJson) as Partial<SchoolPublicBrand>;
-      return {
-        ...DEFAULT_SCHOOL_BRAND,
-        ...parsed,
-        instagramUrl: parsed.instagramUrl ?? DEFAULT_SCHOOL_BRAND.instagramUrl,
-        instagramHandle: parsed.instagramHandle ?? DEFAULT_SCHOOL_BRAND.instagramHandle,
-      };
+      return resolveSchoolBrand(parsed);
     }
   } catch {
     // Table may not be seeded yet
   }
-  return DEFAULT_SCHOOL_BRAND;
+  return resolveSchoolBrand();
 }
 
 async function verifyTurnstile(
@@ -146,8 +141,6 @@ export const authRoutes = new Hono<AppEnv>()
     });
 
     if (body.seedInitialData) {
-      await seedInitialSchoolData(db, c.env.DB, adminId);
-    } else {
       await seedInitialSchoolData(db, c.env.DB, adminId);
     }
 

@@ -11,7 +11,6 @@ export interface AppBindings {
   ALLOWED_ORIGINS?: string;
   INITIAL_ADMIN_EMAIL?: string;
   INITIAL_ADMIN_PASSWORD?: string;
-  SESSION_SECRET?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   TURNSTILE_SITE_KEY?: string;

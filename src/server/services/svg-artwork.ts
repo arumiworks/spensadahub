@@ -57,7 +57,7 @@ export function renderSeedTemplateSvg(spec: SeedSvgSpec): string {
         : isTall
           ? Math.round(h * 0.42) + i * Math.round(baseFont * 1.22)
           : Math.round(h * 0.44) + i * Math.round(baseFont * 1.2);
-      return `<text x="${pad}" y="${yPos}" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="${baseFont}" fill="#FFFFFF">${escapeXml(line)}</text>`;
+      return `<text x="${pad}" y="${yPos}" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" font-size="${baseFont}" fill="#FFFFFF">${escapeXml(line)}</text>`;
     })
     .join("\n  ");
 
@@ -84,16 +84,16 @@ export function renderSeedTemplateSvg(spec: SeedSvgSpec): string {
   <!-- School Header -->
   <g transform="translate(${pad}, ${pad})">
     <rect width="${badgeW}" height="${badgeH}" rx="${Math.round(badgeH / 2)}" fill="${spec.accentHex}" fill-opacity="0.95"/>
-    <text x="${Math.round(badgeW / 2)}" y="${Math.round(badgeH * 0.67)}" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="${Math.round(subFont * 0.85)}" fill="#2C6284">${escapeXml(spec.badge)}</text>
+    <text x="${Math.round(badgeW / 2)}" y="${Math.round(badgeH * 0.67)}" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" font-size="${Math.round(subFont * 0.85)}" fill="#2C6284">${escapeXml(spec.badge)}</text>
   </g>
 
-  <text x="${w - pad}" y="${pad + Math.round(subFont * 1.1)}" text-anchor="end" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="${Math.round(subFont * 0.85)}" fill="#FFFFFF" fill-opacity="0.88">SMP NEGERI 1 DAWE • PRIMA</text>
+  <text x="${w - pad}" y="${pad + Math.round(subFont * 1.1)}" text-anchor="end" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" font-size="${Math.round(subFont * 0.85)}" fill="#FFFFFF" fill-opacity="0.88">SMP NEGERI 1 DAWE • PRIMA</text>
 
   <!-- Main Title -->
   ${titleEls}
 
   <!-- Subtitle & Footer Specs -->
-  <text x="${pad}" y="${h - pad - Math.round(subFont * 1.5)}" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="600" font-size="${subFont}" fill="${spec.bgSoftHex}" fill-opacity="0.95">${escapeXml(spec.subtitle)}</text>
-  <text x="${pad}" y="${h - Math.round(pad * 0.7)}" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="600" font-size="${Math.round(subFont * 0.8)}" fill="#FFFFFF" fill-opacity="0.72">${escapeXml(spec.code)} • ${escapeXml(spec.formatLabel)} (${escapeXml(spec.dimensionsLabel)})</text>
+  <text x="${pad}" y="${h - pad - Math.round(subFont * 1.5)}" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" font-size="${subFont}" fill="${spec.bgSoftHex}" fill-opacity="0.95">${escapeXml(spec.subtitle)}</text>
+  <text x="${pad}" y="${h - Math.round(pad * 0.7)}" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" font-size="${Math.round(subFont * 0.8)}" fill="#FFFFFF" fill-opacity="0.72">${escapeXml(spec.code)} • ${escapeXml(spec.formatLabel)} (${escapeXml(spec.dimensionsLabel)})</text>
 </svg>`;
 }

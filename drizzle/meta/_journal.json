@@ -36,6 +36,13 @@
       "when": 1798335600000,
       "tag": "0004_emblem_brand_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798339200000,
+      "tag": "0005_ibm_plex_typography",
+      "breakpoints": true
     }
   ]
 }
