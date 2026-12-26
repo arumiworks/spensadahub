@@ -502,11 +502,11 @@ export async function seedInitialSchoolData(
       {
         id: generateId(),
         category: "logo",
-        title: "SPENSADA HUB Horizontal Logo",
+        title: "SMP Negeri 1 Dawe Official Emblem",
         description:
-          "Official horizontal lockup for banner headers, presentation title slides, and digital publications.",
+          "Official school emblem with transparent background for headers, slides, and digital publications.",
         assetId: null,
-        externalFontUrl: "/api/assets/brand-default/logo",
+        externalFontUrl: "/icons/logo-smp1dawe-official.png",
         downloadable: true,
         sortOrder: 1,
         createdAt: now,
@@ -514,11 +514,11 @@ export async function seedInitialSchoolData(
       {
         id: generateId(),
         category: "logo",
-        title: "SMP Negeri 1 Dawe Shield Emblem (PRIMA)",
+        title: "SMP Negeri 1 Dawe Official Emblem (Download)",
         description:
-          "Official Navy & Gold shield crest for poster watermarks, certificates, and school banners.",
+          "High-resolution official emblem for certificates, banners, and print publications.",
         assetId: null,
-        externalFontUrl: "/api/assets/brand-default/crest",
+        externalFontUrl: "/icons/logo-smp1dawe-official.png",
         downloadable: true,
         sortOrder: 2,
         createdAt: now,

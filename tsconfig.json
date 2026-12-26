@@ -14,7 +14,6 @@
     "isolatedModules": true,
     "noEmit": true,
     "types": ["vite/client", "./worker-configuration.d.ts"],
-    "baseUrl": ".",
     "paths": {
       "@shared/*": ["./src/shared/*"],
       "@client/*": ["./src/client/*"],
@@ -29,7 +28,8 @@
     "vite.config.ts",
     "vitest.config.ts",
     "drizzle.config.ts",
+    "cloudflare.config.ts",
     "worker-configuration.d.ts"
   ],
-  "exclude": ["node_modules", "dist", ".wrangler"]
+  "exclude": ["node_modules", "dist", ".cloudflare"]
 }

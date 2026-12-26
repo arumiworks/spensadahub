@@ -85,7 +85,7 @@ export function LoginPage() {
   const brand = authStatus?.brand;
   const logoSrc = brand?.logoAssetId
     ? `/api/assets/${brand.logoAssetId}`
-    : "/icons/logo-spensada.svg";
+    : "/icons/logo-smp1dawe.png";
 
   return (
     <div className="flex min-h-screen bg-[#f4f4f4]">

@@ -1,27 +1,33 @@
-name: CI Verify
+name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   pull_request:
     branches: ["main"]
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   verify:
-    name: Typecheck, Lint, Test (workerd) & Build
+    name: Typecheck, lint, test, and build
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: ".nvmrc"
           cache: "pnpm"
 
       - name: Install dependencies
@@ -33,11 +39,11 @@ jobs:
       - name: TypeScript check
         run: pnpm run typecheck
 
-      - name: Biome lint & format check
+      - name: Biome lint and format check
         run: pnpm run lint
 
       - name: Run Vitest integration suite in workerd
         run: pnpm run test
 
-      - name: Build production bundle (Static Assets + Worker)
+      - name: Build production bundle
         run: pnpm run build

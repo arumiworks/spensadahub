@@ -9,17 +9,19 @@ concurrency:
   group: deploy-production
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Verify before deploy
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: ".nvmrc"
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm run cf-typegen
@@ -29,7 +31,7 @@ jobs:
       - run: pnpm run build
 
   deploy:
-    name: Auto-Provision, Migrate & Deploy Worker
+    name: Provision, migrate, and deploy
     needs: verify
     runs-on: ubuntu-latest
     env:
@@ -37,51 +39,43 @@ jobs:
       HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: ".nvmrc"
           cache: "pnpm"
 
-      - name: Check Cloudflare Secrets configuration
+      - name: Check Cloudflare secrets
         if: env.HAS_CF_TOKEN != 'true' || env.HAS_CF_ACCOUNT != 'true'
         run: |
+          echo "::error::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing."
           cat <<'EOF' >> "$GITHUB_STEP_SUMMARY"
-          ### Cloudflare Deployment Skipped (Missing Secrets)
-          All CI checks passed, but `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` has not been configured in **Settings -> Secrets and variables -> Actions**.
-
-          After adding both secrets in your browser, go to **Actions -> Deploy to Cloudflare Workers -> Run workflow** to auto-provision D1, R2, apply database migrations, and deploy automatically without any local terminal commands.
+          ### Cloudflare deployment blocked
+          Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in **Settings → Secrets and variables → Actions**, then re-run this workflow.
           EOF
+          exit 1
 
       - name: Install dependencies
-        if: env.HAS_CF_TOKEN == 'true' && env.HAS_CF_ACCOUNT == 'true'
         run: pnpm install --frozen-lockfile
 
-      - name: Auto-Provision D1 & R2 (Zero-Local)
-        if: env.HAS_CF_TOKEN == 'true' && env.HAS_CF_ACCOUNT == 'true'
+      - name: Provision D1 and R2
         env:
           CI: "true"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node scripts/provision-cf.mjs --skip-migrate
 
-      - name: Build production Worker & Static Assets
-        if: env.HAS_CF_TOKEN == 'true' && env.HAS_CF_ACCOUNT == 'true'
-        run: pnpm run build
-
-      - name: Apply Cloudflare D1 Remote Migrations
-        if: env.HAS_CF_TOKEN == 'true' && env.HAS_CF_ACCOUNT == 'true'
+      - name: Apply remote D1 migrations
         env:
           CI: "true"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm exec wrangler d1 migrations apply spensadahub-db --remote
+        run: pnpm run db:migrate:remote
 
-      - name: Deploy Worker & Static Assets to Cloudflare
-        if: env.HAS_CF_TOKEN == 'true' && env.HAS_CF_ACCOUNT == 'true'
+      - name: Deploy Worker and static assets
         env:
           CI: "true"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm exec wrangler deploy --keep-vars
+        run: pnpm exec cf deploy

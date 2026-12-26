@@ -8,6 +8,27 @@
       "when": 1797161222522,
       "tag": "0000_demonic_ikaris",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797161222523,
+      "tag": "0001_search_fts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797161222524,
+      "tag": "0002_english_localization",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798332000000,
+      "tag": "0003_official_school_logo",
+      "breakpoints": true
     }
   ]
 }

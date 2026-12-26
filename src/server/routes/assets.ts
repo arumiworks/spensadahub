@@ -221,6 +221,16 @@ export const assetsRoutes = new Hono<AppEnv>()
     const kind = kindParam === "crest" || kindParam === "pattern" ? kindParam : "logo";
     const download = c.req.query("download") === "1";
 
+    if (kind === "logo" || kind === "crest") {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: "/icons/logo-smp1dawe-official.png",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
+
     const svg = renderDefaultBrandSvg(kind);
     const headers: Record<string, string> = {
       "Content-Type": "image/svg+xml; charset=utf-8",
