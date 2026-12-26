@@ -14,7 +14,7 @@ SPENSADA HUB is the official internal portal of SMP Negeri 1 Dawe Kudus for mana
 
 Built to run natively on **Cloudflare Workers (`workerd`)** and the **Cloudflare Free Plan** with no VPS or Node.js runtime dependencies:
 
-- **Frontend**: React 19 + Vite + Tailwind CSS v4 (strict monochrome black-and-white enterprise console design, installable PWA), served via **Cloudflare Workers Static Assets** (`not_found_handling: "single-page-application"`).
+- **Frontend**: React 19 + Vite + Tailwind CSS v4 (IBM Carbon-inspired Gray 10 product UI, installable PWA), served via **Cloudflare Workers Static Assets** (`not_found_handling: "single-page-application"`).
 - **Backend API**: Hono.js + Hono RPC (`hc<AppType>`) + Zod v4 (`run_worker_first: ["/api/*"]`).
 - **Database**: **Cloudflare D1** (SQLite + **FTS5** full-text search) + **Drizzle ORM** with versioned SQL migrations in `drizzle/`.
 - **Object Storage (S3-Compatible)**: **Cloudflare R2** private bucket:

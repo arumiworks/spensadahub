@@ -75,18 +75,17 @@ export function AdminRequestsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="OPERATIONS / REQUEST QUEUE"
         title="Teacher Template Request Queue"
         description="Manage new template requests from SMP Negeri 1 Dawe teachers and staff in a structured review workflow."
       />
 
       <div className="ds-panel overflow-hidden">
         {isLoading ? (
-          <div className="p-8 text-center text-[13.5px] text-[#737373]">
+          <div className="p-8 text-center text-[13.5px] text-[#525252]">
             Loading request queue...
           </div>
         ) : !requests?.length ? (
-          <div className="p-10 text-center text-[13.5px] text-[#737373]">
+          <div className="p-10 text-center text-[13.5px] text-[#525252]">
             No teacher template requests yet.
           </div>
         ) : (
@@ -106,10 +105,10 @@ export function AdminRequestsPage() {
                   <tr key={r.id}>
                     <td>
                       <span className="ds-code">{r.code}</span>
-                      <p className="mt-1 font-semibold text-[#0A0A0A]">{r.title}</p>
+                      <p className="mt-1 font-semibold text-[#161616]">{r.title}</p>
                       <p className="text-[12.5px] text-[#525252]">{r.description}</p>
                     </td>
-                    <td className="font-medium text-[#262626]">{r.requesterName}</td>
+                    <td className="font-medium text-[#161616]">{r.requesterName}</td>
                     <td className="font-mono text-[12px] text-[#525252]">
                       {r.neededByDate ? formatWibDate(r.neededByDate, "short") : "-"}
                     </td>

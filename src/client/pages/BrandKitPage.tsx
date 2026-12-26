@@ -46,7 +46,7 @@ export function BrandKitPage() {
   };
 
   if (isLoading || !data) {
-    return <div className="h-96 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]" />;
+    return <div className="h-96 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />;
   }
 
   const { brand, assets, themes } = data;
@@ -54,7 +54,6 @@ export function BrandKitPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="DESIGN SYSTEM / BRAND KIT"
         title={`Visual Identity & Brand Kit — ${brand.schoolName}`}
         description="Use the official logo, color token specifications, typography, and graphic assets below so all school publications stay consistent and on-standard."
       />
@@ -68,13 +67,11 @@ export function BrandKitPage() {
         <div className="grid gap-3 md:grid-cols-3">
           <div className="ds-panel flex flex-col justify-between p-4">
             <div>
-              <p className="font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
-                Official Instagram
-              </p>
-              <p className="mt-1 font-mono text-[16px] font-semibold text-[#0A0A0A]">
+              <p className="text-[12px] tracking-[0.32px] text-[#525252]">Official Instagram</p>
+              <p className="mt-1 font-mono text-[16px] font-semibold text-[#161616]">
                 {brand.instagramHandle || "@smp1dawe"}
               </p>
-              <p className="mt-0.5 truncate font-mono text-[11.5px] text-[#525252]">
+              <p className="mt-0.5 truncate text-[12px] text-[#525252]">
                 {brand.instagramUrl || "https://www.instagram.com/smp1dawe/"}
               </p>
             </div>
@@ -104,10 +101,10 @@ export function BrandKitPage() {
 
           <div className="ds-panel flex flex-col justify-between p-4">
             <div>
-              <p className="font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
+              <p className="text-[12px] tracking-[0.32px] text-[#525252]">
                 Official School Website
               </p>
-              <p className="mt-1 truncate font-mono text-[14px] font-semibold text-[#0A0A0A]">
+              <p className="mt-1 truncate font-mono text-[14px] font-semibold text-[#161616]">
                 {brand.websiteUrl || "https://smp1dawekudus.sch.id"}
               </p>
               <p className="mt-0.5 text-[12px] text-[#525252]">{brand.schoolName}</p>
@@ -126,10 +123,10 @@ export function BrandKitPage() {
 
           <div className="ds-panel flex flex-col justify-between p-4">
             <div>
-              <p className="font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
+              <p className="text-[12px] tracking-[0.32px] text-[#525252]">
                 Mandatory Publication Hashtags
               </p>
-              <p className="mt-1 font-mono text-[12.5px] leading-relaxed font-semibold text-[#0A0A0A]">
+              <p className="mt-1 font-mono text-[12.5px] leading-relaxed font-semibold text-[#161616]">
                 {brand.officialHashtags}
               </p>
             </div>
@@ -161,7 +158,7 @@ export function BrandKitPage() {
           {assets.map((asset) => (
             <div key={asset.id} className="ds-panel flex flex-col justify-between p-4">
               <div>
-                <div className="flex h-36 items-center justify-center rounded border border-[#E5E5E5] bg-[#F5F5F5] p-4">
+                <div className="flex h-36 items-center justify-center border border-[#E0E0E0] bg-[#F4F4F4] p-4">
                   {asset.previewUrl ? (
                     <img
                       src={asset.previewUrl}
@@ -170,10 +167,10 @@ export function BrandKitPage() {
                     />
                   ) : null}
                 </div>
-                <p className="mt-3 font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
+                <p className="mt-3 text-[12px] tracking-[0.32px] text-[#525252]">
                   {asset.category}
                 </p>
-                <h3 className="mt-0.5 text-[14.5px] font-semibold text-[#0A0A0A]">{asset.title}</h3>
+                <h3 className="mt-0.5 text-[14.5px] font-semibold text-[#161616]">{asset.title}</h3>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-[#525252]">
                   {asset.description}
                 </p>
@@ -220,13 +217,11 @@ export function BrandKitPage() {
               className="ds-card-hover flex items-center justify-between gap-3 p-4 text-left"
             >
               <div className="min-w-0">
-                <p className="font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
-                  {c.label}
-                </p>
-                <p className="mt-0.5 text-[13px] font-medium text-[#262626]">{c.role}</p>
-                <p className="mt-1.5 font-mono text-[16px] font-semibold text-[#0A0A0A]">{c.hex}</p>
+                <p className="text-[12px] tracking-[0.32px] text-[#525252]">{c.label}</p>
+                <p className="mt-0.5 text-[13px] font-medium text-[#161616]">{c.role}</p>
+                <p className="mt-1.5 font-mono text-[16px] font-semibold text-[#161616]">{c.hex}</p>
               </div>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#E0E0E0] bg-[#FAFAFA] text-[#0A0A0A]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E0E0E0] bg-[#F4F4F4] text-[#161616]">
                 {copiedHex === c.hex ? (
                   <Check className="h-4 w-4" />
                 ) : (
@@ -238,9 +233,9 @@ export function BrandKitPage() {
         </div>
 
         <div className="ds-panel overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2.5">
-            <Palette className="h-3.5 w-3.5 text-[#0A0A0A]" />
-            <span className="font-mono text-[11px] font-semibold text-[#404040] uppercase">
+          <div className="flex items-center gap-2 border-b border-[#E0E0E0] bg-[#F4F4F4] px-4 py-2.5">
+            <Palette className="h-3.5 w-3.5 text-[#161616]" />
+            <span className="text-[12px] text-[#525252]">
               10 Flexible Canva Content Themes (Click HEX to Copy)
             </span>
           </div>
@@ -258,21 +253,21 @@ export function BrandKitPage() {
               <tbody>
                 {themes.map((th) => (
                   <tr key={th.id}>
-                    <td className="font-semibold text-[#0A0A0A]">{th.name}</td>
+                    <td className="font-semibold text-[#161616]">{th.name}</td>
                     <td className="text-[12.5px] text-[#525252]">{th.usageHint}</td>
                     {[th.primaryHex, th.secondaryHex, th.accentHex].map((hex) => (
                       <td key={`${th.id}-${hex}`}>
                         <button
                           type="button"
                           onClick={() => copyHex(hex)}
-                          className="ds-code inline-flex items-center gap-1.5 transition-colors hover:border-[#0A0A0A] hover:bg-white"
+                          className="ds-code inline-flex items-center gap-1.5 transition-colors hover:border-[#161616] hover:bg-white"
                           title={`Copy ${hex}`}
                         >
                           <span>{hex}</span>
                           {copiedHex === hex ? (
                             <Check className="h-3 w-3" />
                           ) : (
-                            <Copy className="h-3 w-3 text-[#737373]" />
+                            <Copy className="h-3 w-3 text-[#525252]" />
                           )}
                         </button>
                       </td>
@@ -288,31 +283,23 @@ export function BrandKitPage() {
       {/* Typography & Rules */}
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="ds-panel space-y-3 p-5">
-          <div className="flex items-center gap-2 border-b border-[#EDEDED] pb-2.5">
-            <Type className="h-4 w-4 text-[#0A0A0A]" />
-            <h2 className="text-[15px] font-semibold text-[#0A0A0A]">Official Typography</h2>
+          <div className="flex items-center gap-2 border-b border-[#E0E0E0] pb-2.5">
+            <Type className="h-4 w-4 text-[#161616]" />
+            <h2 className="text-[15px] font-semibold text-[#161616]">Official Typography</h2>
           </div>
           <div className="space-y-2.5">
-            <div className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
-              <p className="font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
-                Heading
-              </p>
-              <p className="mt-1 text-[17px] font-semibold text-[#0A0A0A]">{brand.headingFont}</p>
+            <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3.5">
+              <p className="text-[12px] tracking-[0.32px] text-[#525252]">Heading</p>
+              <p className="mt-1 text-[17px] font-semibold text-[#161616]">{brand.headingFont}</p>
             </div>
-            <div className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
-              <p className="font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
-                Body Text
-              </p>
-              <p className="mt-1 text-[13.5px] font-medium text-[#262626]">{brand.bodyFont}</p>
+            <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3.5">
+              <p className="text-[12px] tracking-[0.32px] text-[#525252]">Body Text</p>
+              <p className="mt-1 text-[13.5px] font-medium text-[#161616]">{brand.bodyFont}</p>
             </div>
-            <div className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3.5">
-              <p className="font-mono text-[10.5px] font-semibold text-[#737373] uppercase">
-                Caption &amp; Hashtag
-              </p>
-              <p className="mt-1 font-mono text-[11.5px] font-semibold tracking-wider text-[#262626] uppercase">
-                {brand.captionFont}
-              </p>
-              <p className="mt-1.5 font-mono text-[12.5px] font-semibold text-[#0A0A0A]">
+            <div className="border border-[#E0E0E0] bg-[#F4F4F4] p-3.5">
+              <p className="text-[12px] tracking-[0.32px] text-[#525252]">Caption &amp; Hashtag</p>
+              <p className="mt-1 text-[14px] text-[#161616]">{brand.captionFont}</p>
+              <p className="mt-1.5 font-mono text-[12.5px] font-semibold text-[#161616]">
                 {brand.officialHashtags}
               </p>
             </div>
@@ -320,17 +307,17 @@ export function BrandKitPage() {
         </div>
 
         <div className="ds-panel space-y-3 p-5">
-          <div className="border-b border-[#EDEDED] pb-2.5">
-            <h2 className="text-[15px] font-semibold text-[#0A0A0A]">Brand Identity Usage Rules</h2>
+          <div className="border-b border-[#E0E0E0] pb-2.5">
+            <h2 className="text-[15px] font-semibold text-[#161616]">Brand Identity Usage Rules</h2>
           </div>
           <ul className="space-y-2">
             {brand.brandRules.map((rule, idx) => (
               <li
                 key={rule}
-                className="flex items-start gap-2.5 rounded border border-[#E5E5E5] bg-[#FAFAFA] p-3 text-[13px] text-[#262626]"
+                className="flex items-start gap-2.5 border border-[#E0E0E0] bg-[#F4F4F4] p-3 text-[13px] text-[#161616]"
               >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#0A0A0A] font-mono text-[10px] font-semibold text-white">
-                  {String(idx + 1).padStart(2, "0")}
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-[#161616] text-[12px] text-white">
+                  {idx + 1}
                 </span>
                 <span className="flex-1">{rule}</span>
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#525252]" />

@@ -73,7 +73,6 @@ export function EventsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="OPERATIONS / AGENDA"
         title="School Events"
         description="School calendar events with design task checklists, assigned coordinators (PIC), and publication progress."
         actions={
@@ -92,10 +91,7 @@ export function EventsPage() {
       {isLoading ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div
-              key={n}
-              className="h-48 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]"
-            />
+            <div key={n} className="h-48 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />
           ))}
         </div>
       ) : !events?.length ? (
@@ -117,33 +113,33 @@ export function EventsPage() {
                   <PriorityBadge priority={ev.priority} />
                 </div>
 
-                <h2 className="mt-2.5 text-[15.5px] font-semibold tracking-tight text-[#0A0A0A]">
+                <h2 className="mt-2.5 text-[15.5px] font-semibold tracking-tight text-[#161616]">
                   {ev.title}
                 </h2>
                 <p className="mt-0.5 text-[12px] font-medium text-[#525252]">{ev.categoryName}</p>
                 <p className="mt-2 line-clamp-2 text-[13px] text-[#525252]">{ev.description}</p>
 
                 <div className="mt-3 space-y-1 text-[12px] text-[#525252]">
-                  <p className="flex items-center gap-1.5 font-medium text-[#0A0A0A]">
+                  <p className="flex items-center gap-1.5 font-medium text-[#161616]">
                     <CalendarDays className="h-3.5 w-3.5 text-[#525252]" />
                     {formatWibRange(ev.startDate, ev.endDate)}
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-[#737373]" /> {ev.location}
+                    <MapPin className="h-3.5 w-3.5 text-[#525252]" /> {ev.location}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 border-t border-[#EDEDED] pt-3">
+              <div className="mt-4 border-t border-[#E0E0E0] pt-3">
                 <div className="flex items-center justify-between font-mono text-[11.5px]">
-                  <span className="text-[#404040]">
+                  <span className="text-[#525252]">
                     {ev.doneTasks}/{ev.totalTasks} designs done
                   </span>
                   <span
                     className={
                       ev.overdueTasks > 0
-                        ? "rounded bg-[#0A0A0A] px-1.5 py-0.5 text-[10.5px] font-semibold text-white"
-                        : "font-semibold text-[#0A0A0A]"
+                        ? " bg-[#161616] px-1.5 py-0.5 text-[10.5px] font-semibold text-white"
+                        : "font-semibold text-[#161616]"
                     }
                   >
                     {ev.overdueTasks > 0 ? `${ev.overdueTasks} overdue` : `${ev.progressPct}%`}
@@ -200,12 +196,12 @@ export function EventDetailPage({ idOrSlug }: { idOrSlug: string }) {
   });
 
   if (isLoading) {
-    return <div className="h-80 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]" />;
+    return <div className="h-80 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />;
   }
   if (!data) {
     return (
       <div className="ds-panel p-8 text-center">
-        <p className="font-semibold text-[#0A0A0A]">Event not found.</p>
+        <p className="font-semibold text-[#161616]">Event not found.</p>
         <div className="mt-4">
           <BackButton to="/events" label="Back to Events" />
         </div>
@@ -217,7 +213,7 @@ export function EventDetailPage({ idOrSlug }: { idOrSlug: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0E0E0] pb-3.5">
         <Breadcrumb
           items={[
             { label: "Overview", to: "/" },
@@ -234,27 +230,27 @@ export function EventDetailPage({ idOrSlug }: { idOrSlug: string }) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="ds-code">{event.code}</span>
               <PriorityBadge priority={event.priority} />
-              <span className="rounded border border-[#E0E0E0] bg-[#FAFAFA] px-2 py-0.5 text-[11.5px] font-medium text-[#404040]">
+              <span className="border border-[#E0E0E0] bg-[#F4F4F4] px-2 py-0.5 text-[11.5px] font-medium text-[#525252]">
                 {event.categoryName}
               </span>
             </div>
-            <h1 className="text-[20px] font-semibold tracking-tight text-[#0A0A0A]">
+            <h1 className="text-[20px] font-semibold tracking-tight text-[#161616]">
               {event.title}
             </h1>
             <p className="max-w-3xl text-[13.5px] text-[#525252]">{event.description}</p>
             <div className="flex flex-wrap gap-4 pt-1 text-[12.5px] font-medium text-[#525252]">
-              <span className="inline-flex items-center gap-1.5 text-[#0A0A0A]">
+              <span className="inline-flex items-center gap-1.5 text-[#161616]">
                 <CalendarDays className="h-3.5 w-3.5 text-[#525252]" />
                 {formatWibRange(event.startDate, event.endDate)}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#737373]" />
+                <MapPin className="h-3.5 w-3.5 text-[#525252]" />
                 {event.location}
               </span>
               {event.picName ? (
                 <span className="inline-flex items-center gap-1.5">
-                  <User className="h-3.5 w-3.5 text-[#737373]" />
-                  Lead PIC: <strong className="text-[#0A0A0A]">{event.picName}</strong>
+                  <User className="h-3.5 w-3.5 text-[#525252]" />
+                  Lead PIC: <strong className="text-[#161616]">{event.picName}</strong>
                 </span>
               ) : null}
             </div>
@@ -271,8 +267,8 @@ export function EventDetailPage({ idOrSlug }: { idOrSlug: string }) {
           ) : null}
         </div>
 
-        <div className="mt-5 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] p-4">
-          <div className="flex items-center justify-between font-mono text-[12.5px] font-semibold text-[#0A0A0A]">
+        <div className="mt-5 border border-[#E0E0E0] bg-[#F4F4F4] p-4">
+          <div className="flex items-center justify-between font-mono text-[12.5px] font-semibold text-[#161616]">
             <span>
               Design Checklist Progress: {event.doneTasks}/{event.totalTasks} done
             </span>
@@ -286,8 +282,8 @@ export function EventDetailPage({ idOrSlug }: { idOrSlug: string }) {
 
       {/* Checklist Table */}
       <div className="ds-panel overflow-hidden">
-        <div className="border-b border-[#E5E5E5] px-5 py-3.5">
-          <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+        <div className="border-b border-[#E0E0E0] px-5 py-3.5">
+          <h2 className="text-[15px] font-semibold text-[#161616]">
             Design Deliverables Checklist
           </h2>
           <p className="text-[12.5px] text-[#525252]">
@@ -319,12 +315,12 @@ export function EventDetailPage({ idOrSlug }: { idOrSlug: string }) {
                       <button
                         type="button"
                         onClick={() => setSelectedTaskId(t.id)}
-                        className="text-left font-semibold text-[#0A0A0A] hover:underline"
+                        className="text-left font-semibold text-[#161616] hover:underline"
                       >
                         {t.title}
                       </button>
                       {t.formatName ? (
-                        <span className="block text-[12px] text-[#737373]">{t.formatName}</span>
+                        <span className="block text-[12px] text-[#525252]">{t.formatName}</span>
                       ) : null}
                     </td>
                     <td>
@@ -332,19 +328,19 @@ export function EventDetailPage({ idOrSlug }: { idOrSlug: string }) {
                         <button
                           type="button"
                           onClick={() => navigate(`/templates/${t.templateSlug}`)}
-                          className="text-left text-[12.5px] font-medium text-[#0A0A0A] underline-offset-2 hover:underline"
+                          className="text-left text-[12.5px] font-medium text-[#161616] underline-offset-2 hover:underline"
                         >
                           <span className="ds-code mr-1">{t.templateCode}</span>
                           {t.templateTitle}
                         </button>
                       ) : (
-                        <span className="text-[12px] text-[#737373]">Free / Custom</span>
+                        <span className="text-[12px] text-[#525252]">Free / Custom</span>
                       )}
                     </td>
-                    <td className="font-medium text-[#262626]">{t.picName ?? "Unassigned"}</td>
-                    <td className="font-mono text-[12px] text-[#262626]">
+                    <td className="font-medium text-[#161616]">{t.picName ?? "Unassigned"}</td>
+                    <td className="font-mono text-[12px] text-[#161616]">
                       {formatWibDate(t.deadlineDate, "short")}
-                      <span className="block font-sans text-[11px] text-[#737373]">
+                      <span className="block font-sans text-[11px] text-[#525252]">
                         {t.urgencyLabel}
                       </span>
                     </td>

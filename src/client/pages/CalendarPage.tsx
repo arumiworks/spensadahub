@@ -1,12 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import {
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  GanttChart,
-  ListFilter,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, ListFilter } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ACADEMIC_MONTHS, formatWibRange } from "../../shared/lib/wib";
 import { PageHeader } from "../components/ui/ConsolePrimitives";
@@ -98,37 +91,35 @@ export function CalendarPage() {
     : [];
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <PageHeader
-        eyebrow="SCHEDULE / ACADEMIC CALENDAR"
-        title={`Academic & Publication Calendar ${data?.academicYear?.name ?? "2026/2027"}`}
-        description="July–June school agenda roadmap with team design deadlines for SMP Negeri 1 Dawe."
+        title={`Calendar ${data?.academicYear?.name ?? "2026/2027"}`}
         actions={
           <>
-            <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-md border border-[#D4D4D4] bg-white px-3 text-[12.5px] font-medium text-[#262626] hover:border-[#0A0A0A]">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 bg-white px-3 text-[14px] text-[#161616]">
               <input
                 type="checkbox"
                 checked={showDeadlines}
                 onChange={(e) => setShowDeadlines(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-[#BDBDBD] accent-[#0A0A0A]"
+                className="h-4 w-4 accent-[#0f62fe]"
               />
-              <Clock className="h-3.5 w-3.5 text-[#525252]" /> Show Design Deadlines
+              Show deadlines
             </label>
 
-            <div className="ds-segmented">
+            <div className="ds-segmented max-w-full overflow-x-auto">
               <button
                 type="button"
                 onClick={() => setViewMode("timeline")}
                 className={viewMode === "timeline" ? "ds-seg-btn ds-seg-btn-active" : "ds-seg-btn"}
               >
-                <GanttChart className="h-3.5 w-3.5" /> 12-Month Timeline
+                Timeline
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("month")}
                 className={viewMode === "month" ? "ds-seg-btn ds-seg-btn-active" : "ds-seg-btn"}
               >
-                <CalendarDays className="h-3.5 w-3.5" /> Monthly Calendar
+                Month
               </button>
             </div>
           </>
@@ -136,10 +127,10 @@ export function CalendarPage() {
       />
 
       {isLoading ? (
-        <div className="h-96 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]" />
+        <div className="h-96 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />
       ) : viewMode === "timeline" ? (
         /* Mode 1: 12-Month Academic Timeline (July -> June) */
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-w-0 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {ACADEMIC_MONTHS.map((m, idx) => {
             const yr = m.month >= 7 ? startYear : startYear + 1;
             const prefix = `${yr}-${String(m.month).padStart(2, "0")}`;
@@ -151,16 +142,16 @@ export function CalendarPage() {
               : [];
 
             return (
-              <div key={prefix} className="ds-panel flex flex-col p-4">
-                <div className="flex items-center justify-between border-b border-[#EDEDED] pb-2.5">
+              <div key={prefix} className="ds-panel flex min-w-0 flex-col p-4">
+                <div className="flex items-center justify-between border-b border-[#E0E0E0] pb-2.5">
                   <div>
-                    <h2 className="text-[14.5px] font-semibold text-[#0A0A0A]">
+                    <h2 className="text-[14.5px] font-semibold text-[#161616]">
                       {m.name} {yr}
                     </h2>
-                    <p className="font-mono text-[11px] text-[#737373]">
+                    <p className="font-mono text-[11px] text-[#525252]">
                       {monthEvents.length} {monthEvents.length === 1 ? "event" : "events"}
                       {showDeadlines
-                        ? ` • ${monthDeadlines.length} ${monthDeadlines.length === 1 ? "deadline" : "deadlines"}`
+                        ? `, ${monthDeadlines.length} ${monthDeadlines.length === 1 ? "deadline" : "deadlines"}`
                         : ""}
                     </p>
                   </div>
@@ -178,7 +169,7 @@ export function CalendarPage() {
 
                 <div className="mt-3 flex-1 space-y-2">
                   {monthEvents.length === 0 && monthDeadlines.length === 0 ? (
-                    <p className="py-4 text-center text-[12px] text-[#8A8A8A]">
+                    <p className="py-4 text-center text-[12px] text-[#6F6F6F]">
                       No scheduled items
                     </p>
                   ) : null}
@@ -188,20 +179,20 @@ export function CalendarPage() {
                       key={ev.id}
                       type="button"
                       onClick={() => navigate(`/events/${ev.slug}`)}
-                      className="block w-full rounded border border-[#E0E0E0] bg-[#FAFAFA] p-2.5 text-left transition-colors hover:border-[#0A0A0A] hover:bg-white"
+                      className="block w-full border border-[#E0E0E0] bg-[#F4F4F4] p-2.5 text-left transition-colors hover:border-[#161616] hover:bg-white"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-medium text-[#525252]">
+                        <span className="min-w-0 text-[12px] text-[#525252]">
                           {formatWibRange(ev.startDate, ev.endDate)}
                         </span>
                         <PriorityBadge priority={ev.priority} />
                       </div>
-                      <p className="mt-1 text-[13px] font-semibold text-[#0A0A0A]">{ev.title}</p>
+                      <p className="mt-1 text-[13px] font-semibold text-[#161616]">{ev.title}</p>
                       <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-[#525252]">
                         <span>
                           {ev.doneTasks}/{ev.totalTasks} done
                         </span>
-                        <span className="font-semibold text-[#0A0A0A]">{ev.progressPct}%</span>
+                        <span className="font-semibold text-[#161616]">{ev.progressPct}%</span>
                       </div>
                       <div className="ds-progress-track mt-1">
                         <div className="ds-progress-fill" style={{ width: `${ev.progressPct}%` }} />
@@ -214,14 +205,14 @@ export function CalendarPage() {
                       key={dl.id}
                       type="button"
                       onClick={() => navigate(`/events/${dl.eventSlug}`)}
-                      className="flex w-full items-center justify-between gap-2 rounded border border-dashed border-[#A3A3A3] bg-white px-2.5 py-2 text-left text-[12px] transition-colors hover:border-[#0A0A0A]"
+                      className="flex w-full items-center justify-between gap-2 border border-dashed border-[#8D8D8D] bg-white px-2.5 py-2 text-left text-[12px] transition-colors hover:border-[#161616]"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-[#0A0A0A]">
+                        <p className="truncate font-semibold text-[#161616]">
                           Deadline: {dl.title}
                         </p>
-                        <p className="font-mono text-[11px] text-[#737373]">
-                          {dl.deadlineDate} • {dl.picName}
+                        <p className="font-mono text-[11px] text-[#525252]">
+                          {dl.deadlineDate}, {dl.picName}
                         </p>
                       </div>
                       <TaskStatusBadge status={dl.effectiveStatus} />
@@ -246,7 +237,7 @@ export function CalendarPage() {
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <h2 className="min-w-[160px] text-center text-[16px] font-semibold text-[#0A0A0A]">
+              <h2 className="min-w-[160px] text-center text-[16px] font-semibold text-[#161616]">
                 {selectedMonthMeta.name} {calendarYear}
               </h2>
               <button
@@ -268,10 +259,10 @@ export function CalendarPage() {
                   key={m.month}
                   type="button"
                   onClick={() => setActiveMonthIdx(idx)}
-                  className={`rounded px-2.5 py-1 font-mono text-[11.5px] font-medium transition-colors ${
+                  className={`px-2.5 py-1 font-mono text-[11.5px] font-medium transition-colors ${
                     idx === activeMonthIdx
-                      ? "bg-[#0A0A0A] text-white"
-                      : "border border-[#E0E0E0] bg-[#FAFAFA] text-[#525252] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                      ? "bg-[#161616] text-white"
+                      : "border border-[#E0E0E0] bg-[#F4F4F4] text-[#525252] hover:border-[#161616] hover:text-[#161616]"
                   }`}
                 >
                   {m.short}
@@ -282,7 +273,7 @@ export function CalendarPage() {
 
           {/* Desktop 7-Column Grid */}
           <div className="hidden md:block">
-            <div className="grid grid-cols-7 border-b border-[#E0E0E0] bg-[#FAFAFA] py-2 text-center font-mono text-[11px] font-semibold tracking-wider text-[#525252] uppercase">
+            <div className="grid grid-cols-7 border-b border-[#E0E0E0] bg-[#F4F4F4] py-2 text-center font-mono text-[11px] font-semibold tracking-wider text-[#525252]">
               {WEEKDAYS.map((w) => (
                 <div key={w}>{w}</div>
               ))}
@@ -290,7 +281,7 @@ export function CalendarPage() {
             <div className="grid grid-cols-7 divide-x divide-y divide-[#E0E0E0] border-x border-b border-[#E0E0E0]">
               {monthGridDays.map((cell, idx) => {
                 if (!cell.dateStr) {
-                  return <div key={`empty-${idx}`} className="min-h-[112px] bg-[#FAFAFA]" />;
+                  return <div key={`empty-${idx}`} className="min-h-[112px] bg-[#F4F4F4]" />;
                 }
                 const dayEvents = eventsInActiveMonth.filter(
                   (e) => e.startDate <= cell.dateStr! && e.endDate >= cell.dateStr!,
@@ -303,11 +294,11 @@ export function CalendarPage() {
                 return (
                   <div
                     key={cell.dateStr}
-                    className={`min-h-[112px] p-1.5 ${isToday ? "bg-[#F5F5F5]" : "bg-white"}`}
+                    className={`min-h-[112px] p-1.5 ${isToday ? "bg-[#F4F4F4]" : "bg-white"}`}
                   >
                     <span
-                      className={`inline-flex h-6 w-6 items-center justify-center rounded font-mono text-[11.5px] font-semibold ${
-                        isToday ? "bg-[#0A0A0A] text-white" : "text-[#404040]"
+                      className={`inline-flex h-6 w-6 items-center justify-center font-mono text-[11.5px] font-semibold ${
+                        isToday ? "bg-[#161616] text-white" : "text-[#525252]"
                       }`}
                     >
                       {cell.dayNum}
@@ -318,7 +309,7 @@ export function CalendarPage() {
                           key={ev.id}
                           type="button"
                           onClick={() => navigate(`/events/${ev.slug}`)}
-                          className="block w-full truncate rounded border border-[#D4D4D4] bg-[#F2F2F2] px-1.5 py-0.5 text-left text-[11px] font-semibold text-[#0A0A0A] hover:border-[#0A0A0A]"
+                          className="block w-full truncate border border-[#C6C6C6] bg-[#E8E8E8] px-1.5 py-0.5 text-left text-[11px] font-semibold text-[#161616] hover:border-[#161616]"
                           title={ev.title}
                         >
                           {ev.title}
@@ -329,12 +320,12 @@ export function CalendarPage() {
                           key={dl.id}
                           type="button"
                           onClick={() => navigate(`/events/${dl.eventSlug}`)}
-                          className={`block w-full truncate rounded border px-1.5 py-0.5 text-left text-[11px] font-medium ${
+                          className={`block w-full truncate border px-1.5 py-0.5 text-left text-[11px] font-medium ${
                             dl.effectiveStatus === "overdue"
-                              ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
+                              ? "border-[#161616] bg-[#161616] text-white"
                               : dl.effectiveStatus === "done"
-                                ? "border-[#BDBDBD] bg-[#EFEFEF] text-[#404040]"
-                                : "border-dashed border-[#0A0A0A] bg-white text-[#0A0A0A]"
+                                ? "border-[#8D8D8D] bg-[#E0E0E0] text-[#525252]"
+                                : "border-dashed border-[#161616] bg-white text-[#161616]"
                           }`}
                           title={`Deadline: ${dl.title}`}
                         >
@@ -350,11 +341,11 @@ export function CalendarPage() {
 
           {/* Mobile Responsive Agenda View */}
           <div className="space-y-2.5 md:hidden">
-            <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#737373] uppercase">
+            <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#525252]">
               <ListFilter className="h-3.5 w-3.5" /> {selectedMonthMeta.name} {calendarYear} Agenda
             </p>
             {eventsInActiveMonth.length === 0 && deadlinesInActiveMonth.length === 0 ? (
-              <p className="rounded border border-[#E5E5E5] bg-[#FAFAFA] p-4 text-center text-[13px] text-[#737373]">
+              <p className="border border-[#E0E0E0] bg-[#F4F4F4] p-4 text-center text-[13px] text-[#525252]">
                 No scheduled events this month.
               </p>
             ) : null}
@@ -363,12 +354,12 @@ export function CalendarPage() {
                 key={ev.id}
                 type="button"
                 onClick={() => navigate(`/events/${ev.slug}`)}
-                className="block w-full rounded border border-[#E0E0E0] bg-[#FAFAFA] p-3 text-left hover:border-[#0A0A0A]"
+                className="block w-full border border-[#E0E0E0] bg-[#F4F4F4] p-3 text-left hover:border-[#161616]"
               >
                 <p className="font-mono text-[11px] font-medium text-[#525252]">
                   {formatWibRange(ev.startDate, ev.endDate)}
                 </p>
-                <p className="mt-0.5 text-[13.5px] font-semibold text-[#0A0A0A]">{ev.title}</p>
+                <p className="mt-0.5 text-[13.5px] font-semibold text-[#161616]">{ev.title}</p>
               </button>
             ))}
             {deadlinesInActiveMonth.map((dl) => (
@@ -376,11 +367,11 @@ export function CalendarPage() {
                 key={dl.id}
                 type="button"
                 onClick={() => navigate(`/events/${dl.eventSlug}`)}
-                className="flex w-full items-center justify-between gap-2 rounded border border-dashed border-[#A3A3A3] bg-white p-3 text-left text-[12px]"
+                className="flex w-full items-center justify-between gap-2 border border-dashed border-[#8D8D8D] bg-white p-3 text-left text-[12px]"
               >
                 <div>
-                  <p className="font-semibold text-[#0A0A0A]">Deadline: {dl.title}</p>
-                  <p className="font-mono text-[#737373]">{dl.deadlineDate}</p>
+                  <p className="font-semibold text-[#161616]">Deadline: {dl.title}</p>
+                  <p className="font-mono text-[#525252]">{dl.deadlineDate}</p>
                 </div>
                 <TaskStatusBadge status={dl.effectiveStatus} />
               </button>

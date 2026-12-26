@@ -30,28 +30,28 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[1px]">
+    <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[rgb(22_22_22_/_0.5)] p-4">
       <div className="fixed inset-0" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
-        className={`relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-lg border border-[#D4D4D4] bg-white shadow-2xl ${maxWidthClass}`}
+        className={`relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden bg-white ${maxWidthClass}`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E5E5E5] px-5 py-3.5">
+        <div className="flex items-start justify-between gap-4 px-4 py-4">
           <div className="min-w-0">
-            <h2 className="text-[15px] font-semibold tracking-tight text-[#0A0A0A]">{title}</h2>
-            {subtitle ? <p className="mt-0.5 text-[12.5px] text-[#525252]">{subtitle}</p> : null}
+            <h2 className="text-[20px] leading-7 font-normal text-[#161616]">{title}</h2>
+            {subtitle ? <p className="mt-1 text-[14px] text-[#525252]">{subtitle}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#525252] transition-colors hover:bg-[#F2F2F2] hover:text-[#0A0A0A]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center text-[#161616] transition-colors hover:bg-[#e8e8e8]"
             aria-label="Close dialog"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="overflow-y-auto p-5">{children}</div>
+        <div className="overflow-y-auto px-4 pb-4">{children}</div>
       </div>
     </div>
   );
@@ -86,28 +86,28 @@ export function SideDrawer({
   if (!open) return null;
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[1px]">
+    <div className="no-print fixed inset-0 z-50 flex justify-end bg-[rgb(22_22_22_/_0.5)]">
       <div className="fixed inset-0" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
-        className={`relative z-10 flex h-full w-full flex-col border-l border-[#D4D4D4] bg-white shadow-2xl ${widthClass}`}
+        className={`relative z-10 flex h-full w-full flex-col bg-white ${widthClass}`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E5E5E5] px-5 py-3.5">
+        <div className="flex items-start justify-between gap-4 px-4 py-4">
           <div className="min-w-0">
-            <h2 className="text-[15px] font-semibold tracking-tight text-[#0A0A0A]">{title}</h2>
-            {subtitle ? <p className="mt-0.5 text-[12.5px] text-[#525252]">{subtitle}</p> : null}
+            <h2 className="text-[20px] leading-7 font-normal text-[#161616]">{title}</h2>
+            {subtitle ? <p className="mt-1 text-[14px] text-[#525252]">{subtitle}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#525252] transition-colors hover:bg-[#F2F2F2] hover:text-[#0A0A0A]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center text-[#161616] transition-colors hover:bg-[#e8e8e8]"
             aria-label="Close panel"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-5">{children}</div>
+        <div className="flex-1 overflow-y-auto px-4 pb-4">{children}</div>
       </div>
     </div>
   );

@@ -38,7 +38,6 @@ export function PacksPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="BUNDLES / TEMPLATE PACKS"
         title="School Template Packs"
         description="Complete single-event design bundles uniting Street Banners, Posters, IG Feeds, Stories, WhatsApp Flyers, and Certificates in one consistent visual theme."
       />
@@ -46,10 +45,7 @@ export function PacksPage() {
       {isLoading ? (
         <div className="grid gap-4 md:grid-cols-2">
           {[1, 2, 3, 4].map((n) => (
-            <div
-              key={n}
-              className="h-56 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]"
-            />
+            <div key={n} className="h-56 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />
           ))}
         </div>
       ) : !packs?.length ? (
@@ -65,12 +61,12 @@ export function PacksPage() {
                   <span className="ds-code inline-flex items-center gap-1.5">
                     <Layers className="h-3 w-3" /> {pack.code}
                   </span>
-                  <span className="rounded border border-[#E0E0E0] bg-[#FAFAFA] px-2 py-0.5 text-[11.5px] font-medium text-[#404040]">
+                  <span className="border border-[#E0E0E0] bg-[#F4F4F4] px-2 py-0.5 text-[11.5px] font-medium text-[#525252]">
                     {pack.themeName}
                   </span>
                 </div>
 
-                <h2 className="mt-3 text-[16px] font-semibold tracking-tight text-[#0A0A0A]">
+                <h2 className="mt-3 text-[16px] font-semibold tracking-tight text-[#161616]">
                   {pack.title}
                 </h2>
                 <p className="mt-1 text-[13px] text-[#525252]">{pack.description}</p>
@@ -79,7 +75,7 @@ export function PacksPage() {
                   {pack.items.slice(0, 3).map((item) => (
                     <div
                       key={item.id}
-                      className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded border border-[#E5E5E5] bg-[#F5F5F5] p-1.5"
+                      className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-[#E0E0E0] bg-[#F4F4F4] p-1.5"
                     >
                       <img
                         src={item.thumbUrl}
@@ -91,7 +87,7 @@ export function PacksPage() {
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-[#EDEDED] pt-3.5">
+              <div className="mt-4 flex items-center justify-between border-t border-[#E0E0E0] pt-3.5">
                 <span className="font-mono text-[12px] font-medium text-[#525252]">
                   {pack.itemCount} matching format {pack.itemCount === 1 ? "template" : "templates"}
                 </span>
@@ -128,12 +124,12 @@ export function PackDetailPage({ idOrSlug }: { idOrSlug: string }) {
   });
 
   if (isLoading) {
-    return <div className="h-80 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]" />;
+    return <div className="h-80 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />;
   }
   if (!pack) {
     return (
       <div className="ds-panel p-8 text-center">
-        <p className="font-semibold text-[#0A0A0A]">Template Pack not found.</p>
+        <p className="font-semibold text-[#161616]">Template Pack not found.</p>
         <div className="mt-4">
           <BackButton to="/packs" label="Back to Packs" />
         </div>
@@ -143,7 +139,7 @@ export function PackDetailPage({ idOrSlug }: { idOrSlug: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0E0E0] pb-3.5">
         <Breadcrumb
           items={[
             { label: "Overview", to: "/" },
@@ -157,14 +153,14 @@ export function PackDetailPage({ idOrSlug }: { idOrSlug: string }) {
       <div className="ds-panel p-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="ds-code">{pack.code}</span>
-          <span className="rounded border border-[#D4D4D4] bg-[#FAFAFA] px-2.5 py-0.5 text-[12px] font-medium text-[#0A0A0A]">
+          <span className="border border-[#C6C6C6] bg-[#F4F4F4] px-2.5 py-0.5 text-[12px] font-medium text-[#161616]">
             {pack.categoryName}
           </span>
-          <span className="rounded border border-[#E0E0E0] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#525252]">
+          <span className="border border-[#E0E0E0] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#525252]">
             Theme: {pack.themeName}
           </span>
         </div>
-        <h1 className="mt-3 text-[20px] font-semibold tracking-tight text-[#0A0A0A]">
+        <h1 className="mt-3 text-[20px] font-semibold tracking-tight text-[#161616]">
           {pack.title}
         </h1>
         <p className="mt-1 text-[13.5px] text-[#525252]">{pack.description}</p>
@@ -174,24 +170,24 @@ export function PackDetailPage({ idOrSlug }: { idOrSlug: string }) {
         {pack.items.map((item) => (
           <div key={item.id} className="ds-card-hover flex flex-col justify-between p-4">
             <div>
-              <div className="flex aspect-[4/3] items-center justify-center rounded border border-[#E5E5E5] bg-[#F5F5F5] p-3">
+              <div className="flex aspect-[4/3] items-center justify-center border border-[#E0E0E0] bg-[#F4F4F4] p-3">
                 <img
                   src={item.thumbUrl}
                   alt={item.templateTitle}
-                  className="max-h-full max-w-full rounded border border-[#E0E0E0] object-contain"
+                  className="max-h-full max-w-full border border-[#E0E0E0] object-contain"
                 />
               </div>
-              <p className="mt-3 font-mono text-[11px] font-semibold text-[#525252] uppercase">
+              <p className="mt-3 font-mono text-[11px] font-semibold text-[#525252]">
                 {item.itemLabel}
               </p>
-              <h3 className="mt-1 text-[14.5px] font-semibold text-[#0A0A0A]">
+              <h3 className="mt-1 text-[14.5px] font-semibold text-[#161616]">
                 {item.templateTitle}
               </h3>
-              <p className="mt-0.5 font-mono text-[11.5px] text-[#737373]">
-                {item.templateCode} • {item.formatName} • {item.dimensions}
+              <p className="mt-0.5 font-mono text-[11.5px] text-[#525252]">
+                {item.templateCode}, {item.formatName}, {item.dimensions}
               </p>
             </div>
-            <div className="mt-4 flex gap-2 border-t border-[#EDEDED] pt-3">
+            <div className="mt-4 flex gap-2 border-t border-[#E0E0E0] pt-3">
               <button
                 type="button"
                 onClick={() => navigate(`/templates/${item.templateSlug}`)}

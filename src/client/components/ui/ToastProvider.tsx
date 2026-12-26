@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
+import { X } from "lucide-react";
 import { createContext, type ReactNode, useCallback, useContext, useState } from "react";
 
 type ToastTone = "success" | "error" | "info";
@@ -15,6 +15,12 @@ interface ToastContextValue {
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
+
+const TONE_CLASS: Record<ToastTone, string> = {
+  success: "bg-[#defbe6] text-[#161616]",
+  error: "bg-[#fff1f1] text-[#161616]",
+  info: "bg-[#edf5ff] text-[#161616]",
+};
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
@@ -41,48 +47,27 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         aria-live="polite"
         className="no-print pointer-events-none fixed right-4 bottom-20 z-50 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2 sm:bottom-5"
       >
-        {items.map((item) => {
-          const Icon =
-            item.tone === "success" ? CheckCircle2 : item.tone === "error" ? AlertCircle : Info;
-          const isError = item.tone === "error";
-
-          return (
-            <div
-              key={item.id}
-              className={`pointer-events-auto flex items-start gap-2.5 rounded-md border p-3 shadow-lg transition-all ${
-                isError
-                  ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
-                  : "border-[#0A0A0A] bg-white text-[#0A0A0A]"
-              }`}
-            >
-              <Icon
-                className={`mt-0.5 h-4 w-4 shrink-0 ${isError ? "text-white" : "text-[#0A0A0A]"}`}
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold leading-snug">{item.title}</p>
-                {item.description ? (
-                  <p
-                    className={`mt-0.5 text-[12px] ${isError ? "text-[#D4D4D4]" : "text-[#525252]"}`}
-                  >
-                    {item.description}
-                  </p>
-                ) : null}
-              </div>
-              <button
-                type="button"
-                onClick={() => dismiss(item.id)}
-                className={`rounded p-1 transition-colors ${
-                  isError
-                    ? "text-[#A3A3A3] hover:bg-[#262626] hover:text-white"
-                    : "text-[#737373] hover:bg-[#F2F2F2] hover:text-[#0A0A0A]"
-                }`}
-                aria-label="Close notification"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
+        {items.map((item) => (
+          <div
+            key={item.id}
+            className={`pointer-events-auto flex items-start gap-3 p-3 ${TONE_CLASS[item.tone]}`}
+          >
+            <div className="min-w-0 flex-1">
+              <p className="text-[14px] font-semibold leading-5">{item.title}</p>
+              {item.description ? (
+                <p className="mt-1 text-[14px] text-[#525252]">{item.description}</p>
+              ) : null}
             </div>
-          );
-        })}
+            <button
+              type="button"
+              onClick={() => dismiss(item.id)}
+              className="p-1 text-[#161616] transition-colors hover:bg-black/5"
+              aria-label="Close notification"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        ))}
       </div>
     </ToastContext.Provider>
   );

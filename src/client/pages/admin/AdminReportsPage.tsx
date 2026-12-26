@@ -65,13 +65,12 @@ export function AdminReportsPage() {
   });
 
   if (isLoading || !data) {
-    return <div className="h-96 animate-pulse rounded-lg border border-[#E0E0E0] bg-[#F2F2F2]" />;
+    return <div className="h-96 animate-pulse border border-[#E0E0E0] bg-[#E8E8E8]" />;
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="REPORTS / PORTFOLIO"
         title="Official Publication Report & Portfolio"
         description={`School publication performance recap for Academic Year ${data.academicYear?.name ?? ""} — print-ready PDF or CSV download.`}
         actions={
@@ -96,26 +95,24 @@ export function AdminReportsPage() {
       />
 
       {/* Print-Only Official School Letterhead */}
-      <div className="print-only border-b-2 border-[#0A0A0A] pb-4 text-center">
-        <p className="text-xs font-semibold tracking-widest uppercase">
-          KUDUS REGENCY GOVERNMENT • DEPARTMENT OF EDUCATION, YOUTH AND SPORTS
+      <div className="print-only border-b-2 border-[#161616] pb-4 text-center">
+        <p className="text-xs font-semibold tracking-widest">
+          Kudus Regency Government, Department of Education, Youth and Sports
         </p>
-        <h2 className="mt-1 text-xl font-bold uppercase">
-          {brand?.schoolName ?? "SMP NEGERI 1 DAWE KUDUS"}
-        </h2>
-        <p className="text-xs text-[#404040]">
+        <h2 className="mt-1 text-xl font-bold">{brand?.schoolName ?? "SMP Negeri 1 Dawe Kudus"}</h2>
+        <p className="text-xs text-[#525252]">
           {brand?.address ?? "Jl. Raya Kudus - Colo, Dawe District, Kudus Regency, Central Java"}
         </p>
-        <p className="mt-2 text-sm font-bold uppercase">
-          SCHOOL DESIGN &amp; PUBLICATION RECAP REPORT — AY {data.academicYear?.name}
+        <p className="mt-2 text-sm font-bold">
+          School design and publication recap, {data.academicYear?.name}
         </p>
         <p className="text-xs text-[#525252]">Printed on: {data.generatedAtWib}</p>
       </div>
 
       {/* 1. Event Recap */}
       <section className="print-surface print-break-inside-avoid ds-panel overflow-hidden">
-        <div className="border-b border-[#E5E5E5] px-5 py-3.5">
-          <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+        <div className="border-b border-[#E0E0E0] px-5 py-3.5">
+          <h2 className="text-[15px] font-semibold text-[#161616]">
             1. Publication Summary by Event ({data.eventRecap.length} Events)
           </h2>
         </div>
@@ -136,12 +133,12 @@ export function AdminReportsPage() {
                   <td>
                     <span className="ds-code">{ev.code}</span>
                   </td>
-                  <td className="font-semibold text-[#0A0A0A]">{ev.title}</td>
+                  <td className="font-semibold text-[#161616]">{ev.title}</td>
                   <td className="font-mono text-[12px] text-[#525252]">
                     {formatWibRange(ev.startDate, ev.endDate)}
                   </td>
-                  <td className="text-[13px] text-[#404040]">{ev.picName}</td>
-                  <td className="font-mono text-[12px] font-semibold text-[#0A0A0A]">
+                  <td className="text-[13px] text-[#525252]">{ev.picName}</td>
+                  <td className="font-mono text-[12px] font-semibold text-[#161616]">
                     {ev.doneTasks}/{ev.totalTasks} ({ev.pct}%)
                   </td>
                 </tr>
@@ -153,8 +150,8 @@ export function AdminReportsPage() {
 
       {/* 2. PIC Workload Recap */}
       <section className="print-surface print-break-inside-avoid ds-panel overflow-hidden">
-        <div className="border-b border-[#E5E5E5] px-5 py-3.5">
-          <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+        <div className="border-b border-[#E0E0E0] px-5 py-3.5">
+          <h2 className="text-[15px] font-semibold text-[#161616]">
             2. Design PIC Workload &amp; Performance Summary
           </h2>
         </div>
@@ -173,20 +170,20 @@ export function AdminReportsPage() {
             <tbody>
               {data.picRecap.map((p) => (
                 <tr key={p.userId}>
-                  <td className="font-semibold text-[#0A0A0A]">{p.name}</td>
+                  <td className="font-semibold text-[#161616]">{p.name}</td>
                   <td className="text-[12.5px] text-[#525252]">{p.unit}</td>
                   <td className="font-mono tabular-nums">{p.totalTasks}</td>
-                  <td className="font-mono font-semibold text-[#0A0A0A] tabular-nums">
+                  <td className="font-mono font-semibold text-[#161616] tabular-nums">
                     {p.doneTasks}
                   </td>
                   <td className="font-mono text-[#525252] tabular-nums">{p.activeTasks}</td>
                   <td className="font-mono tabular-nums">
                     {p.overdueTasks > 0 ? (
-                      <span className="rounded bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-semibold text-white">
+                      <span className="bg-[#161616] px-2 py-0.5 text-[11px] font-semibold text-white">
                         {p.overdueTasks}
                       </span>
                     ) : (
-                      <span className="text-[#A3A3A3]">0</span>
+                      <span className="text-[#8D8D8D]">0</span>
                     )}
                   </td>
                 </tr>
@@ -198,8 +195,8 @@ export function AdminReportsPage() {
 
       {/* 3. Annual Publication Portfolio */}
       <section className="print-surface ds-panel overflow-hidden">
-        <div className="border-b border-[#E5E5E5] px-5 py-3.5">
-          <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+        <div className="border-b border-[#E0E0E0] px-5 py-3.5">
+          <h2 className="text-[15px] font-semibold text-[#161616]">
             3. Completed &amp; Published Portfolio ({data.portfolio.length})
           </h2>
         </div>
@@ -217,12 +214,12 @@ export function AdminReportsPage() {
             <tbody>
               {data.portfolio.map((item) => (
                 <tr key={item.id}>
-                  <td className="text-[12.5px] font-medium text-[#404040]">
+                  <td className="text-[12.5px] font-medium text-[#525252]">
                     <span className="ds-code mr-1.5">{item.eventCode}</span>
                     {item.eventTitle}
                   </td>
-                  <td className="font-semibold text-[#0A0A0A]">{item.taskTitle}</td>
-                  <td className="text-[12.5px] text-[#404040]">{item.picName}</td>
+                  <td className="font-semibold text-[#161616]">{item.taskTitle}</td>
+                  <td className="text-[12.5px] text-[#525252]">{item.picName}</td>
                   <td className="text-[12.5px] text-[#525252]">
                     {item.printStatusNotes || "Completed in Canva"}
                   </td>

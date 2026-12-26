@@ -162,7 +162,6 @@ export function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="SYSTEM / SETTINGS & BACKUP"
         title="School Settings, Brand Kit & Data Backup"
         description="Configure SMP Negeri 1 Dawe Kudus visual identity, manage Brand Kit files in R2, and download or restore JSON backup snapshots."
       />
@@ -170,8 +169,8 @@ export function AdminSettingsPage() {
       {/* School Identity Form */}
       {form ? (
         <section className="ds-panel space-y-4 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDEDED] pb-3">
-            <h2 className="text-[15px] font-semibold text-[#0A0A0A]">School Visual Identity</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0E0E0] pb-3">
+            <h2 className="text-[15px] font-semibold text-[#161616]">School Visual Identity</h2>
             <label className="ds-btn-secondary cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
               {uploading ? "Uploading..." : "Replace Official School Logo"}
@@ -286,12 +285,12 @@ export function AdminSettingsPage() {
 
       {/* Brand Kit R2 Asset Uploader */}
       <section className="ds-panel space-y-4 p-5">
-        <div className="border-b border-[#EDEDED] pb-3">
-          <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+        <div className="border-b border-[#E0E0E0] pb-3">
+          <h2 className="text-[15px] font-semibold text-[#161616]">
             Manage Brand Kit Download Assets (R2)
           </h2>
         </div>
-        <div className="grid gap-2.5 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 sm:grid-cols-4">
+        <div className="grid gap-2.5 border border-[#E0E0E0] bg-[#F4F4F4] p-3.5 sm:grid-cols-4">
           <select
             value={newAssetCategory}
             onChange={(e) =>
@@ -330,17 +329,17 @@ export function AdminSettingsPage() {
           </label>
         </div>
 
-        <div className="divide-y divide-[#EDEDED] rounded-md border border-[#E0E0E0]">
+        <div className="divide-y divide-[#E0E0E0] border border-[#E0E0E0]">
           {(brandData?.assets ?? []).map((a) => (
             <div key={a.id} className="flex items-center justify-between px-4 py-2.5 text-[13px]">
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-[#0A0A0A]">{a.title}</span>
+                <span className="font-semibold text-[#161616]">{a.title}</span>
                 <span className="ds-code">{a.category}</span>
               </div>
               <button
                 type="button"
                 onClick={() => deleteBrandAssetMutation.mutate(a.id)}
-                className="flex h-7 w-7 items-center justify-center rounded text-[#737373] transition-colors hover:bg-[#F2F2F2] hover:text-[#0A0A0A]"
+                className="flex h-7 w-7 items-center justify-center text-[#525252] transition-colors hover:bg-[#E8E8E8] hover:text-[#161616]"
                 title="Delete asset"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -354,8 +353,8 @@ export function AdminSettingsPage() {
       <section className="grid gap-5 md:grid-cols-2">
         <div className="ds-panel space-y-3 p-5">
           <div className="flex items-center gap-2">
-            <DatabaseBackup className="h-4 w-4 text-[#0A0A0A]" />
-            <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+            <DatabaseBackup className="h-4 w-4 text-[#161616]" />
+            <h2 className="text-[15px] font-semibold text-[#161616]">
               Snapshot Backup &amp; JSON Restore
             </h2>
           </div>
@@ -380,7 +379,7 @@ export function AdminSettingsPage() {
         </div>
 
         <div className="ds-panel space-y-3 p-5">
-          <h2 className="text-[15px] font-semibold text-[#0A0A0A]">
+          <h2 className="text-[15px] font-semibold text-[#161616]">
             Automated Maintenance (Cron 07:00 WIB)
           </h2>
           <p className="text-[13px] text-[#525252]">
@@ -400,19 +399,19 @@ export function AdminSettingsPage() {
 
       {/* Audit Logs */}
       <section className="ds-panel overflow-hidden">
-        <div className="flex items-center gap-2 border-b border-[#E5E5E5] px-5 py-3.5">
-          <History className="h-4 w-4 text-[#0A0A0A]" />
-          <h2 className="text-[15px] font-semibold text-[#0A0A0A]">Recent Activity Logs</h2>
+        <div className="flex items-center gap-2 border-b border-[#E0E0E0] px-5 py-3.5">
+          <History className="h-4 w-4 text-[#161616]" />
+          <h2 className="text-[15px] font-semibold text-[#161616]">Recent Activity Logs</h2>
         </div>
-        <div className="max-h-80 divide-y divide-[#EDEDED] overflow-y-auto px-5 text-[13px]">
+        <div className="max-h-80 divide-y divide-[#E0E0E0] overflow-y-auto px-5 text-[13px]">
           {(logs ?? []).map((log) => (
             <div key={log.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
               <div>
-                <span className="font-semibold text-[#0A0A0A]">{log.actorName}</span>{" "}
-                <span className="text-[#404040]">— {log.summary}</span>
+                <span className="font-semibold text-[#161616]">{log.actorName}</span>{" "}
+                <span className="text-[#525252]">— {log.summary}</span>
                 <span className="ds-code ml-2">{log.action}</span>
               </div>
-              <span className="font-mono text-[11px] text-[#737373]">
+              <span className="font-mono text-[11px] text-[#525252]">
                 {formatWibDate(log.createdAt, "datetime")}
               </span>
             </div>
