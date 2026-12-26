@@ -13,7 +13,7 @@ import {
   hasS3PresignCredentials,
   sanitizeSvgContent,
 } from "../services/r2";
-import { renderDefaultBrandSvg, renderSeedTemplateSvg } from "../services/svg-artwork";
+import { renderSeedTemplateSvg } from "../services/svg-artwork";
 import type { AppEnv } from "../types";
 
 function extFromMime(mime: string, filename: string): string {
@@ -218,29 +218,16 @@ export const assetsRoutes = new Hono<AppEnv>()
   )
   .get("/brand-default/:kind", async (c) => {
     const kindParam = c.req.param("kind");
-    const kind = kindParam === "crest" || kindParam === "pattern" ? kindParam : "logo";
-    const download = c.req.query("download") === "1";
-
-    if (kind === "logo" || kind === "crest") {
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: "/icons/logo-smp1dawe-official.png",
-          "Cache-Control": "public, max-age=86400",
-        },
-      });
+    if (kindParam !== "logo" && kindParam !== "crest") {
+      return fail(c, 404, "ASSET_NOT_FOUND", "Default brand asset not found.");
     }
-
-    const svg = renderDefaultBrandSvg(kind);
-    const headers: Record<string, string> = {
-      "Content-Type": "image/svg+xml; charset=utf-8",
-      "Cache-Control": "public, max-age=86400",
-      "X-Content-Type-Options": "nosniff",
-    };
-    if (download) {
-      headers["Content-Disposition"] = `attachment; filename="spensada-${kind}.svg"`;
-    }
-    return new Response(svg, { status: 200, headers });
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: "/icons/logo-smp1dawe-official.png",
+        "Cache-Control": "public, max-age=86400",
+      },
+    });
   })
   .get("/seed-svg/:templateCode", requireAuth, async (c) => {
     const code = c.req.param("templateCode").toUpperCase();

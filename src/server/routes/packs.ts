@@ -68,8 +68,8 @@ export const packsRoutes = new Hono<AppEnv>()
         ...pack,
         categoryName: cat?.name ?? "General",
         themeName: th?.name ?? "Dawe Blue",
-        themePrimaryHex: th?.primaryHex ?? "#0F2942",
-        themeBgSoftHex: th?.bgSoftHex ?? "#EFF6FF",
+        themePrimaryHex: th?.primaryHex ?? "#3D82AB",
+        themeBgSoftHex: th?.bgSoftHex ?? "#E8F3F8",
         itemCount: items.length,
         items,
       };
@@ -111,8 +111,8 @@ export const packsRoutes = new Hono<AppEnv>()
       ...pack,
       categoryName: cat?.name ?? "General",
       themeName: th?.name ?? "Dawe Blue",
-      themePrimaryHex: th?.primaryHex ?? "#0F2942",
-      themeBgSoftHex: th?.bgSoftHex ?? "#EFF6FF",
+      themePrimaryHex: th?.primaryHex ?? "#3D82AB",
+      themeBgSoftHex: th?.bgSoftHex ?? "#E8F3F8",
       items: items.map((i) => {
         const tpl = tplMap.get(i.templateId);
         const fmt = tpl ? fmtMap.get(tpl.formatId) : undefined;

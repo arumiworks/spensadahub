@@ -46,4 +46,25 @@ Required repository secrets:
 
 The deploy job provisions D1 (`spensadahub-db`) and R2 (`spensadahub-assets`) if needed, applies migrations from `drizzle/`, then runs `cf deploy`.
 
-Optional Worker secrets (Google OAuth, Turnstile, R2 S3 keys) belong in the Cloudflare dashboard. See `.dev.vars.example`.
+Production URL: `https://spensadahub.aroemi.workers.dev`
+
+## Google OAuth and Turnstile
+
+Login shows Google and Turnstile only after these Worker secrets exist:
+
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `TURNSTILE_SITE_KEY`
+- `TURNSTILE_SECRET_KEY`
+
+Add them in the Cloudflare dashboard under the `spensadahub` Worker, Variables and Secrets.
+
+Google authorized redirect URI:
+
+`https://spensadahub.aroemi.workers.dev/api/auth/google/callback`
+
+Turnstile widget hostname: `spensadahub.aroemi.workers.dev`
+
+Local copies of the same names go in `.dev.vars`. See `.dev.vars.example`.
+
+Optional R2 S3 keys also belong in Worker secrets.

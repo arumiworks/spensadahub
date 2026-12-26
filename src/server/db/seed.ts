@@ -199,14 +199,14 @@ const SAMPLE_TEMPLATES: SeedTemplateInput[] = [
   },
   {
     code: "TPL-DAWE-009",
-    title: "National Teachers' Day Tribute — Navy Gold",
+    title: "National Teachers' Day Tribute — Emblem Formal",
     categorySlug: "national-days",
     subcategoryName: "National Teachers' Day",
     formatSlug: "instagram-feed",
     themeSlug: "navy-gold",
     canvaUrl: "https://www.canva.com/design/DAGdaweHGN09/view?mode=preview",
     description:
-      "Formal Navy Gold graphic celebrating National Teachers' Day (November 25) and honoring dedicated faculty members.",
+      "Formal emblem-color graphic celebrating National Teachers' Day (November 25) and honoring dedicated faculty members.",
     tags: ["Teachers Day", "Faculty", "November 25", "Formal"],
     printSpecs: "Digital PNG 1080×1350 px — replace center photo frame and save as a copy.",
     captionTemplate:
@@ -495,7 +495,7 @@ export async function seedInitialSchoolData(
     }
   }
 
-  // 6. Default Brand Kit Guideline Entries (downloadable SVGs served safely from worker)
+  // 6. Default Brand Kit guideline entries
   const existingBrandAssets = await db.select().from(brandAssets);
   if (existingBrandAssets.length === 0) {
     await db.insert(brandAssets).values([
@@ -509,30 +509,6 @@ export async function seedInitialSchoolData(
         externalFontUrl: "/icons/logo-smp1dawe-official.png",
         downloadable: true,
         sortOrder: 1,
-        createdAt: now,
-      },
-      {
-        id: generateId(),
-        category: "logo",
-        title: "SMP Negeri 1 Dawe Official Emblem (Download)",
-        description:
-          "High-resolution official emblem for certificates, banners, and print publications.",
-        assetId: null,
-        externalFontUrl: "/icons/logo-smp1dawe-official.png",
-        downloadable: true,
-        sortOrder: 2,
-        createdAt: now,
-      },
-      {
-        id: generateId(),
-        category: "graphic_element",
-        title: "SPENSADA Academic Geometric Pattern",
-        description:
-          "Transparent academic background pattern element to enrich posters and flyers.",
-        assetId: null,
-        externalFontUrl: "/api/assets/brand-default/pattern",
-        downloadable: true,
-        sortOrder: 3,
         createdAt: now,
       },
     ]);
