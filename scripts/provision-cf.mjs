@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const wranglerPath = path.join(root, "wrangler.jsonc");
+const configPath = path.join(root, "cloudflare.config.ts");
 const dryRun = process.argv.includes("--dry-run");
 const skipMigrate = process.argv.includes("--skip-migrate");
 
@@ -15,7 +15,6 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 const cfEnv = {
   ...process.env,
   CI: "true",
-  WRANGLER_SEND_METRICS: "false",
 };
 
 function runCapture(cmd, { quiet = false } = {}) {
@@ -56,38 +55,57 @@ function runInherited(cmd) {
   });
 }
 
-function parseD1UuidFromJson(rawJson) {
+function parseJson(raw) {
   try {
-    const parsed = JSON.parse(rawJson);
-    if (!Array.isArray(parsed)) return "";
-    const found = parsed.find((d) => d?.name === DB_NAME);
-    return typeof found?.uuid === "string" ? found.uuid.trim() : "";
+    return JSON.parse(raw);
   } catch {
-    return "";
+    const start = raw.indexOf("[") >= 0 ? raw.indexOf("[") : raw.indexOf("{");
+    if (start < 0) return null;
+    try {
+      return JSON.parse(raw.slice(start));
+    } catch {
+      return null;
+    }
   }
 }
 
-function parseD1UuidFromText(text) {
-  const match =
-    text.match(/"database_id"\s*:\s*"([0-9a-f-]{36})"/i) ??
-    text.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
-  return match?.[1]?.trim() ?? "";
+function findDatabaseId(payload) {
+  const rows = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.result)
+      ? payload.result
+      : Array.isArray(payload?.databases)
+        ? payload.databases
+        : [];
+  const found = rows.find((row) => row?.name === DB_NAME);
+  const id = found?.uuid ?? found?.id ?? "";
+  return typeof id === "string" ? id.trim() : "";
 }
 
-console.log("=== SPENSADA HUB — Cloudflare Workers Provisioning Helper ===");
+function readConfiguredDatabaseId() {
+  const content = fs.readFileSync(configPath, "utf8");
+  return content.match(/id:\s*"([0-9a-f-]{36})"/i)?.[1] ?? "";
+}
+
+function writeDatabaseId(dbId) {
+  const content = fs.readFileSync(configPath, "utf8");
+  const updated = content.replace(/id:\s*"[^"]+"/, `id: "${dbId}"`);
+  fs.writeFileSync(configPath, updated, "utf8");
+}
+
+console.log("=== SPENSADA HUB — Cloudflare provisioning ===");
 console.log(dryRun ? "Mode: DRY RUN (no Cloudflare account changes)" : "Mode: LIVE PROVISIONING");
 
-// 1. D1 Auto-Provision (spensadahub-db)
 let dbId = "";
 if (dryRun) {
-  runCapture("pnpm exec wrangler d1 list --json");
-  runCapture(`pnpm exec wrangler d1 create ${DB_NAME} --location apac --update-config=false`);
+  runCapture(`pnpm exec cf d1 list --name ${DB_NAME}`);
+  runCapture(`pnpm exec cf d1 create --name ${DB_NAME} --primary-location-hint apac`);
 } else {
   try {
-    const listOut = runCapture("pnpm exec wrangler d1 list --json", { quiet: true });
-    dbId = parseD1UuidFromJson(listOut);
+    const listOut = runCapture(`pnpm exec cf d1 list --name ${DB_NAME}`, { quiet: true });
+    dbId = findDatabaseId(parseJson(listOut));
     if (dbId) {
-      console.log(`D1 database '${DB_NAME}' already exists (uuid: ${dbId}).`);
+      console.log(`D1 database '${DB_NAME}' already exists (id: ${dbId}).`);
     }
   } catch (err) {
     console.warn(`Warning while listing existing D1 databases: ${err.message}`);
@@ -96,14 +114,19 @@ if (dryRun) {
   if (!dbId) {
     try {
       const createOut = runCapture(
-        `pnpm exec wrangler d1 create ${DB_NAME} --location apac --update-config=false`,
+        `pnpm exec cf d1 create --name ${DB_NAME} --primary-location-hint apac`,
       );
-      dbId = parseD1UuidFromText(createOut);
+      const created = parseJson(createOut);
+      dbId =
+        (typeof created?.uuid === "string" && created.uuid) ||
+        (typeof created?.id === "string" && created.id) ||
+        findDatabaseId(created) ||
+        "";
     } catch (err) {
       const combined = String(err?.combinedOutput ?? err?.message ?? "");
       if (!/already exists|7406/i.test(combined)) {
         console.error(
-          "\nFailed to resolve D1 database_id. Ensure CLOUDFLARE_API_TOKEN has Account -> D1 -> Edit permission.",
+          "\nFailed to resolve D1 database id. Ensure CLOUDFLARE_API_TOKEN has Account -> D1 -> Edit permission.",
         );
         process.exit(1);
       }
@@ -111,8 +134,8 @@ if (dryRun) {
 
     if (!dbId) {
       try {
-        const listOutAfter = runCapture("pnpm exec wrangler d1 list --json", { quiet: true });
-        dbId = parseD1UuidFromJson(listOutAfter);
+        const listOutAfter = runCapture(`pnpm exec cf d1 list --name ${DB_NAME}`, { quiet: true });
+        dbId = findDatabaseId(parseJson(listOutAfter));
       } catch {
         // handled by validation below
       }
@@ -121,27 +144,22 @@ if (dryRun) {
 
   if (!UUID_REGEX.test(dbId)) {
     console.error(
-      "\nFailed to resolve D1 database_id. Ensure CLOUDFLARE_API_TOKEN has Account -> D1 -> Edit permission.",
+      "\nFailed to resolve D1 database id. Ensure CLOUDFLARE_API_TOKEN has Account -> D1 -> Edit permission.",
     );
     process.exit(1);
   }
 
-  const content = fs.readFileSync(wranglerPath, "utf8");
-  const updated = content.replace(/"database_id"\s*:\s*"[^"]+"/, `"database_id": "${dbId}"`);
-  fs.writeFileSync(wranglerPath, updated, "utf8");
-  console.log(`Updated database_id in wrangler.jsonc -> ${dbId}`);
+  writeDatabaseId(dbId);
+  console.log(`Updated D1 id in cloudflare.config.ts -> ${dbId}`);
 }
 
-// 2. R2 Auto-Provision (spensadahub-assets)
 if (dryRun) {
-  runCapture(`pnpm exec wrangler r2 bucket info ${BUCKET_NAME}`);
-  runCapture(
-    `pnpm exec wrangler r2 bucket create ${BUCKET_NAME} --location apac --update-config=false`,
-  );
+  runCapture(`pnpm exec cf r2 buckets get --name ${BUCKET_NAME}`);
+  runCapture(`pnpm exec cf r2 buckets create --name ${BUCKET_NAME} --location-hint apac`);
 } else {
   let bucketExists = false;
   try {
-    runCapture(`pnpm exec wrangler r2 bucket info ${BUCKET_NAME}`, { quiet: true });
+    runCapture(`pnpm exec cf r2 buckets get --name ${BUCKET_NAME}`, { quiet: true });
     bucketExists = true;
     console.log(`R2 bucket '${BUCKET_NAME}' already exists (reusing).`);
   } catch {
@@ -150,9 +168,7 @@ if (dryRun) {
 
   if (!bucketExists) {
     try {
-      runCapture(
-        `pnpm exec wrangler r2 bucket create ${BUCKET_NAME} --location apac --update-config=false`,
-      );
+      runCapture(`pnpm exec cf r2 buckets create --name ${BUCKET_NAME} --location-hint apac`);
       console.log(`Created R2 bucket '${BUCKET_NAME}'.`);
     } catch (err) {
       const combined = String(err?.combinedOutput ?? err?.message ?? "");
@@ -160,7 +176,7 @@ if (dryRun) {
         console.log(`R2 bucket '${BUCKET_NAME}' already exists (continuing).`);
       } else if (/10042|enable r2|subscription/i.test(combined)) {
         console.error(
-          "\nR2 is not enabled on this Cloudflare account yet. Open Cloudflare Dashboard -> R2 Object Storage -> enable the R2 Free Plan (10 GB/month free) once in your browser, then click Re-run jobs in GitHub Actions.",
+          "\nR2 is not enabled on this Cloudflare account yet. Open Cloudflare Dashboard -> R2 Object Storage -> enable the R2 Free Plan once, then re-run the deploy workflow.",
         );
         process.exit(1);
       } else {
@@ -174,19 +190,17 @@ if (dryRun) {
   }
 }
 
-// 3. Apply Remote D1 Migrations
 if (!skipMigrate) {
-  runInherited(`pnpm exec wrangler d1 migrations apply ${DB_NAME} --remote`);
+  const migrateId = dbId || readConfiguredDatabaseId();
+  runInherited(`pnpm exec cf d1 migrations apply ${migrateId} --dir drizzle`);
 } else {
   console.log("\nSkipping remote D1 migrations (--skip-migrate).");
 }
 
 console.log(`
-=== Next Steps for GitHub CI/CD & Deployment ===
-1. Add 2 GitHub Repository Secrets (Settings -> Secrets and variables -> Actions):
-   - CLOUDFLARE_API_TOKEN  (Workers Scripts Edit + D1 Edit + Workers R2 Storage Edit + Account Settings Read)
+=== Next steps ===
+1. Add GitHub repository secrets:
+   - CLOUDFLARE_API_TOKEN
    - CLOUDFLARE_ACCOUNT_ID
-
-2. Push to 'main' or trigger "Deploy to Cloudflare Workers" -> Run workflow!
-   (Optional in Cloudflare Dashboard Worker -> Variables and Secrets for Google OAuth / S3 Presigned R2: see .dev.vars.example)
+2. Push to main or run the Deploy workflow.
 `);

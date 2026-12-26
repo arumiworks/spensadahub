@@ -8,11 +8,13 @@ INITIAL_ADMIN_PASSWORD=
 # Additional HMAC secret for session signing & OAuth state (use 32+ random chars in production)
 SESSION_SECRET=spensada-hub-dev-session-secret-change-in-production-2026
 
-# Optional: Google OAuth Sign-In (whitelisted @belajar.id / Gmail accounts)
+# Google OAuth Sign-In (whitelisted @belajar.id / Gmail accounts)
+# Production callback: https://spensadahub.aroemi.workers.dev/api/auth/google/callback
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 
-# Optional: Cloudflare Turnstile bot protection on the Login page
+# Cloudflare Turnstile bot protection on the Login page
+# Add hostname spensadahub.aroemi.workers.dev to the Turnstile widget
 TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 

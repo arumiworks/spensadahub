@@ -199,7 +199,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const logoSrc = brand?.logoAssetId
     ? `/api/assets/${brand.logoAssetId}`
-    : "/icons/logo-spensada.svg";
+    : "/icons/logo-smp1dawe.png";
 
   const userInitials = (user?.name ?? "SP")
     .split(/\s+/)

@@ -44,7 +44,7 @@ export function SetupPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#f4f4f4] p-4">
       <div className="w-full max-w-lg bg-white p-8">
         <div className="flex items-center gap-3">
-          <img src="/icons/logo-spensada.svg" alt="" className="h-8 w-8 object-contain" />
+          <img src="/icons/logo-smp1dawe.png" alt="" className="h-8 w-8 object-contain" />
           <h1 className="text-[28px] leading-9 font-normal text-[#161616]">
             Set up {brand?.appTitle ?? "SPENSADA HUB"}
           </h1>

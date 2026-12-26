@@ -132,7 +132,7 @@ function AppGate() {
   if (isLoadingAuth || !authStatus) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#f4f4f4] p-6">
-        <img src="/icons/logo-spensada.svg" alt="" className="h-10 w-10 object-contain" />
+        <img src="/icons/logo-smp1dawe.png" alt="" className="h-10 w-10 object-contain" />
         <p className="mt-4 text-[14px] text-[#525252]">Loading</p>
       </div>
     );
