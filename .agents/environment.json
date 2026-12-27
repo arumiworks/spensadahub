@@ -1,0 +1,9 @@
+{
+  "install": "set -eo pipefail; NODE_VER=\"$(tr -d '[:space:]' < .nvmrc)\"; PNPM_VER=\"12.31.0\"; sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; NVM_ROOT=\"${NVM_DIR:-}\"; [ -s \"$NVM_ROOT/nvm.sh\" ] || NVM_ROOT=\"/opt/nvm\"; [ -s \"$NVM_ROOT/nvm.sh\" ] || NVM_ROOT=\"$HOME/.nvm\"; if [ -s \"$NVM_ROOT/nvm.sh\" ]; then export NVM_DIR=\"$NVM_ROOT\"; . \"$NVM_DIR/nvm.sh\" --no-use; if [ ! -d \"$NVM_DIR/versions/node/v$NODE_VER\" ]; then nvm install \"$NODE_VER\"; fi; nvm use \"$NODE_VER\" >/dev/null; nvm alias default \"$NODE_VER\" >/dev/null; if [ -w \"$NVM_DIR\" ]; then ln -sfn \"$NVM_DIR/versions/node/v$NODE_VER\" \"$NVM_DIR/current\"; fi; NODE_BIN=\"$NVM_DIR/versions/node/v$NODE_VER/bin\"; export PATH=\"$NODE_BIN:$PATH\"; LINE=\"export PATH=\\\"$NODE_BIN:\\$PATH\\\"\"; grep -qxF \"$LINE\" \"$HOME/.bashrc\" 2>/dev/null || echo \"$LINE\" >> \"$HOME/.bashrc\"; fi; if ! command -v pnpm >/dev/null 2>&1 || [ \"$(pnpm --version)\" != \"$PNPM_VER\" ]; then npm install -g \"pnpm@$PNPM_VER\"; fi; pnpm install --frozen-lockfile && pnpm run cf-typegen && pnpm run db:migrate:local",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "pnpm run dev"
+    }
+  ]
+}
