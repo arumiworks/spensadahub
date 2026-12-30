@@ -60,23 +60,23 @@ Dokumen ini netral terhadap framework. Contoh token memakai CSS. Implementasi bo
 
 Situs sumber menempatkan karya di atas **meja kerja yang bisa dicoba**. Pengunjung tidak hanya melihat tangkapan layar. Mereka membuka buku, menggeser perbandingan, memutar halaman, menekan play, dan berpindah antar karya.
 
-Kalimat pembuka situs: *I design it, build it, and ship it.* Janji itu dibuktikan oleh objek yang berfungsi di halaman.
+Kalimat pembuka situs: _I design it, build it, and ship it._ Janji itu dibuktikan oleh objek yang berfungsi di halaman.
 
 ### 2.2 Metafora meja
 
 Di layar lebar, beranda adalah meja biru dengan kisi. Objek di meja mewakili jenis karya:
 
-| Objek di meja | Jenis karya | Cara mencoba |
-| --- | --- | --- |
-| Buku catatan kuning | Identitas dan pengantar | Buka sampul, baca tentang, mulai tur |
-| Ponsel | Aplikasi | Geser layar di dalam perangkat |
-| Tablet | Situs atau CRM | Geser halaman, atau tarik garis banding |
-| Tumpukan cetakan | Desain visual | Balik tumpukan |
-| Buku terbuka | Dokumen | Balik halaman |
-| Buku sketsa | Kumpulan desain | Buka, lalu jelajahi galeri |
-| Monitor | Video | Putar, atau putar dial kuning |
-| Konsol genggam | Gim | Pilih dengan panah, lalu main |
-| Surat dan lampu | Kontak | Nyalakan lampu, kirim email |
+| Objek di meja       | Jenis karya             | Cara mencoba                            |
+| ------------------- | ----------------------- | --------------------------------------- |
+| Buku catatan kuning | Identitas dan pengantar | Buka sampul, baca tentang, mulai tur    |
+| Ponsel              | Aplikasi                | Geser layar di dalam perangkat          |
+| Tablet              | Situs atau CRM          | Geser halaman, atau tarik garis banding |
+| Tumpukan cetakan    | Desain visual           | Balik tumpukan                          |
+| Buku terbuka        | Dokumen                 | Balik halaman                           |
+| Buku sketsa         | Kumpulan desain         | Buka, lalu jelajahi galeri              |
+| Monitor             | Video                   | Putar, atau putar dial kuning           |
+| Konsol genggam      | Gim                     | Pilih dengan panah, lalu main           |
+| Surat dan lampu     | Kontak                  | Nyalakan lampu, kirim email             |
 
 Metafora ini **khusus portofolio**. Untuk aplikasi operasional, ambil pelajarannya: setiap jenis konten mendapat wadah yang sesuai tugasnya. Jangan memaksa dashboard sekolah, CRM, atau panel admin menjadi meja 3D.
 
@@ -108,7 +108,7 @@ Pola ini berlaku di aplikasi lain. Judul layar menjawab tugas pengguna.
 
 Di studi kasus, angka dan peran tidak berdiri sebagai hiasan. Mereka duduk di samping karya:
 
-- label status seperti *Live* atau *Web app*;
+- label status seperti _Live_ atau _Web app_;
 - fakta singkat: peran, platform, waktu, alat;
 - catatan tangan untuk angka yang perlu diingat;
 - tangkapan layar yang bisa diperbesar;
@@ -116,7 +116,7 @@ Di studi kasus, angka dan peran tidak berdiri sebagai hiasan. Mereka duduk di sa
 
 ### 2.6 Nada: percaya diri, konkret, bisa dicoba
 
-Salinan sumber pendek. Tombol menyebut tindakan: *Email Robi*, *See the work*, *Open the book*, *Copy link*. Petunjuk interaksi juga konkret: *Drag the line*, *Flip through the pile*, *Press play, or turn the yellow dial*.
+Salinan sumber pendek. Tombol menyebut tindakan: _Email Robi_, _See the work_, _Open the book_, _Copy link_. Petunjuk interaksi juga konkret: _Drag the line_, _Flip through the pile_, _Press play, or turn the yellow dial_.
 
 Humor hanya muncul di tempat yang aman, misalnya teks pemuatan. Layar kerja tetap lugas.
 
@@ -153,16 +153,16 @@ Jangan mulai dari “buat seperti situsnya”. Mulai dari pertanyaan desain, lal
 
 Untuk setiap layar sumber yang dijadikan acuan, isi tabel ini sebelum mendesain layar baru.
 
-| Pertanyaan | Jawaban yang dicari |
-| --- | --- |
-| Apa tugas layar ini? | Satu pekerjaan utama |
-| Apa objek utamanya? | Teks, gambar, formulir, tabel, media |
-| Apa tindakan utamanya? | Satu tombol yang paling menonjol |
-| Apa yang bisa dicoba? | Geser, buka, bandingkan, putar, isi |
-| Apa buktinya? | Angka nyata, status, contoh, atau hasil |
-| Apa yang sekunder? | Label, catatan, tautan lanjutan |
-| Bagaimana di layar sempit? | Susunan ulang yang tetap utuh |
-| Bagaimana jika gerak dimatikan? | Isi dan tindakan tetap ada |
+| Pertanyaan                      | Jawaban yang dicari                     |
+| ------------------------------- | --------------------------------------- |
+| Apa tugas layar ini?            | Satu pekerjaan utama                    |
+| Apa objek utamanya?             | Teks, gambar, formulir, tabel, media    |
+| Apa tindakan utamanya?          | Satu tombol yang paling menonjol        |
+| Apa yang bisa dicoba?           | Geser, buka, bandingkan, putar, isi     |
+| Apa buktinya?                   | Angka nyata, status, contoh, atau hasil |
+| Apa yang sekunder?              | Label, catatan, tautan lanjutan         |
+| Bagaimana di layar sempit?      | Susunan ulang yang tetap utuh           |
+| Bagaimana jika gerak dimatikan? | Isi dan tindakan tetap ada              |
 
 ### 3.3 Tiga tingkat pengambilan
 
@@ -179,18 +179,18 @@ Aplikasi operasional biasanya berhenti di tingkat 1 dan sebagian tingkat 2.
 
 ### 3.4 Cara menerjemahkan pola
 
-| Di sumber | Terjemahan untuk aplikasi lain |
-| --- | --- |
-| Meja biru berkisi | Latar aplikasi yang tenang, dengan satu bidang kerja yang jelas |
-| Buku catatan kuning | Kartu sambutan atau panel ringkas di beranda |
+| Di sumber             | Terjemahan untuk aplikasi lain                                               |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Meja biru berkisi     | Latar aplikasi yang tenang, dengan satu bidang kerja yang jelas              |
+| Buku catatan kuning   | Kartu sambutan atau panel ringkas di beranda                                 |
 | Layar di dalam ponsel | Pratinjau produk di dalam bingkai perangkat, atau tangkapan layar berbingkai |
-| Garis banding CRM | Slider sebelum-sesudah untuk perubahan desain atau data |
-| Tumpukan cetakan | Karusel atau tumpukan kartu untuk koleksi visual |
-| Buku dokumen | Pembaca halaman untuk PDF, panduan, atau laporan |
-| Dial monitor | Kontrol scrub untuk video atau linimasa |
-| Bilah bawah | Navigasi utama yang tetap terlihat |
-| Catatan tempel | Ringkasan angka atau pengingat, jika angkanya nyata |
-| Dock studi kasus | Bilah konteks: kembali, posisi dalam daftar, kategori |
+| Garis banding CRM     | Slider sebelum-sesudah untuk perubahan desain atau data                      |
+| Tumpukan cetakan      | Karusel atau tumpukan kartu untuk koleksi visual                             |
+| Buku dokumen          | Pembaca halaman untuk PDF, panduan, atau laporan                             |
+| Dial monitor          | Kontrol scrub untuk video atau linimasa                                      |
+| Bilah bawah           | Navigasi utama yang tetap terlihat                                           |
+| Catatan tempel        | Ringkasan angka atau pengingat, jika angkanya nyata                          |
+| Dock studi kasus      | Bilah konteks: kembali, posisi dalam daftar, kategori                        |
 
 ### 3.5 Uji sebelum mengunci pola
 
@@ -282,15 +282,15 @@ Untuk aplikasi data yang padat, pertahankan tinggi kontrol dan kejelasan kelompo
 
 ### 5.3 Sudut dan bentuk
 
-| Elemen | Bentuk yang teramati |
-| --- | --- |
-| Tombol utama | Persegi membulat, radius sekitar 9 px |
-| Bilah alat dan dock | Kapsul atau kotak radius sekitar 15 px |
-| Label status | Kapsul kecil atau kotak radius sekitar 5 px |
-| Tombol pager | Lingkaran |
-| Kertas studi kasus | Sudut hampir siku, kesan lembar |
-| Catatan tempel | Kertas dengan sudut terlipat |
-| Bingkai perangkat | Mengikuti bentuk ponsel, tablet, atau monitor |
+| Elemen              | Bentuk yang teramati                          |
+| ------------------- | --------------------------------------------- |
+| Tombol utama        | Persegi membulat, radius sekitar 9 px         |
+| Bilah alat dan dock | Kapsul atau kotak radius sekitar 15 px        |
+| Label status        | Kapsul kecil atau kotak radius sekitar 5 px   |
+| Tombol pager        | Lingkaran                                     |
+| Kertas studi kasus  | Sudut hampir siku, kesan lembar               |
+| Catatan tempel      | Kertas dengan sudut terlipat                  |
+| Bingkai perangkat   | Mengikuti bentuk ponsel, tablet, atau monitor |
 
 Jangan mencampur terlalu banyak radius dalam satu kelompok kontrol. Satu kelompok memakai satu keluarga bentuk.
 
@@ -300,10 +300,10 @@ Jangan mencampur terlalu banyak radius dalam satu kelompok kontrol. Satu kelompo
 
 ### 6.1 Keluarga huruf di sumber
 
-| Peran | Huruf di sumber | Cadangan yang aman |
-| --- | --- | --- |
-| Antarmuka dan judul | Mona Sans Variable, bobot 200–900, lebar 75%–125% | `system-ui`, `Segoe UI`, sans-serif |
-| Catatan tangan | Covered By Your Grace | huruf tulis lain, atau teks biasa jika catatan tidak wajib |
+| Peran               | Huruf di sumber                                   | Cadangan yang aman                                         |
+| ------------------- | ------------------------------------------------- | ---------------------------------------------------------- |
+| Antarmuka dan judul | Mona Sans Variable, bobot 200–900, lebar 75%–125% | `system-ui`, `Segoe UI`, sans-serif                        |
+| Catatan tangan      | Covered By Your Grace                             | huruf tulis lain, atau teks biasa jika catatan tidak wajib |
 
 Huruf variabel dipakai untuk dua hal: judul yang rapat dan lebar, serta kontrol yang mengubah lebar dan bobot judul di meja. Untuk aplikasi biasa, dua atau tiga bobot sudah cukup: 450–500 untuk isi, 650 untuk label, 760–820 untuk judul.
 
@@ -311,30 +311,30 @@ Jangan menyalin berkas huruf dari situs sumber. Pakai huruf berlisensi yang seta
 
 ### 6.2 Peran teks
 
-| Peran | Ciri di sumber | Pakai untuk |
-| --- | --- | --- |
-| Display | Sangat besar, rapat, tracking negatif sekitar -0.045em sampai -0.055em, tinggi baris sekitar 0.9–0.95 | Judul halaman, judul karya |
-| Judul bagian | Besar, rapat, bobot sekitar 760–790 | Bagian dalam studi kasus |
-| Lead | Sekitar 20–26 px, tinggi baris sekitar 1.35 | Satu kalimat tugas di bawah judul |
-| Isi | 18–18.5 px, tinggi baris 1.45–1.6 | Paragraf |
-| Label | 15–17 px, bobot 560–680 | Status, kategori, navigasi |
-| Mikro | 12–14 px | Ukuran, waktu, keterangan teknis |
-| Tangan | Catatan miring, warna tinta di atas kertas merah muda | Anotasi singkat, angka yang perlu diingat |
-| Angka tabel | `tabular-nums` | Hitung mundur, ukuran, posisi `1 of 8` |
+| Peran        | Ciri di sumber                                                                                        | Pakai untuk                               |
+| ------------ | ----------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Display      | Sangat besar, rapat, tracking negatif sekitar -0.045em sampai -0.055em, tinggi baris sekitar 0.9–0.95 | Judul halaman, judul karya                |
+| Judul bagian | Besar, rapat, bobot sekitar 760–790                                                                   | Bagian dalam studi kasus                  |
+| Lead         | Sekitar 20–26 px, tinggi baris sekitar 1.35                                                           | Satu kalimat tugas di bawah judul         |
+| Isi          | 18–18.5 px, tinggi baris 1.45–1.6                                                                     | Paragraf                                  |
+| Label        | 15–17 px, bobot 560–680                                                                               | Status, kategori, navigasi                |
+| Mikro        | 12–14 px                                                                                              | Ukuran, waktu, keterangan teknis          |
+| Tangan       | Catatan miring, warna tinta di atas kertas merah muda                                                 | Anotasi singkat, angka yang perlu diingat |
+| Angka tabel  | `tabular-nums`                                                                                        | Hitung mundur, ukuran, posisi `1 of 8`    |
 
 ### 6.3 Skala yang teramati
 
 Nilai ini adalah hasil pengamatan. Proyek tujuan boleh menyesuaikannya dengan merek sendiri.
 
-| Peran | Desktop | Sempit |
-| --- | --- | --- |
-| Judul beranda meja | sekitar 138 px | sekitar 46–118 px, mengikuti lebar dan tinggi layar |
-| Judul indeks | sangat besar, sekitar 52–108 px | sekitar 42–62 px |
-| Judul studi kasus | sekitar 42–88 px | sekitar 42–72 px |
-| Judul bagian | sekitar 28–35 px | tetap besar, tetapi tidak menyaingi judul halaman |
-| Isi | 18 px | 18 px |
-| Tombol | 17–20 px, bobot sekitar 650 | 16–18 px |
-| Dock dan bilah | 16 px, bobot sekitar 560 | 14–15 px |
+| Peran              | Desktop                         | Sempit                                              |
+| ------------------ | ------------------------------- | --------------------------------------------------- |
+| Judul beranda meja | sekitar 138 px                  | sekitar 46–118 px, mengikuti lebar dan tinggi layar |
+| Judul indeks       | sangat besar, sekitar 52–108 px | sekitar 42–62 px                                    |
+| Judul studi kasus  | sekitar 42–88 px                | sekitar 42–72 px                                    |
+| Judul bagian       | sekitar 28–35 px                | tetap besar, tetapi tidak menyaingi judul halaman   |
+| Isi                | 18 px                           | 18 px                                               |
+| Tombol             | 17–20 px, bobot sekitar 650     | 16–18 px                                            |
+| Dock dan bilah     | 16 px, bobot sekitar 560        | 14–15 px                                            |
 
 ### 6.4 Aturan susun teks
 
@@ -356,20 +356,20 @@ Huruf tangan di sumber menandai suara manusia: catatan, daftar di buku, angka di
 
 ### 7.1 Token sumber
 
-| Token | Nilai | Peran |
-| --- | --- | --- |
-| `--mat` | `#1f4fd8` | Bidang utama, latar halaman karya |
-| `--deep` | `#173fb4` | Biru lebih dalam, bayangan bidang |
-| `--yellow` | `#f8c23e` | Aksen tindakan, status aktif, fokus, progres |
-| `--paper` | `#f6f2e9` | Kertas hangat |
-| kertas terang | `#fbfaf6` | Lembar studi kasus dan cetakan |
-| `--ink` | `#17181a` | Teks utama, tombol gelap, bilah alat |
-| `--pink` | `#ffb3c7` | Catatan tempel |
-| `--fig` | `#0d99ff` | Garis inspeksi dan kotak petunjuk |
-| `--name` | `#0071d6` | Label kursor |
-| `--soft` | `#5b594f` | Teks sekunder di atas kertas |
-| putih | `#ffffff` | Teks di atas biru, tombol terang |
-| kisi | putih sekitar 8–22% | Garis bantu di bidang biru |
+| Token         | Nilai               | Peran                                        |
+| ------------- | ------------------- | -------------------------------------------- |
+| `--mat`       | `#1f4fd8`           | Bidang utama, latar halaman karya            |
+| `--deep`      | `#173fb4`           | Biru lebih dalam, bayangan bidang            |
+| `--yellow`    | `#f8c23e`           | Aksen tindakan, status aktif, fokus, progres |
+| `--paper`     | `#f6f2e9`           | Kertas hangat                                |
+| kertas terang | `#fbfaf6`           | Lembar studi kasus dan cetakan               |
+| `--ink`       | `#17181a`           | Teks utama, tombol gelap, bilah alat         |
+| `--pink`      | `#ffb3c7`           | Catatan tempel                               |
+| `--fig`       | `#0d99ff`           | Garis inspeksi dan kotak petunjuk            |
+| `--name`      | `#0071d6`           | Label kursor                                 |
+| `--soft`      | `#5b594f`           | Teks sekunder di atas kertas                 |
+| putih         | `#ffffff`           | Teks di atas biru, tombol terang             |
+| kisi          | putih sekitar 8–22% | Garis bantu di bidang biru                   |
 
 `theme-color` situs adalah `#1f4fd8`.
 
@@ -386,13 +386,13 @@ Huruf tangan di sumber menandai suara manusia: catatan, daftar di buku, angka di
 
 Ganti nilai merek, pertahankan perannya.
 
-| Peran | Syarat |
-| --- | --- |
-| Bidang | Cukup gelap atau cukup tenang agar kertas dan teks putih terbaca |
-| Kertas | Lebih terang dari bidang, dengan teks tinta yang lolos kontras |
-| Aksen | Dipakai hemat: tindakan utama, item aktif, fokus |
-| Status | Warna status terpisah dari aksen merek jika produk sudah punya makna sukses, peringatan, dan galat |
-| Teks sekunder | Lebih redup dari teks utama, tetap terbaca |
+| Peran         | Syarat                                                                                             |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| Bidang        | Cukup gelap atau cukup tenang agar kertas dan teks putih terbaca                                   |
+| Kertas        | Lebih terang dari bidang, dengan teks tinta yang lolos kontras                                     |
+| Aksen         | Dipakai hemat: tindakan utama, item aktif, fokus                                                   |
+| Status        | Warna status terpisah dari aksen merek jika produk sudah punya makna sukses, peringatan, dan galat |
+| Teks sekunder | Lebih redup dari teks utama, tetap terbaca                                                         |
 
 Fokus di sumber memakai garis kuning 3 px dengan jarak 3 px. Pertahankan ketebalan dan jarak itu meskipun warna fokus diganti.
 
@@ -462,16 +462,16 @@ Sumber memisahkan tombol menurut **berat tindakan**.
 
 ### 9.1 Jenis tombol
 
-| Jenis | Tampilan di sumber | Kapan dipakai | Hover yang teramati |
-| --- | --- | --- | --- |
-| Tinta | Latar `#17181a`, teks putih, radius 9 px, tinggi minimum 50 px | Tindakan utama di atas kertas atau buku | Latar menjadi biru bidang |
-| Kertas | Latar putih, teks tinta | Tindakan utama di atas bidang biru, atau tindakan di sampul | Latar menjadi kuning |
-| Kuning | Latar `#f8c23e`, teks tinta | Tindakan utama di panggung karya, misalnya buka situs atau buka buku | Latar menjadi putih |
-| Garis | Transparan, cincin dalam 2 px warna tinta | Tindakan kedua yang tetap penting | Terisi tinta, teks putih |
-| Teks | Tanpa kotak, sering bergaris bawah | Tindakan ringan: salin tautan, lihat lainnya | Warna menjadi kuning di atas biru |
-| Ikon bulat | Lingkaran 44–52 px | Kembali, tutup, sebelumnya, berikutnya, suara | Latar menjadi putih atau kuning |
-| Bilah | Tombol di dalam kapsul gelap atau terang | Navigasi, saringan, alat | Latar putih transparan; aktif menjadi kuning |
-| Magnet | Tombol yang sedikit tertarik ke kursor | Hanya di pengalaman merek | Jangan dipakai di formulir kerja |
+| Jenis      | Tampilan di sumber                                             | Kapan dipakai                                                        | Hover yang teramati                          |
+| ---------- | -------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------- |
+| Tinta      | Latar `#17181a`, teks putih, radius 9 px, tinggi minimum 50 px | Tindakan utama di atas kertas atau buku                              | Latar menjadi biru bidang                    |
+| Kertas     | Latar putih, teks tinta                                        | Tindakan utama di atas bidang biru, atau tindakan di sampul          | Latar menjadi kuning                         |
+| Kuning     | Latar `#f8c23e`, teks tinta                                    | Tindakan utama di panggung karya, misalnya buka situs atau buka buku | Latar menjadi putih                          |
+| Garis      | Transparan, cincin dalam 2 px warna tinta                      | Tindakan kedua yang tetap penting                                    | Terisi tinta, teks putih                     |
+| Teks       | Tanpa kotak, sering bergaris bawah                             | Tindakan ringan: salin tautan, lihat lainnya                         | Warna menjadi kuning di atas biru            |
+| Ikon bulat | Lingkaran 44–52 px                                             | Kembali, tutup, sebelumnya, berikutnya, suara                        | Latar menjadi putih atau kuning              |
+| Bilah      | Tombol di dalam kapsul gelap atau terang                       | Navigasi, saringan, alat                                             | Latar putih transparan; aktif menjadi kuning |
+| Magnet     | Tombol yang sedikit tertarik ke kursor                         | Hanya di pengalaman merek                                            | Jangan dipakai di formulir kerja             |
 
 Tinggi minimum yang aman untuk diadopsi: **44 px**. Sumber memakai 44 px untuk banyak kontrol ikon, dan 48–50 px untuk tombol teks.
 
@@ -479,7 +479,7 @@ Tinggi minimum yang aman untuk diadopsi: **44 px**. Sumber memakai 44 px untuk b
 
 - Ikon dan label boleh bersama jika ikon memperjelas tindakan.
 - Ikon saja hanya untuk tindakan yang sudah baku: kembali, tutup, putar, sebelumnya, berikutnya. Tetap beri nama aksesibel.
-- Setelah menyalin email atau tautan, label berubah sebentar menjadi *Copied*, lalu kembali. Status itu juga diumumkan ke pembaca layar.
+- Setelah menyalin email atau tautan, label berubah sebentar menjadi _Copied_, lalu kembali. Status itu juga diumumkan ke pembaca layar.
 - Tombol nonaktif tetap terlihat, dengan kontras yang lebih rendah, dan tidak bisa diklik.
 
 ### 9.3 Hierarki dalam satu pandangan
@@ -488,7 +488,7 @@ Satu pandangan punya satu tombol terisi yang paling kuat.
 
 Contoh dari sumber:
 
-- di sampul buku: *Email Robi* adalah tombol tinta; *Take the tour* adalah teks dengan panah;
+- di sampul buku: _Email Robi_ adalah tombol tinta; _Take the tour_ adalah teks dengan panah;
 - di studi kasus: tombol kuning untuk membuka hasil, tautan teks untuk menyalin tautan;
 - di dock: panah adalah kontrol jelajah.
 
@@ -496,15 +496,15 @@ Contoh dari sumber:
 
 Setiap tombol perlu keadaan berikut:
 
-| Keadaan | Perilaku |
-| --- | --- |
-| Diam | Bentuk dan label sudah menjelaskan tindakan |
-| Hover | Perubahan warna atau latar, tanpa menggeser tata letak |
-| Tekan | Sedikit mengecil, sekitar 0.93–0.96, pada kontrol bulat |
-| Fokus | Garis kuning 3 px, jarak 3 px |
-| Aktif / dipilih | Latar kuning dan teks tinta, atau garis bawah kuning |
-| Nonaktif | Opacity turun, kursor tidak lagi menunjuk aksi |
-| Sibuk | Label berubah menjadi status yang jujur, lebar tombol tidak meloncat |
+| Keadaan         | Perilaku                                                             |
+| --------------- | -------------------------------------------------------------------- |
+| Diam            | Bentuk dan label sudah menjelaskan tindakan                          |
+| Hover           | Perubahan warna atau latar, tanpa menggeser tata letak               |
+| Tekan           | Sedikit mengecil, sekitar 0.93–0.96, pada kontrol bulat              |
+| Fokus           | Garis kuning 3 px, jarak 3 px                                        |
+| Aktif / dipilih | Latar kuning dan teks tinta, atau garis bawah kuning                 |
+| Nonaktif        | Opacity turun, kursor tidak lagi menunjuk aksi                       |
+| Sibuk           | Label berubah menjadi status yang jujur, lebar tombol tidak meloncat |
 
 ### 9.5 Yang diterjemahkan ke aplikasi formulir
 
@@ -522,22 +522,22 @@ Sumber tidak memakai satu kartu serbaguna. Setiap kotak punya tugas.
 
 ### 10.1 Katalog permukaan
 
-| Nama kerja | Ciri | Isi yang cocok | Adaptasi aplikasi |
-| --- | --- | --- | --- |
-| Lembar studi | Kertas terang, bayangan berlapis, padding longgar | Cerita, keputusan, fakta | Halaman detail, artikel, pengaturan yang panjang |
-| Panggung media | Gambar besar, teks di samping atau di bawah | Karya visual, video, dokumen | Pratinjau berkas, galeri, laporan |
-| Bingkai perangkat | Layar di dalam ponsel, tablet, atau monitor | Produk yang hidup di perangkat itu | Demo aplikasi, pratinjau situs |
-| Kartu cetak | Kertas dengan foto dan bayangan | Satu karya visual | Kartu katalog, kartu template |
-| Tumpukan | Beberapa lembar saling menumpuk | Koleksi yang dijelajahi satu per satu | Antrean tinjauan, set gambar |
-| Buku | Dua halaman, bisa dibalik | Dokumen berurutan | Panduan, handbook, laporan halaman |
-| Catatan tempel | Kertas merah muda, sedikit miring, huruf tangan | 2–4 fakta singkat | Ringkasan status, jika datanya nyata |
-| Surat | Kertas putih, judul, satu paragraf, tindakan | Kontak atau konfirmasi | Panel bantuan, ajakan dukungan |
-| Kaca | Latar transparan, blur, tepi terang | Kontrol di atas media | Kontrol pemutar, tombol di atas gambar |
-| Bilah tinta | Kapsul gelap, tombol di dalamnya | Navigasi dan saringan | Tab, filter, toolbar |
-| Label | Kapsul kecil, latar tinta atau kuning | Status dan jenis | Status alur kerja |
-| Kotak fakta | Label kecil di atas, nilai tebal di bawah | Peran, waktu, platform | Metadata detail |
-| Dialog media | Latar gelap penuh layar | Memperbesar gambar | Lightbox |
-| Pemutar | Bingkai gelap, tombol play bulat | Video atau gim | Pratinjau media |
+| Nama kerja        | Ciri                                              | Isi yang cocok                        | Adaptasi aplikasi                                |
+| ----------------- | ------------------------------------------------- | ------------------------------------- | ------------------------------------------------ |
+| Lembar studi      | Kertas terang, bayangan berlapis, padding longgar | Cerita, keputusan, fakta              | Halaman detail, artikel, pengaturan yang panjang |
+| Panggung media    | Gambar besar, teks di samping atau di bawah       | Karya visual, video, dokumen          | Pratinjau berkas, galeri, laporan                |
+| Bingkai perangkat | Layar di dalam ponsel, tablet, atau monitor       | Produk yang hidup di perangkat itu    | Demo aplikasi, pratinjau situs                   |
+| Kartu cetak       | Kertas dengan foto dan bayangan                   | Satu karya visual                     | Kartu katalog, kartu template                    |
+| Tumpukan          | Beberapa lembar saling menumpuk                   | Koleksi yang dijelajahi satu per satu | Antrean tinjauan, set gambar                     |
+| Buku              | Dua halaman, bisa dibalik                         | Dokumen berurutan                     | Panduan, handbook, laporan halaman               |
+| Catatan tempel    | Kertas merah muda, sedikit miring, huruf tangan   | 2–4 fakta singkat                     | Ringkasan status, jika datanya nyata             |
+| Surat             | Kertas putih, judul, satu paragraf, tindakan      | Kontak atau konfirmasi                | Panel bantuan, ajakan dukungan                   |
+| Kaca              | Latar transparan, blur, tepi terang               | Kontrol di atas media                 | Kontrol pemutar, tombol di atas gambar           |
+| Bilah tinta       | Kapsul gelap, tombol di dalamnya                  | Navigasi dan saringan                 | Tab, filter, toolbar                             |
+| Label             | Kapsul kecil, latar tinta atau kuning             | Status dan jenis                      | Status alur kerja                                |
+| Kotak fakta       | Label kecil di atas, nilai tebal di bawah         | Peran, waktu, platform                | Metadata detail                                  |
+| Dialog media      | Latar gelap penuh layar                           | Memperbesar gambar                    | Lightbox                                         |
+| Pemutar           | Bingkai gelap, tombol play bulat                  | Video atau gim                        | Pratinjau media                                  |
 
 ### 10.2 Aturan kotak
 
@@ -581,13 +581,13 @@ Pakai hanya fakta yang membantu keputusan: peran, waktu, cakupan, status. Jangan
 
 ### 10.6 Keadaan kotak
 
-| Keadaan | Tampilan |
-| --- | --- |
-| Memuat | Kerangka mengikuti bentuk akhir kotak |
-| Kosong | Satu kalimat tentang apa yang akan muncul, plus tindakan jika pengguna bisa menambah data |
-| Galat | Pesan di dalam kotak yang gagal, dengan cara mencoba lagi |
-| Terpilih | Cincin aksen atau latar terpilih, tanpa mengubah berat huruf sampai menggeser teks |
-| Nonaktif | Isi tetap terbaca, tindakan di dalamnya tidak aktif |
+| Keadaan  | Tampilan                                                                                  |
+| -------- | ----------------------------------------------------------------------------------------- |
+| Memuat   | Kerangka mengikuti bentuk akhir kotak                                                     |
+| Kosong   | Satu kalimat tentang apa yang akan muncul, plus tindakan jika pengguna bisa menambah data |
+| Galat    | Pesan di dalam kotak yang gagal, dengan cara mencoba lagi                                 |
+| Terpilih | Cincin aksen atau latar terpilih, tanpa mengubah berat huruf sampai menggeser teks        |
+| Nonaktif | Isi tetap terbaca, tindakan di dalamnya tidak aktif                                       |
 
 ---
 
@@ -631,7 +631,7 @@ Cocok untuk panduan berurutan. Untuk dokumen yang perlu dicari, tetap sediakan d
 
 ### 11.5 Perbandingan geser
 
-Dua gambar ditumpuk. Garis vertikal memisahkan sebelum dan sesudah. Pegangan kuning di tengah garis. Label *Before* dan *After* muncul di sudut.
+Dua gambar ditumpuk. Garis vertikal memisahkan sebelum dan sesudah. Pegangan kuning di tengah garis. Label _Before_ dan _After_ muncul di sudut.
 
 Sediakan juga input rentang agar bisa digerakkan dengan keyboard. Jangan mengandalkan seret saja.
 
@@ -671,15 +671,15 @@ Saat gerak dikurangi, perpindahan menjadi langsung.
 
 ### 11.10 Memilih mekanisme
 
-| Isi | Mekanisme |
-| --- | --- |
-| Beberapa layar produk | Pager atau slide |
-| Banyak gambar setara | Dinding kartu, lalu lightbox |
-| Dokumen berurutan | Buku atau pembaca halaman |
-| Perubahan sebelum dan sesudah | Garis banding |
-| Halaman situs yang panjang | Bingkai yang bisa digulir |
-| Video | Poster, play, kontrol yang menyingkir |
-| Daftar kerja | Tabel atau daftar |
+| Isi                           | Mekanisme                             |
+| ----------------------------- | ------------------------------------- |
+| Beberapa layar produk         | Pager atau slide                      |
+| Banyak gambar setara          | Dinding kartu, lalu lightbox          |
+| Dokumen berurutan             | Buku atau pembaca halaman             |
+| Perubahan sebelum dan sesudah | Garis banding                         |
+| Halaman situs yang panjang    | Bingkai yang bisa digulir             |
+| Video                         | Poster, play, kontrol yang menyingkir |
+| Daftar kerja                  | Tabel atau daftar                     |
 
 ---
 
@@ -687,14 +687,14 @@ Saat gerak dikurangi, perpindahan menjadi langsung.
 
 ### 12.1 Navigasi sumber
 
-| Kontrol | Letak | Tugas |
-| --- | --- | --- |
-| Bilah bawah meja | Tengah bawah | Pindah adegan, lihat seluruh meja, suara |
-| Catatan tugas | Kanan atas | Loncat ke bagian |
-| Kembali | Kiri atas | Keluar dari studi kasus atau indeks |
-| Dock karya | Tengah bawah | Sebelumnya, posisi, berikutnya, kategori |
-| Tab kategori | Atas indeks | Pindah jenis karya |
-| Saringan | Di bawah judul kategori | Menyempitkan jenis |
+| Kontrol          | Letak                   | Tugas                                    |
+| ---------------- | ----------------------- | ---------------------------------------- |
+| Bilah bawah meja | Tengah bawah            | Pindah adegan, lihat seluruh meja, suara |
+| Catatan tugas    | Kanan atas              | Loncat ke bagian                         |
+| Kembali          | Kiri atas               | Keluar dari studi kasus atau indeks      |
+| Dock karya       | Tengah bawah            | Sebelumnya, posisi, berikutnya, kategori |
+| Tab kategori     | Atas indeks             | Pindah jenis karya                       |
+| Saringan         | Di bawah judul kategori | Menyempitkan jenis                       |
 
 ### 12.2 Aturan navigasi yang bisa dibawa
 
@@ -713,7 +713,7 @@ Saat gerak dikurangi, perpindahan menjadi langsung.
 
 ### 12.4 Kursor dan petunjuk
 
-Di perangkat tetikus, sumber mengganti kursor dan menampilkan label singkat di dekat penunjuk: *Drag*, *Open*, *Play*, *Turn the page*. Label itu menjelaskan objek sebelum diklik.
+Di perangkat tetikus, sumber mengganti kursor dan menampilkan label singkat di dekat penunjuk: _Drag_, _Open_, _Play_, _Turn the page_. Label itu menjelaskan objek sebelum diklik.
 
 Di aplikasi lain, terjemahan yang aman adalah:
 
@@ -731,18 +731,18 @@ Gerak di sumber menjelaskan **dari mana sesuatu datang** dan **apa yang baru saj
 
 ### 13.1 Jenis gerak
 
-| Jenis | Contoh di sumber | Durasi yang teramati | Pakai di aplikasi lain |
-| --- | --- | --- | --- |
-| Umpan balik kontrol | Hover warna, tekan mengecil | 150–300 ms | Ya |
-| Masuk keterangan | Teks bergeser sekitar 26 px dan memudar masuk | sekitar 420 ms | Ya, untuk ganti panel |
-| Ganti slide | Geser vertikal atau horizontal penuh | sekitar 450–540 ms | Ya, jika arahnya jelas |
-| Angkat objek | Kartu naik sedikit dan bayangan menguat | 250–350 ms | Ya, hemat |
-| Buka buku | Sampul berputar | sekitar 1.25 s di halaman sempit | Hanya untuk pembaca dokumen |
-| Kamera meja | Gulir menggeser dan memperbesar bidang | mengikuti gulir | Tidak untuk aplikasi kerja |
-| Progres | Bilah kuning, garis pager | mengikuti proses | Ya |
-| Tulis teks | Petunjuk muncul huruf demi huruf | mengikuti panjang teks | Jarang; jangan menunda tugas |
-| Ledakan kecil | Bentuk sederhana saat menempel stiker | sekitar 520–760 ms | Tidak perlu |
-| Kilau muat | Sapuan cahaya saat galeri terbuka | mengikuti progres | Boleh diganti kerangka biasa |
+| Jenis               | Contoh di sumber                              | Durasi yang teramati             | Pakai di aplikasi lain       |
+| ------------------- | --------------------------------------------- | -------------------------------- | ---------------------------- |
+| Umpan balik kontrol | Hover warna, tekan mengecil                   | 150–300 ms                       | Ya                           |
+| Masuk keterangan    | Teks bergeser sekitar 26 px dan memudar masuk | sekitar 420 ms                   | Ya, untuk ganti panel        |
+| Ganti slide         | Geser vertikal atau horizontal penuh          | sekitar 450–540 ms               | Ya, jika arahnya jelas       |
+| Angkat objek        | Kartu naik sedikit dan bayangan menguat       | 250–350 ms                       | Ya, hemat                    |
+| Buka buku           | Sampul berputar                               | sekitar 1.25 s di halaman sempit | Hanya untuk pembaca dokumen  |
+| Kamera meja         | Gulir menggeser dan memperbesar bidang        | mengikuti gulir                  | Tidak untuk aplikasi kerja   |
+| Progres             | Bilah kuning, garis pager                     | mengikuti proses                 | Ya                           |
+| Tulis teks          | Petunjuk muncul huruf demi huruf              | mengikuti panjang teks           | Jarang; jangan menunda tugas |
+| Ledakan kecil       | Bentuk sederhana saat menempel stiker         | sekitar 520–760 ms               | Tidak perlu                  |
+| Kilau muat          | Sapuan cahaya saat galeri terbuka             | mengikuti progres                | Boleh diganti kerangka biasa |
 
 ### 13.2 Kurva
 
@@ -830,24 +830,24 @@ Pakai `--motion-fast` untuk warna dan latar. Pakai `--motion-panel` untuk panel 
 
 ### 14.2 Pola kalimat yang bisa dipakai ulang
 
-| Tempat | Pola | Contoh peran |
-| --- | --- | --- |
-| Judul | Hasil atau nama yang dikenali | Nama produk, nama layar |
-| Lead | Satu kalimat tugas | Apa yang bisa diselesaikan di sini |
-| Tombol | Kerja + objek | Simpan draf, Buka laporan |
-| Petunjuk | Gerakan + objek | Geser untuk melihat layar berikutnya |
-| Kosong | Apa yang akan ada di sini | Belum ada permintaan. Buat permintaan pertama. |
-| Galat | Apa yang gagal + apa yang bisa dilakukan | Laporan gagal dimuat. Coba lagi. |
-| Sukses | Apa yang sudah terjadi | Tautan tersalin |
+| Tempat   | Pola                                     | Contoh peran                                   |
+| -------- | ---------------------------------------- | ---------------------------------------------- |
+| Judul    | Hasil atau nama yang dikenali            | Nama produk, nama layar                        |
+| Lead     | Satu kalimat tugas                       | Apa yang bisa diselesaikan di sini             |
+| Tombol   | Kerja + objek                            | Simpan draf, Buka laporan                      |
+| Petunjuk | Gerakan + objek                          | Geser untuk melihat layar berikutnya           |
+| Kosong   | Apa yang akan ada di sini                | Belum ada permintaan. Buat permintaan pertama. |
+| Galat    | Apa yang gagal + apa yang bisa dilakukan | Laporan gagal dimuat. Coba lagi.               |
+| Sukses   | Apa yang sudah terjadi                   | Tautan tersalin                                |
 
 ### 14.3 Nada menurut jenis produk
 
-| Produk | Nada |
-| --- | --- |
-| Portofolio atau merek | Boleh lebih hangat, tetap konkret |
-| Aplikasi operasional | Lugas, tenang, tanpa slogan |
-| Alat internal | Singkat, memakai istilah kerja pengguna |
-| Pendidikan | Jelas, sabar, tanpa merendahkan |
+| Produk                | Nada                                    |
+| --------------------- | --------------------------------------- |
+| Portofolio atau merek | Boleh lebih hangat, tetap konkret       |
+| Aplikasi operasional  | Lugas, tenang, tanpa slogan             |
+| Alat internal         | Singkat, memakai istilah kerja pengguna |
+| Pendidikan            | Jelas, sabar, tanpa merendahkan         |
 
 Sumber sendiri menjadi lebih tenang di studi kasus daripada di meja. Tiru perbedaan itu: halaman kerja lebih hemat kata daripada halaman cerita.
 
@@ -857,7 +857,7 @@ Sumber sendiri menjadi lebih tenang di studi kasus daripada di meja. Tiru perbed
 - Jangan memakai label hiasan yang tidak membantu tindakan.
 - Jangan mengarang metrik.
 - Jika data contoh dipakai, katakan bahwa data itu contoh.
-- Tombol tidak memakai kata umum seperti *Submit* jika tindakan yang lebih tepat tersedia.
+- Tombol tidak memakai kata umum seperti _Submit_ jika tindakan yang lebih tepat tersedia.
 
 ---
 
@@ -1006,15 +1006,15 @@ Jangan menaruh formulir di atas tekstur yang ramai. Pakai permukaan kertas atau 
 
 ### 16.7 Contoh pemetaan untuk portal kerja
 
-| Kebutuhan portal | Pola sumber yang diambil | Bentuk di portal |
-| --- | --- | --- |
-| Beranda | Satu tugas utama dan jalan ke pekerjaan berikutnya | Ringkasan, lalu daftar yang perlu ditindak |
-| Katalog | Indeks dengan saringan dan kartu | Kartu tegak, gambar, judul, status |
-| Detail | Lembar studi | Judul, status, tindakan, fakta, pratinjau |
-| Banding versi | Garis banding | Sebelum dan sesudah, dengan kontrol keyboard |
-| Panduan | Buku atau pembaca | Daftar isi plus halaman |
-| Antrean | Dock posisi | Sebelumnya, nomor, berikutnya |
-| Kontak atau bantuan | Surat | Satu judul, satu paragraf, satu tindakan |
+| Kebutuhan portal    | Pola sumber yang diambil                           | Bentuk di portal                             |
+| ------------------- | -------------------------------------------------- | -------------------------------------------- |
+| Beranda             | Satu tugas utama dan jalan ke pekerjaan berikutnya | Ringkasan, lalu daftar yang perlu ditindak   |
+| Katalog             | Indeks dengan saringan dan kartu                   | Kartu tegak, gambar, judul, status           |
+| Detail              | Lembar studi                                       | Judul, status, tindakan, fakta, pratinjau    |
+| Banding versi       | Garis banding                                      | Sebelum dan sesudah, dengan kontrol keyboard |
+| Panduan             | Buku atau pembaca                                  | Daftar isi plus halaman                      |
+| Antrean             | Dock posisi                                        | Sebelumnya, nomor, berikutnya                |
+| Kontak atau bantuan | Surat                                              | Satu judul, satu paragraf, satu tindakan     |
 
 ---
 
@@ -1073,8 +1073,7 @@ Token di bawah adalah **terjemahan peran**, dengan nilai sumber sebagai titik aw
 
   /* Bayangan peran */
   --shadow-sheet:
-    0 1px 2px rgb(4 16 58 / 0.5),
-    6px 12px 18px -4px rgb(4 16 58 / 0.45),
+    0 1px 2px rgb(4 16 58 / 0.5), 6px 12px 18px -4px rgb(4 16 58 / 0.45),
     16px 30px 50px -10px rgb(4 16 58 / 0.45);
   --shadow-float: 0 10px 26px rgb(5 10 48 / 0.44);
 
@@ -1095,7 +1094,7 @@ Token di bawah adalah **terjemahan peran**, dengan nilai sumber sebagai titik aw
   padding: 0 24px;
   border: 0;
   border-radius: var(--radius-control);
-  font: 650 1.0625rem/1 var(--font-sans);
+  font: 650 1.0625rem / 1 var(--font-sans);
   display: inline-flex;
   align-items: center;
   justify-content: center;
