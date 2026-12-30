@@ -86,7 +86,7 @@ Sumber selalu menyediakan lebih dari satu cara masuk:
 
 1. **Lapisan cepat.** HTML awal sudah berisi judul, ringkasan, dan tautan. Tanpa JavaScript, isi tetap terbaca.
 2. **Lapisan meja.** Di layar lebar dan rasio yang cukup, beranda menjadi perjalanan gulir di atas meja.
-3. **Lapisan halaman.** Di layar sempit, gerak berkurang, atau perangkat sentuh, pengalaman yang sama disusun sebagai halaman vertikal.
+3. **Lapisan halaman.** Di layar sempit, gerak berkurang, atau perangkat sentuh, pengalaman yang sama disusun sebagai halaman vertikal. Pada lebar 1440 px dengan `prefers-reduced-motion: reduce`, sumber juga memakai halaman vertikal ini.
 
 Pelajaran untuk aplikasi lain: fitur inti harus tetap jalan jika animasi, kanvas, atau skrip berat gagal.
 
@@ -217,11 +217,11 @@ Elemen tetap:
 
 ### 4.2 Beranda halaman
 
-Layar sempit menyusun objek yang sama secara vertikal: judul, buku, tentang, lalu karya per bagian. Bilah bawah tetap ada. Catatan tempel menjadi tab kecil.
+Layar sempit menyusun objek yang sama secara vertikal: judul di dalam kotak pilihan, buku kuning, tentang, lalu karya per bagian. Bilah bawah tetap ada, dengan lima tujuan: About, Featured, Design, Video, dan Contact. Suara duduk di kiri atas. Catatan tugas duduk di kanan atas sebagai tab kecil.
 
 ### 4.3 Indeks karya
 
-`/work` mengelompokkan karya menurut jenis. Setiap kelompok menampilkan satu karya unggulan, kalimat tugas, dan tombol untuk melihat seluruh kelompok.
+`/work` mengelompokkan karya menurut jenis. Setiap kelompok menampilkan gambar unggulan di kiri, judul dan satu kalimat tugas di kanan, deret miniatur, dan tombol kertas untuk melihat seluruh kelompok.
 
 ### 4.4 Indeks kategori
 
@@ -239,7 +239,7 @@ Pola:
 
 Dua susunan utama:
 
-**Lembar studi.** Kertas terang di atas bidang biru. Judul, label, ringkasan, tindakan, fakta, lalu bagian masalah dan keputusan. Gambar produk bisa menjorok ke luar lembar.
+**Lembar studi.** Kertas terang di atas bidang biru. Urutan bacanya: judul, label status, satu kalimat tugas, tindakan utama plus salin tautan, fakta, masalah, keputusan, apa yang dibangun, hasil setelah rilis termasuk tabel sebelum dan sesudah, lalu pelajaran. Setelah lembar selesai, muncul karya terkait dan ajakan kontak. Gambar produk bisa menjorok ke luar lembar. Catatan tempel di sisi lembar menyimpan angka yang perlu diingat.
 
 **Panggung karya.** Gambar besar di satu sisi, teks menempel di sisi lain. Dipakai untuk dokumen, desain, video, dan gim.
 
@@ -252,7 +252,7 @@ Keduanya punya:
 
 ### 4.6 Pemuatan
 
-Jika pemuatan lebih lama dari sekitar 650 ms, muncul kotak progres gelap dengan bilah kuning dan persentase. Judul di layar awal terungkap seolah sedang dipilih di alat desain. Ini adalah pembuka merek. Aplikasi kerja cukup memakai kerangka yang mengikuti tata letak akhir.
+Cat pertama sudah bisa dibaca: judul, ringkasan, dan tautan di atas bidang biru, memakai huruf cadangan sampai huruf utama datang. Jika pemuatan selesai cepat, kotak progres tidak muncul. Jika setelah sekitar 650 ms progres masih di bawah 90%, muncul kotak progres gelap dengan kalimat status, bilah kuning, dan persentase. Pada pemuatan lambat, judul juga bisa digambar dulu sebagai sketsa garis, lalu terisi warna. Ini adalah pembuka merek. Aplikasi kerja cukup memakai kerangka yang mengikuti tata letak akhir, dan menampilkan progres hanya jika tunggunya benar-benar terasa.
 
 ---
 
@@ -326,15 +326,16 @@ Jangan menyalin berkas huruf dari situs sumber. Pakai huruf berlisensi yang seta
 
 Nilai ini adalah hasil pengamatan. Proyek tujuan boleh menyesuaikannya dengan merek sendiri.
 
-| Peran              | Desktop                         | Sempit                                              |
-| ------------------ | ------------------------------- | --------------------------------------------------- |
-| Judul beranda meja | sekitar 138 px                  | sekitar 46–118 px, mengikuti lebar dan tinggi layar |
-| Judul indeks       | sangat besar, sekitar 52–108 px | sekitar 42–62 px                                    |
-| Judul studi kasus  | sekitar 42–88 px                | sekitar 42–72 px                                    |
-| Judul bagian       | sekitar 28–35 px                | tetap besar, tetapi tidak menyaingi judul halaman   |
-| Isi                | 18 px                           | 18 px                                               |
-| Tombol             | 17–20 px, bobot sekitar 650     | 16–18 px                                            |
-| Dock dan bilah     | 16 px, bobot sekitar 560        | 14–15 px                                            |
+| Peran              | Desktop                                                | Sempit                                              |
+| ------------------ | ------------------------------------------------------ | --------------------------------------------------- |
+| Judul beranda meja | sekitar 138 px, bobot 850, tinggi baris sekitar 127 px | sekitar 46–118 px, mengikuti lebar dan tinggi layar |
+| Judul adegan meja  | sekitar 62 px, bobot 790                               | mengikuti susunan halaman                           |
+| Judul indeks       | sangat besar, sekitar 52–108 px                        | sekitar 42–62 px                                    |
+| Judul studi kasus  | sekitar 42–88 px, bobot sekitar 780 di atas kertas     | sekitar 42–72 px                                    |
+| Judul bagian       | sekitar 28–35 px                                       | tetap besar, tetapi tidak menyaingi judul halaman   |
+| Isi                | 18 px, tinggi baris sekitar 27 px                      | 18 px                                               |
+| Tombol             | 18–20 px, bobot sekitar 650                            | 16–18 px                                            |
+| Dock dan bilah     | 16 px, bobot sekitar 560                               | 14–15 px                                            |
 
 ### 6.4 Aturan susun teks
 
@@ -394,7 +395,9 @@ Ganti nilai merek, pertahankan perannya.
 | Status        | Warna status terpisah dari aksen merek jika produk sudah punya makna sukses, peringatan, dan galat |
 | Teks sekunder | Lebih redup dari teks utama, tetap terbaca                                                         |
 
-Fokus di sumber memakai garis kuning 3 px dengan jarak 3 px. Pertahankan ketebalan dan jarak itu meskipun warna fokus diganti.
+Fokus di sumber memakai garis kuning 3 px dengan jarak 3 px. Pada tombol kertas di halaman karya, cincin itu terlihat sebagai garis kuning di luar tepi tombol. Pertahankan ketebalan dan jarak itu meskipun warna fokus diganti.
+
+Jika pengguna meminta transparansi dikurangi, permukaan kaca sumber menjadi biru padat dan blur dimatikan. Proyek lain perlu cadangan yang sama: kontrol tetap terbaca tanpa blur.
 
 ### 7.4 Kontras
 
@@ -746,7 +749,7 @@ Gerak di sumber menjelaskan **dari mana sesuatu datang** dan **apa yang baru saj
 
 ### 13.2 Kurva
 
-Sumber sering memakai kurva yang sedikit melewati tujuan, lalu kembali. Kesannya hidup, tetapi tidak kacau.
+Sumber sering memakai kurva yang sedikit melewati tujuan, lalu kembali. Pada pager dan tombol magnet, kurva yang teramati adalah `cubic-bezier(.2, 1.7, .4, 1)` selama sekitar 0.55 detik. Kesannya hidup, tetapi tidak kacau.
 
 Untuk aplikasi kerja, pakai kurva yang lebih tenang:
 
@@ -782,7 +785,8 @@ Sumber menghormati `prefers-reduced-motion: reduce`:
 
 - durasi transisi dan animasi dipangkas hampir sampai nol;
 - transisi slide dan keterangan dimatikan;
-- pengalaman meja yang berat diganti halaman yang lebih tenang.
+- pengalaman meja yang berat diganti halaman vertikal, termasuk di layar lebar;
+- bilah bawah menjadi lima tujuan halaman, tanpa tombol seluruh meja dan suara.
 
 Setiap proyek baru harus melakukan hal yang sama. Informasi tidak boleh hanya ada di dalam animasi.
 
@@ -1231,12 +1235,16 @@ Jika sebuah repo sudah punya aturan desain sendiri, aturan repo itu tetap mengat
 ### 20.2 Temuan visual yang dikunci di dokumen ini
 
 - Beranda lebar adalah meja biru berkisi, dengan judul display putih, buku kuning, catatan tempel, dan bilah alat gelap.
-- Beranda sempit menyusun judul, buku, dan tindakan secara vertikal. Bilah bawah menjadi navigasi.
-- Indeks karya memakai bidang biru, judul putih besar, satu karya unggulan, dan tombol kertas.
+- Beranda sempit menyusun judul, buku, dan tindakan secara vertikal. Bilah bawah menjadi navigasi lima tujuan.
+- Gerak dikurangi di lebar 1440 px juga memakai halaman vertikal itu, dengan buku yang sudah terbuka.
+- Cat pertama menampilkan judul dan tautan yang sudah bisa dibaca. Kotak progres muncul hanya jika pemuatan masih berjalan setelah sekitar 650 ms.
+- Indeks karya memakai bidang biru, judul putih besar, gambar unggulan, miniatur, dan tombol kertas per kelompok.
 - Indeks kategori menambah tab bergaris kuning dan saringan kapsul gelap dengan pilihan aktif kuning.
-- Studi kasus aplikasi memakai lembar kertas, label status, tombol kuning, fakta berikon, dan gambar perangkat yang menjorok.
+- Studi kasus aplikasi memakai lembar kertas, label status, tombol kuning, fakta berikon, gambar perangkat yang menjorok, dan catatan tempel berisi angka.
 - Studi kasus dokumen menaruh sampul di kiri dan teks di kanan, dengan catatan tempel untuk peran dan panjang.
+- Lightbox gelap menampilkan posisi, perbesar, tutup, berikutnya, keterangan, dan deret miniatur.
 - Dock bawah menampilkan posisi dalam daftar dan jalan kembali ke kategori.
+- Fokus pada tombol kertas di halaman karya memakai cincin kuning yang terpisah dari tepi tombol.
 
 ### 20.3 Pustaka gerak yang terlihat di sumber
 
