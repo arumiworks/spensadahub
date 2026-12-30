@@ -2,6 +2,8 @@
 
 Official Design & Publication Center for SMP Negeri 1 Dawe Kudus.
 
+Referensi polesan UI/UX yang bisa dipakai ulang ada di [`docs/referensi-ui-ux-robipradana.md`](docs/referensi-ui-ux-robipradana.md).
+
 The portal manages the school Canva template catalog, brand kit, academic calendar (July–June), design checklists, teacher PIC assignments, and publication progress. Creation and editing stay in Canva.
 
 ## Stack
